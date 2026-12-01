@@ -16,7 +16,13 @@
 # limitations under the License.
 #
 
-version=8.8.0
+# Usage: build-all.sh [version]
+#   version  The released version to build - default: 8.8.0
+if [ $# -gt 1 ]; then
+  echo "Usage: $0 [version]" >&2
+  exit 2
+fi
+version=${1:-8.8.0}
 
 #echo Docker login
 #echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USER" --password-stdin
