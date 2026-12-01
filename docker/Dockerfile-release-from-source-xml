@@ -17,15 +17,15 @@
 
 FROM maven:3.9-eclipse-temurin-25 AS build
 
-ARG SMP_VERSION
+ARG VERSION
 
 RUN mkdir /build
 WORKDIR /build
 
 # Checkout from git and build
-RUN echo Building phoss SMP $SMP_VERSION \
+RUN echo Building phoss SMP $VERSION \
   && git clone https://github.com/phax/phoss-smp.git . \
-  && git checkout tags/phoss-smp-parent-pom-$SMP_VERSION -b work \
+  && git checkout tags/phoss-smp-parent-pom-$VERSION -b work \
   && mvn clean install -DskipTests
 
 
@@ -78,17 +78,17 @@ ENV CATALINA_OPTS="$CATALINA_OPTS -XX:InitialRAMPercentage=10 -XX:MinRAMPercenta
 ENV CATALINA_OPTS="$CATALINA_OPTS -XX:-UseBASE64Intrinsics"
 
 # Set arguments and labels after initial cleanup was performed
-ARG SMP_VERSION
+ARG VERSION
 # Set to environment to be persistent
-ENV SMP_VERSION=$SMP_VERSION
+ENV SMP_VERSION=$VERSION
 LABEL vendor="Philip Helger"
-LABEL version=$SMP_VERSION
+LABEL version=$VERSION
 LABEL maintainer="Philip Helger <philip@helger.com>"
 LABEL org.opencontainers.image.title="phoss-smp-xml"
 LABEL org.opencontainers.image.description="phoss SMP - Peppol and OASIS BDXR SMP server with the XML backend"
 LABEL org.opencontainers.image.url="https://github.com/phax/phoss-smp"
 LABEL org.opencontainers.image.licenses="Apache-2.0 AND MPL-2.0"
-LABEL org.opencontainers.image.version="${SMP_VERSION}"
+LABEL org.opencontainers.image.version="${VERSION}"
 
 # Remove unused Tomcat web applications
 RUN rm -rf $CATALINA_HOME/webapps/manager \
@@ -98,7 +98,7 @@ RUN rm -rf $CATALINA_HOME/webapps/manager \
            $CATALINA_HOME/webapps/ROOT \
            $CATALINA_HOME/webapps.dist
 
-COPY --from=build /build/phoss-smp-webapp-xml/target/phoss-smp-webapp-xml-$SMP_VERSION/ $CATALINA_HOME/webapps/ROOT
+COPY --from=build /build/phoss-smp-webapp-xml/target/phoss-smp-webapp-xml-$VERSION/ $CATALINA_HOME/webapps/ROOT
 WORKDIR /home/git
 
 # Report the container as healthy as soon as the web application answers "/ping" (liveness).
