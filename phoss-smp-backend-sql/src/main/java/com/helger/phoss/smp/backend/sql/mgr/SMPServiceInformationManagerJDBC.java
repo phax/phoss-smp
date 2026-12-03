@@ -287,27 +287,51 @@ public final class SMPServiceInformationManagerJDBC extends AbstractJDBCEnabledM
     final ESuccess eSuccess = aExecutor.performInTransaction (() -> {
       final IParticipantIdentifier aPID = aSMPServiceInformation.getServiceGroupParticipantIdentifier ();
       final IDocumentTypeIdentifier aDocTypeID = aSMPServiceInformation.getDocumentTypeIdentifier ();
-      final long nCountEP = aExecutor.insertOrUpdateOrDelete ("DELETE FROM " +
-                                                              m_sTableNameE +
-                                                              " WHERE businessIdentifierScheme=? AND businessIdentifier=? AND documentIdentifierScheme=? AND documentIdentifier=?",
-                                                              new ConstantPreparedStatementDataProvider (aPID.getScheme (),
-                                                                                                         aPID.getValue (),
-                                                                                                         aDocTypeID.getScheme (),
-                                                                                                         aDocTypeID.getValue ()));
-      final long nCountProc = aExecutor.insertOrUpdateOrDelete ("DELETE FROM " +
-                                                                m_sTableNameP +
-                                                                " WHERE businessIdentifierScheme=? AND businessIdentifier=? AND documentIdentifierScheme=? AND documentIdentifier=?",
-                                                                new ConstantPreparedStatementDataProvider (aPID.getScheme (),
-                                                                                                           aPID.getValue (),
-                                                                                                           aDocTypeID.getScheme (),
-                                                                                                           aDocTypeID.getValue ()));
-      final long nCountSM = aExecutor.insertOrUpdateOrDelete ("DELETE FROM " +
-                                                              m_sTableNameSM +
-                                                              " WHERE businessIdentifierScheme=? AND businessIdentifier=? AND documentIdentifierScheme=? AND documentIdentifier=?",
-                                                              new ConstantPreparedStatementDataProvider (aPID.getScheme (),
-                                                                                                         aPID.getValue (),
-                                                                                                         aDocTypeID.getScheme (),
-                                                                                                         aDocTypeID.getValue ()));
+      final String sWhereSI = " WHERE businessIdentifierScheme=? AND businessIdentifier=? AND documentIdentifierScheme=? AND documentIdentifier=?";
+      final ICommonsList <Object> aSIParams = new CommonsArrayList <> (aPID.getScheme (),
+                                                                       aPID.getValue (),
+                                                                       aDocTypeID.getScheme (),
+                                                                       aDocTypeID.getValue ());
+
+      // On MySQL and MariaDB (InnoDB, REPEATABLE READ) a DELETE that matches no row locks the gap in
+      // the index, and parallel INSERTs into the same gap deadlock (issue #600). Therefore the
+      // existing rows are read without locking first, and only these rows are deleted by their
+      // primary key.
+      long nCountEP = 0;
+      final ICommonsList <DBResultRow> aEPRows = aExecutor.queryAll ("SELECT id FROM " + m_sTableNameE + sWhereSI,
+                                                                     new ConstantPreparedStatementDataProvider (aSIParams));
+      if (aEPRows != null)
+        for (final DBResultRow aRow : aEPRows)
+          nCountEP += aExecutor.insertOrUpdateOrDelete ("DELETE FROM " + m_sTableNameE + " WHERE id=?",
+                                                        new ConstantPreparedStatementDataProvider (aRow.getAsString (0)));
+
+      long nCountProc = 0;
+      final ICommonsList <DBResultRow> aProcRows = aExecutor.queryAll ("SELECT processIdentifierType, processIdentifier FROM " +
+                                                                       m_sTableNameP +
+                                                                       sWhereSI,
+                                                                       new ConstantPreparedStatementDataProvider (aSIParams));
+      if (aProcRows != null)
+        for (final DBResultRow aRow : aProcRows)
+        {
+          final ICommonsList <Object> aProcParams = new CommonsArrayList <> (aSIParams);
+          aProcParams.add (aRow.getAsString (0));
+          aProcParams.add (aRow.getAsString (1));
+          nCountProc += aExecutor.insertOrUpdateOrDelete ("DELETE FROM " +
+                                                          m_sTableNameP +
+                                                          sWhereSI +
+                                                          " AND processIdentifierType=? AND processIdentifier=?",
+                                                          new ConstantPreparedStatementDataProvider (aProcParams));
+        }
+
+      long nCountSM = 0;
+      final ICommonsList <DBResultRow> aSMRows = aExecutor.queryAll ("SELECT documentIdentifier FROM " +
+                                                                     m_sTableNameSM +
+                                                                     sWhereSI,
+                                                                     new ConstantPreparedStatementDataProvider (aSIParams));
+      if (aSMRows != null && aSMRows.isNotEmpty ())
+        nCountSM = aExecutor.insertOrUpdateOrDelete ("DELETE FROM " + m_sTableNameSM + sWhereSI,
+                                                     new ConstantPreparedStatementDataProvider (aSIParams));
+
       ret.set (Long.valueOf (nCountEP + nCountProc + nCountSM));
     });
     if (eSuccess.isFailure ())
