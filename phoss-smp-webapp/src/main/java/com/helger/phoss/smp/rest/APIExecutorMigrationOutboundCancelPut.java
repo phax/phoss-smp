@@ -147,7 +147,10 @@ public final class APIExecutorMigrationOutboundCancelPut extends AbstractSMPAPIE
                                  sPathServiceGroupID +
                                  "'" +
                                  (SmpSmlHelper.isCancelMigrationUnsupported (ex) ? ". " +
-                                                                                   SmpSmlHelper.CANCEL_MIGRATION_UNSUPPORTED_MSG
+                                                                                   SmpSmlHelper.CANCEL_MIGRATION_UNSUPPORTED_MSG +
+                                                                                   " The Participant Migration stays in progress. To invalidate the migration key handed over to the target SMP, call 'PUT /migration/outbound/start/" +
+                                                                                   sPathServiceGroupID +
+                                                                                   "?renew=true' instead."
                                                                                  : ""),
                                  ex);
     }

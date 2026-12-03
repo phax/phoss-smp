@@ -94,6 +94,9 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
   private static final String ACTION_CANCEL_MIGRATION = "cancelmig";
   private static final String ACTION_FINALIZE_MIGRATION = "finishmig";
   private static final String ACTION_RENEW_KEY = "renewkey";
+  private static final String CANCEL_MIGRATION_NOTE = "Cancelling a Participant Migration also removes it from the SML, which requires DomiSML 5.1 or later." +
+                                                      " The Peppol production SML currently runs an older version and rejects the cancellation, so the Participant Migration stays in progress." +
+                                                      " In that case generate a new migration key instead, to invalidate the migration key handed over to the target SMP.";
 
   public PageSecureServiceGroupMigrationOutbound (@NonNull @Nonempty final String sID)
   {
@@ -134,6 +137,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
                           aForm.addChild (question ("Are you sure you want to cancel the outbound Participant Migration for '" +
                                                     aSelectedObject.getParticipantIdentifier ().getURIEncoded () +
                                                     "'? This action will keep the Service Group in this SMP and not migrate it away. The migration key will be removed from the SML and become invalid."));
+                          aForm.addChild (warn (CANCEL_MIGRATION_NOTE));
                         }
 
                         @Override
@@ -646,6 +650,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
                                  .addChild (aOL)
                                  .addChild (div ("Therefore each open Migration must either be finished (deleting the Service Group) or cancelled (no action taken)." +
                                                  " If a Migration is cancelled, it can be retried later.")));
+      aNodeList.addChild (warn (CANCEL_MIGRATION_NOTE));
     }
 
     EValidity eCanStartMigration = EValidity.VALID;
