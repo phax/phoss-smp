@@ -215,9 +215,20 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
     final DBExecutor aExecutor = newExecutor ();
     final ESuccess eSucces = aExecutor.performInTransaction (() -> {
       // Delete all existing entities
+      // On MySQL and MariaDB (InnoDB, REPEATABLE READ) a DELETE that matches no row locks the gap in
+      // the index, and parallel INSERTs into the same gap deadlock (issue #600). Therefore the
+      // existing rows are read without locking first, and only these rows are deleted by their
+      // primary key.
       final String sPID = aParticipantID.getURIEncoded ();
-      final long nDeleted = aExecutor.insertOrUpdateOrDelete ("DELETE FROM " + m_sTableName + " WHERE pid=?",
-                                                              new ConstantPreparedStatementDataProvider (sPID));
+      long nDeleted = 0;
+      final ICommonsList <DBResultRow> aExistingRows = aExecutor.queryAll ("SELECT id FROM " +
+                                                                           m_sTableName +
+                                                                           " WHERE pid=?",
+                                                                           new ConstantPreparedStatementDataProvider (sPID));
+      if (aExistingRows != null)
+        for (final DBResultRow aRow : aExistingRows)
+          nDeleted += aExecutor.insertOrUpdateOrDelete ("DELETE FROM " + m_sTableName + " WHERE id=?",
+                                                        new ConstantPreparedStatementDataProvider (aRow.getAsString (0)));
       if (nDeleted > 0)
       {
         aUpdated.set (true);
