@@ -46,6 +46,9 @@ public final class MongoClientProviderTest
     try (final MongoClientProvider aCP = new MongoClientProvider (SMPMongoConfiguration.getMongoConnectionString (),
                                                                   "smp-unittest"))
     {
+      assertNotNull (aCP.getMongoClient ());
+      assertEquals ("smp-unittest", aCP.getDatabase ().getName ());
+
       final Document doc = new Document ().append ("name", "MongoDB")
                                           .append ("type", "database")
                                           .append ("count", Integer.valueOf (1))
