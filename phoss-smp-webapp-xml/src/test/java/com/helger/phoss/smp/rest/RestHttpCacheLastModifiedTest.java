@@ -49,6 +49,7 @@ import com.helger.peppolid.simple.participant.SimpleParticipantIdentifier;
 import com.helger.phoss.smp.mock.MockHttpClient;
 import com.helger.phoss.smp.mock.MockHttpResponse;
 import com.helger.phoss.smp.mock.SMPServerRESTTestRule;
+import com.helger.phoss.smp.security.SMPKeyManager;
 import com.helger.photon.security.CSecurity;
 import com.helger.smpclient.peppol.marshal.SMPMarshallerServiceGroupType;
 import com.helger.smpclient.peppol.marshal.SMPMarshallerServiceMetadataType;
@@ -267,6 +268,25 @@ public final class RestHttpCacheLastModifiedTest
       assertNotEquals (sLM2, sLM3);
       _assertHead (sPI, sLM3);
       assertEquals (404, m_aClient.head (sPI + "/services/" + sDT, Map.of ()).getStatusCode ());
+
+      // Reloading the key store changes all responses
+      SMPKeyManager.reloadFromConfiguration ();
+
+      // A reload in the current second never results in a "Last-Modified" header
+      aResponse = m_aClient.get (sPI, Map.of (IF_MODIFIED_SINCE, sLM3));
+      assertEquals (200, aResponse.getStatusCode ());
+      assertTrue (aResponse.hasBody ());
+      assertNull (aResponse.getFirstHeaderValue (LAST_MODIFIED));
+
+      ThreadHelper.sleep (WAIT_FOR_NEXT_SECOND);
+      aResponse = m_aClient.get (sPI, Map.of (IF_MODIFIED_SINCE, sLM3));
+      assertEquals (200, aResponse.getStatusCode ());
+      assertTrue (aResponse.hasBody ());
+      final String sLM4 = aResponse.getFirstHeaderValue (LAST_MODIFIED);
+      assertNotNull (sLM4);
+      assertNotEquals (sLM3, sLM4);
+      assertEquals (304, m_aClient.get (sPI, Map.of (IF_MODIFIED_SINCE, sLM4)).getStatusCode ());
+      _assertHead (sPI, sLM4);
     }
     finally
     {
