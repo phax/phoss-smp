@@ -63,7 +63,7 @@ public class MockHttpClient implements AutoCloseable
     {
       final HttpEntity aEntity = aResponse.getEntity ();
       final ContentType aContentType = HttpClientHelper.getContentType (aEntity);
-      final byte [] aBody = aEntity == null ? null : EntityUtils.toByteArray (aEntity);
+      final byte [] aBody = aEntity == null ? null : EntityUtils.toByteArray (aEntity, Integer.MAX_VALUE);
       final Map <String, String> aHeaders = new TreeMap <> (String.CASE_INSENSITIVE_ORDER);
       for (final Header aHeader : aResponse.getHeaders ())
         aHeaders.putIfAbsent (aHeader.getName (), aHeader.getValue ());

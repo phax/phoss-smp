@@ -28,7 +28,6 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.domain.IHasLastModificationOffsetDateTime;
-import com.helger.datetime.web.PDTWebDateHelper;
 import com.helger.http.CHttpHeader;
 import com.helger.http.cache.CacheControlBuilder;
 import com.helger.mime.CMimeType;
@@ -45,10 +44,10 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Helper to apply the optional HTTP caching headers (<code>Cache-Control</code>,
- * <code>ETag</code>, <code>Last-Modified</code>, <code>Vary</code>) and the conditional request
- * handling to the responses of the read-only REST API endpoints <code>GET /{ServiceGroupId}</code>
- * and <code>GET /{ServiceGroupId}/services/{DocumentTypeId}</code>.
+ * Helper to apply the optional HTTP caching headers (<code>Cache-Control</code>, <code>ETag</code>,
+ * <code>Last-Modified</code>, <code>Vary</code>) and the conditional request handling to the
+ * responses of the read-only REST API endpoints <code>GET /{ServiceGroupId}</code> and
+ * <code>GET /{ServiceGroupId}/services/{DocumentTypeId}</code>.
  *
  * @author Philip Helger
  * @since 8.7.0
@@ -140,7 +139,7 @@ public final class SMPRestHttpCacheHelper
     if (aParticipantID == null || !SMPServerConfiguration.isRestCacheHttpLastModifiedEnabled ())
       return null;
     final IHasLastModificationOffsetDateTime aLastMod = SMPMetaManager.getServiceGroupMgr ()
-                                                                .getSMPServiceGroupLastModification (aParticipantID);
+                                                                      .getSMPServiceGroupLastModification (aParticipantID);
     return aLastMod == null ? null : aLastMod.getLastModificationDateTime ();
   }
 
@@ -154,15 +153,15 @@ public final class SMPRestHttpCacheHelper
    * @param aNow
    *        The current date time. May not be <code>null</code>.
    * @return The effective last modification with full seconds, or <code>null</code> if it lies in
-   *         the current second. HTTP dates have a resolution of one second, so another change in the
-   *         same second could otherwise never be detected by a client.
+   *         the current second. HTTP dates have a resolution of one second, so another change in
+   *         the same second could otherwise never be detected by a client.
    */
   @Nullable
   static OffsetDateTime getLastModifiedHeaderValue (@Nullable final OffsetDateTime aParticipantLastModDT,
-                                                   @NonNull final OffsetDateTime aNow)
+                                                    @NonNull final OffsetDateTime aNow)
   {
     final OffsetDateTime ret = SMPRestLastModification.getEffectiveLastModificationDateTime (aParticipantLastModDT)
-                                                     .truncatedTo (ChronoUnit.SECONDS);
+                                                      .truncatedTo (ChronoUnit.SECONDS);
     return ret.isBefore (aNow.truncatedTo (ChronoUnit.SECONDS)) ? ret : null;
   }
 
@@ -193,8 +192,8 @@ public final class SMPRestHttpCacheHelper
    *        <code>null</code>.
    * @param aParticipantLastModDT
    *        The last modification of the participant. May be <code>null</code>.
-   * @return <code>true</code> if the response is not modified and <code>304 Not Modified</code>
-   *         was set, <code>false</code> otherwise.
+   * @return <code>true</code> if the response is not modified and <code>304 Not Modified</code> was
+   *         set, <code>false</code> otherwise.
    */
   private static boolean _applyCachingHeaders (@NonNull final IRequestWebScopeWithoutResponse aRequestScope,
                                                @NonNull final PhotonUnifiedResponse aUnifiedResponse,
@@ -257,7 +256,8 @@ public final class SMPRestHttpCacheHelper
     if (bLastModified)
     {
       final OffsetDateTime aLastModDT = getLastModifiedHeaderValue (aParticipantLastModDT,
-                                                                   SMPMetaManager.getTimestampMgr ().getCurrentDateTimeUTC ());
+                                                                    SMPMetaManager.getTimestampMgr ()
+                                                                                  .getCurrentDateTimeUTC ());
       if (aLastModDT != null)
       {
         // Must be called after removeCaching, because that removes the Last-Modified as well
@@ -319,8 +319,8 @@ public final class SMPRestHttpCacheHelper
   /**
    * Set the response of a <code>HEAD</code> request, for which the response content was not
    * created. The same caching headers as for <code>GET</code> are set, except for the
-   * <code>ETag</code> and the <code>Content-Length</code>, because they depend on the content
-   * (RFC 9110 section 9.3.2).
+   * <code>ETag</code> and the <code>Content-Length</code>, because they depend on the content (RFC
+   * 9110 section 9.3.2).
    *
    * @param aRequestScope
    *        The current request scope. May not be <code>null</code>.
@@ -348,8 +348,8 @@ public final class SMPRestHttpCacheHelper
     // No content, so the MIME type must be set as a header
     aUnifiedResponse.addCustomResponseHeader (CHttpHeader.CONTENT_TYPE,
                                               CMimeType.TEXT_XML.getAsString () +
-                                                                   "; charset=" +
-                                                                   XMLWriterSettings.DEFAULT_XML_CHARSET_OBJ.name ());
+                                                                        "; charset=" +
+                                                                        XMLWriterSettings.DEFAULT_XML_CHARSET_OBJ.name ());
     aUnifiedResponse.setStatus (HttpServletResponse.SC_OK);
   }
 }
