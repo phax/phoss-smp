@@ -22,13 +22,13 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates wget unzip \
   && rm -rf /var/lib/apt/lists/*
 
-ARG SMP_VERSION
+ARG VERSION
 
 # Download the SMP from GitHub releases
 # Unzip the WAR file to /smp
 # Remove the default "application.properties" file to avoid invalid default configuration
-RUN echo Downloading phoss SMP $SMP_VERSION \
-  && wget -nv https://github.com/phax/phoss-smp/releases/download/phoss-smp-parent-pom-$SMP_VERSION/phoss-smp-webapp-mongodb-$SMP_VERSION.war -O smp.zip \
+RUN echo Downloading phoss SMP $VERSION \
+  && wget -nv https://github.com/phax/phoss-smp/releases/download/phoss-smp-parent-pom-$VERSION/phoss-smp-webapp-mongodb-$VERSION.war -O smp.zip \
   && unzip smp.zip -d /smp \
   && rm /smp/WEB-INF/classes/application.properties
 
@@ -82,11 +82,17 @@ ENV CATALINA_OPTS="$CATALINA_OPTS -XX:InitialRAMPercentage=10 -XX:MinRAMPercenta
 ENV CATALINA_OPTS="$CATALINA_OPTS -XX:-UseBASE64Intrinsics"
 
 # Set arguments and labels after initial cleanup was performed
-ARG SMP_VERSION
+ARG VERSION
 # Set to environment to be persistent
-ENV SMP_VERSION=$SMP_VERSION
+ENV SMP_VERSION=$VERSION
 LABEL vendor="Philip Helger"
-LABEL version=$SMP_VERSION
+LABEL version=$VERSION
+LABEL maintainer="Philip Helger <philip@helger.com>"
+LABEL org.opencontainers.image.title="phoss-smp-mongodb"
+LABEL org.opencontainers.image.description="phoss SMP - Peppol and OASIS BDXR SMP server with the MongoDB backend"
+LABEL org.opencontainers.image.url="https://github.com/phax/phoss-smp"
+LABEL org.opencontainers.image.licenses="Apache-2.0 AND MPL-2.0"
+LABEL org.opencontainers.image.version="${VERSION}"
 
 # Remove unused Tomcat web applications
 RUN rm -rf $CATALINA_HOME/webapps/manager \
@@ -98,3 +104,8 @@ RUN rm -rf $CATALINA_HOME/webapps/manager \
 
 COPY --from=build /smp $CATALINA_HOME/webapps/ROOT
 WORKDIR /home/git
+
+# Report the container as healthy as soon as the web application answers "/ping" (liveness).
+# The base image contains neither curl nor wget, so the request is made with bash only.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
+  CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /ping HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q ' 200 '"]

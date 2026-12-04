@@ -246,6 +246,27 @@ public class MongoClientProvider implements AutoCloseable
   }
 
   /**
+   * @return The underlying MongoDB client, e.g. to start a <code>ClientSession</code>. Never
+   *         <code>null</code>. Callers must not close it - it is closed by {@link #close()}.
+   * @since 8.9.0
+   */
+  @NonNull
+  public MongoClient getMongoClient ()
+  {
+    return m_aMongoClient;
+  }
+
+  /**
+   * @return The MongoDB database used by this provider. Never <code>null</code>.
+   * @since 8.9.0
+   */
+  @NonNull
+  public MongoDatabase getDatabase ()
+  {
+    return m_aDatabase;
+  }
+
+  /**
    * Get the accessor to the MongoDB collection with the specified name
    *
    * @param sName

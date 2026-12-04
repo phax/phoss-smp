@@ -31,10 +31,10 @@ RUN  sed -i 's/<Connector port="8080" protocol="HTTP\/1.1"/<Connector port="8080
 # Disable the HotSpot Base64 intrinsic as mitigation for CVE-2026-114938 ("Java2Shell")
 ENV CATALINA_OPTS="$CATALINA_OPTS -XX:-UseBASE64Intrinsics"
 
-ARG SMP_VERSION
-ENV SMP_VERSION=$SMP_VERSION
+ARG VERSION
+ENV SMP_VERSION=$VERSION
 LABEL vendor="Philip Helger"
-LABEL version=$SMP_VERSION
+LABEL version=$VERSION
 
 COPY smp-binary/ $CATALINA_HOME/webapps/ROOT
 RUN rm $CATALINA_HOME/webapps/ROOT/WEB-INF/classes/private-application.properties \
