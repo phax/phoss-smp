@@ -30,8 +30,9 @@ import org.junit.Test;
 
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsSet;
-import com.helger.html.hc.impl.HCNodeList;
+import com.helger.html.hc.IHCNode;
 import com.helger.phoss.smp.ui.secure.CMenuSecure;
+import com.helger.photon.uicore.page.help.MarkdownClassPathWebPageHelpProvider;
 
 /**
  * Test class for class {@link SMPHelpUI}.
@@ -43,8 +44,9 @@ public final class SMPHelpUITest
   @Test
   public void testUnknownPage ()
   {
-    assertNull (SMPHelpUI.getPageHelpText ("does-not-exist", Locale.ENGLISH));
-    assertNull (SMPHelpUI.getPageHelpNode ("does-not-exist", Locale.ENGLISH));
+    final MarkdownClassPathWebPageHelpProvider aProvider = SMPHelpUI.getHelpProvider ();
+    assertNull (aProvider.getHelpText ("does-not-exist", Locale.ENGLISH));
+    assertNull (aProvider.getHelpContent ("does-not-exist", Locale.ENGLISH));
   }
 
   @Test
@@ -56,6 +58,7 @@ public final class SMPHelpUITest
       if (Modifier.isStatic (aField.getModifiers ()) && aField.getType () == String.class)
         aMenuIDs.add ((String) aField.get (null));
 
+    final MarkdownClassPathWebPageHelpProvider aProvider = SMPHelpUI.getHelpProvider ();
     final File [] aFiles = new File ("src/main/resources/smp/help/en").listFiles ( (d, n) -> n.endsWith (".md"));
     assertNotNull (aFiles);
     assertTrue (aFiles.length > 0);
@@ -65,14 +68,14 @@ public final class SMPHelpUITest
       assertTrue ("Help file for unknown page '" + sPageID + "'", aMenuIDs.contains (sPageID));
 
       // Placeholders must be resolved
-      final String sText = SMPHelpUI.getPageHelpText (sPageID, Locale.ENGLISH);
+      final String sText = aProvider.getHelpText (sPageID, Locale.ENGLISH);
       assertNotNull (sText);
       assertFalse (sText, sText.contains ("${"));
 
       // Fallback to English
-      assertNotNull (SMPHelpUI.getPageHelpText (sPageID, Locale.GERMAN));
+      assertNotNull (aProvider.getHelpText (sPageID, Locale.GERMAN));
 
-      final HCNodeList aNode = SMPHelpUI.getPageHelpNode (sPageID, Locale.ENGLISH);
+      final IHCNode aNode = aProvider.getHelpContent (sPageID, Locale.ENGLISH);
       assertNotNull (aNode);
       assertTrue (aNode.hasChildren ());
     }

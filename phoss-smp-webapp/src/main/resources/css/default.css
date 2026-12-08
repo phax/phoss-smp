@@ -64,20 +64,3 @@
 .invalid-feedback {
   display: block;
 }
-
-/* collapsible help box */
-.smp-help-toggle,
-.smp-help-toggle:hover,
-.smp-help-toggle:focus {
-  color: inherit;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.smp-help-chevron {
-  transition: transform 0.2s ease-in-out;
-}
-
-.smp-help-toggle.collapsed .smp-help-chevron {
-  transform: rotate(-90deg);
-}

@@ -37,13 +37,4 @@ public abstract class AbstractSMPWebPageSimpleForm <DATATYPE extends IHasID <Str
   {
     super (sID, sName);
   }
-
-  @Override
-  protected void beforeFillContent (@NonNull final WebPageExecutionContext aWPEC)
-  {
-    super.beforeFillContent (aWPEC);
-
-    // Add the help text of this page (if any)
-    SMPHelpUI.addPageHelp (aWPEC, getID ());
-  }
 }

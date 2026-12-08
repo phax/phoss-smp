@@ -21,6 +21,7 @@ import com.helger.photon.security.role.IRoleManager;
 import com.helger.photon.security.token.user.IUserTokenManager;
 import com.helger.photon.security.user.IUserManager;
 import com.helger.photon.security.usergroup.IUserGroupManager;
+import com.helger.photon.security.usersettings.IUserSettingsManager;
 
 /**
  * A {@link IFactory} for the read-only mode. All managers are created by the
@@ -76,6 +77,12 @@ public final class SMPReadOnlyPhotonSecurityManagerFactory implements IFactory
   public IUserTokenManager createUserTokenMgr (@NonNull final IUserManager aUserMgr) throws Exception
   {
     return m_aDelegate.createUserTokenMgr (aUserMgr);
+  }
+
+  @NonNull
+  public IUserSettingsManager createUserSettingsMgr (@NonNull final IUserManager aUserMgr) throws Exception
+  {
+    return m_aDelegate.createUserSettingsMgr (aUserMgr);
   }
 
   /**

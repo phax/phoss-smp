@@ -35,13 +35,4 @@ public abstract class AbstractSMPWebPage extends AbstractBootstrapWebPage <WebPa
   {
     super (sID, sName);
   }
-
-  @Override
-  protected void beforeFillContent (@NonNull final WebPageExecutionContext aWPEC)
-  {
-    super.beforeFillContent (aWPEC);
-
-    // Add the help text of this page (if any)
-    SMPHelpUI.addPageHelp (aWPEC, getID ());
-  }
 }

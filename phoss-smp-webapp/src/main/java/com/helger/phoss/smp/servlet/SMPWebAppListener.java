@@ -66,6 +66,7 @@ import com.helger.phoss.smp.exchange.ServiceGroupExportPurgeJob;
 import com.helger.phoss.smp.nicename.NiceNameHandler;
 import com.helger.phoss.smp.settings.ISMPSettings;
 import com.helger.phoss.smp.ui.SMPCommonUI;
+import com.helger.phoss.smp.ui.SMPHelpUI;
 import com.helger.phoss.smp.ui.ajax.CAjax;
 import com.helger.phoss.smp.ui.pub.MenuPublic;
 import com.helger.phoss.smp.ui.secure.MenuSecure;
@@ -677,7 +678,10 @@ public class SMPWebAppListener extends WebAppListenerBootstrap
   {
     // UI stuff of the management GUI
     if (!SMPMetaManager.isReadOnly ())
+    {
       SMPCommonUI.init ();
+      SMPHelpUI.init ();
+    }
   }
 
   @Override

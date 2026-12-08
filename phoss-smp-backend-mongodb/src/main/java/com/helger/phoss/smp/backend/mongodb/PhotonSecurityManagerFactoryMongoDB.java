@@ -22,6 +22,7 @@ import com.helger.phoss.smp.backend.mongodb.audit.AuditManagerMongoDB;
 import com.helger.phoss.smp.backend.mongodb.security.RoleManagerMongoDB;
 import com.helger.phoss.smp.backend.mongodb.security.UserGroupManagerMongoDB;
 import com.helger.phoss.smp.backend.mongodb.security.UserManagerMongoDB;
+import com.helger.phoss.smp.backend.mongodb.security.UserSettingsManagerMongoDB;
 import com.helger.phoss.smp.backend.mongodb.security.UserTokenManagerMongoDB;
 import com.helger.photon.audit.IAuditManager;
 import com.helger.photon.security.mgr.PhotonSecurityManager;
@@ -29,6 +30,7 @@ import com.helger.photon.security.role.IRoleManager;
 import com.helger.photon.security.token.user.IUserTokenManager;
 import com.helger.photon.security.user.IUserManager;
 import com.helger.photon.security.usergroup.IUserGroupManager;
+import com.helger.photon.security.usersettings.IUserSettingsManager;
 
 /**
  * A MongoDB based implementation of PhotonSecurityManager.IFactory.
@@ -66,6 +68,12 @@ public final class PhotonSecurityManagerFactoryMongoDB implements PhotonSecurity
   public IUserTokenManager createUserTokenMgr (@NonNull final IUserManager aUserMgr)
   {
     return new UserTokenManagerMongoDB (aUserMgr);
+  }
+
+  @NonNull
+  public IUserSettingsManager createUserSettingsMgr (@NonNull final IUserManager aUserMgr)
+  {
+    return new UserSettingsManagerMongoDB (aUserMgr);
   }
 
   /**
