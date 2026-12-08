@@ -84,6 +84,12 @@ public final class PageSecureSMPIdentifierMappings extends AbstractSMPWebPage
   protected void fillContent (@NonNull final WebPageExecutionContext aWPEC)
   {
     final HCNodeList aNodeList = aWPEC.getNodeList ();
+    if (aWPEC.hasAction (ACTION_RELOAD))
+    {
+      NiceNameHandler.reloadNames ();
+      aNodeList.addChild (success ("Successfully reloaded name mappings"));
+    }
+
     final ICommonsOrderedMap <String, NiceNameEntry> aDocTypeEntries = NiceNameManager.getAllDocumentTypeMappings ();
     final ICommonsOrderedMap <String, NiceNameEntry> aProcEntries = NiceNameManager.getAllProcessMappings ();
 
@@ -95,12 +101,6 @@ public final class PageSecureSMPIdentifierMappings extends AbstractSMPWebPage
                                              .setIcon (EDefaultIcon.REFRESH)
                                              .setOnClick (aWPEC.getSelfHref ()
                                                                .add (CPageParam.PARAM_ACTION, ACTION_RELOAD)));
-
-    if (aWPEC.hasAction (ACTION_RELOAD))
-    {
-      NiceNameHandler.reloadNames ();
-      aNodeList.addChild (success ("Successfully reloaded name mappings"));
-    }
 
     final BootstrapTabBox aTabBox = aNodeList.addAndReturnChild (new BootstrapTabBox ());
     aTabBox.addTab ("doctypes", "Document Types", _createList (aWPEC, aDocTypeEntries, "doctypes"));

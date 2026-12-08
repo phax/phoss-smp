@@ -42,10 +42,9 @@ import com.helger.phoss.smp.domain.serviceinfo.ISMPServiceInformation;
 import com.helger.phoss.smp.domain.serviceinfo.ISMPServiceInformationManager;
 import com.helger.phoss.smp.domain.serviceinfo.SMPEndpointHelper;
 import com.helger.phoss.smp.nicename.SMPNiceNameUI;
-import com.helger.phoss.smp.rest.SMPRestFilter;
+import com.helger.phoss.smp.rest.SMPRestDataProvider;
 import com.helger.phoss.smp.ui.SMPPagination;
 import com.helger.phoss.smp.ui.cache.SMPTransportProfileCache;
-import com.helger.photon.app.url.LinkHelper;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.icon.fontawesome6.EFontAwesome6Icon;
@@ -54,6 +53,7 @@ import com.helger.photon.uicore.icon.EDefaultIcon;
 import com.helger.photon.uicore.page.WebPageExecutionContext;
 import com.helger.typeconvert.collection.StringMap;
 import com.helger.url.ISimpleURL;
+import com.helger.url.SimpleURL;
 
 /**
  * Class to manage endpoints that belong to a service group. To use this page at least one service
@@ -98,6 +98,7 @@ public final class PageSecureEndpointTree extends AbstractPageSecureEndpoint
 
     // Use the cache here, to avoid too many DB lookups
     final SMPTransportProfileCache aTPCache = new SMPTransportProfileCache ();
+    final SMPRestDataProvider aDP = new SMPRestDataProvider (aWPEC.getRequestScope ());
 
     final HCUL aULSG = new HCUL ();
     for (final ISMPServiceGroup aServiceGroup : aServiceGroups)
@@ -147,10 +148,8 @@ public final class PageSecureEndpointTree extends AbstractPageSecureEndpoint
             final ISimpleURL aEditURL = createEditURL (aWPEC, aServiceInfo).addAll (aParams);
             final ISimpleURL aCopyURL = createCopyURL (aWPEC, aServiceInfo).addAll (aParams);
             final ISimpleURL aDeleteURL = createDeleteURL (aWPEC, aServiceInfo).addAll (aParams);
-            final ISimpleURL aPreviewURL = LinkHelper.getURLWithServerAndContext (aParticipantID.getURIPercentEncoded () +
-                                                                                  SMPRestFilter.PATH_SERVICES +
-                                                                                  "/" +
-                                                                                  aDocTypeID.getURIPercentEncoded ());
+            final ISimpleURL aPreviewURL = new SimpleURL (aDP.getServiceMetadataReferenceHref (aParticipantID,
+                                                                                               aDocTypeID));
             aBodyRow.addAndReturnCell (new HCA (aViewURL).setTitle ("View endpoint")
                                                          .addChild (EDefaultIcon.MAGNIFIER.getAsNode ()),
                                        new HCTextNode (" "),
@@ -191,10 +190,8 @@ public final class PageSecureEndpointTree extends AbstractPageSecureEndpoint
         final HCDiv aDiv = div ().addChild (NiceNameUI.createDocTypeID (aServiceInfo.getDocumentTypeIdentifier (),
                                                                         false))
                                  .addChild (" ")
-                                 .addChild (new HCA (LinkHelper.getURLWithServerAndContext (aParticipantID.getURIPercentEncoded () +
-                                                                                            SMPRestFilter.PATH_SERVICES +
-                                                                                            "/" +
-                                                                                            aDocTypeID.getURIPercentEncoded ())).setTitle ("Perform SMP query on document type ")
+                                 .addChild (new HCA (new SimpleURL (aDP.getServiceMetadataReferenceHref (aParticipantID,
+                                                                                                         aDocTypeID))).setTitle ("Perform SMP query on document type")
                                                                                                                                 .setTargetBlank ()
                                                                                                                                 .addChild (EFontAwesome6Icon.UP_RIGHT_FROM_SQUARE.getAsNode ()));
         aLI.addChild (aDiv);

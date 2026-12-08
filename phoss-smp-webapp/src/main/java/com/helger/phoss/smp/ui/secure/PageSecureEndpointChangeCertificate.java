@@ -243,12 +243,12 @@ public final class PageSecureEndpointChangeCertificate extends AbstractSMPWebPag
         final String sNewUnifiedCert = SMPCertificateHelper.getNormalizedCert (sNewCert);
 
         if (StringHelper.isEmpty (sOldUnifiedCert))
-          aFormErrors.addFieldInfo (FIELD_OLD_CERTIFICATE, "An old certificate must be provided");
+          aFormErrors.addFieldError (FIELD_OLD_CERTIFICATE, "An old certificate must be provided");
         else
         {
           final String sErrorDetails = _getCertificateParsingError (sOldUnifiedCert);
           if (sErrorDetails != null)
-            aFormErrors.addFieldInfo (FIELD_OLD_CERTIFICATE, "The old certificate is invalid: " + sErrorDetails);
+            aFormErrors.addFieldError (FIELD_OLD_CERTIFICATE, "The old certificate is invalid: " + sErrorDetails);
         }
 
         if (StringHelper.isEmpty (sNewUnifiedCert))

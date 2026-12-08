@@ -541,8 +541,13 @@ public final class SMPServiceInformationManagerXML extends
     final ICommonsMap <String, IEndpointUsageInfo> ret = new CommonsHashMap <> ();
     forEachValue (aSI -> {
       final String sDocTypeID = aSI.getDocumentTypeIdentifier ().getURIEncoded ();
-      final IEndpointUsageInfo aInfo = ret.computeIfAbsent (sDocTypeID, k -> new EndpointUsageInfo ());
-      ((EndpointUsageInfo) aInfo).incrementForServiceGroupID (aSI.getServiceGroupID ());
+      // Count each endpoint, like the other backends
+      for (final ISMPProcess aProcess : aSI.getAllProcesses ())
+        for (final ISMPEndpoint aEndpoint : aProcess.getAllEndpoints ())
+        {
+          final IEndpointUsageInfo aInfo = ret.computeIfAbsent (sDocTypeID, k -> new EndpointUsageInfo ());
+          ((EndpointUsageInfo) aInfo).incrementForServiceGroupID (aSI.getServiceGroupID ());
+        }
     });
     return ret;
   }

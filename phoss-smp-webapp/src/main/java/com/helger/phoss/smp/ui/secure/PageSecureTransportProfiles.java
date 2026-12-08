@@ -267,7 +267,7 @@ public class PageSecureTransportProfiles extends AbstractSMPWebPageForm <ISMPTra
       {
         final ISMPTransportProfile aOther = aTransportProfileMgr.getSMPTransportProfileOfID (sID);
         if (aOther != null)
-          aFormErrors.addFieldError (FIELD_ID, "Another transport profile with the same name already exists!");
+          aFormErrors.addFieldError (FIELD_ID, "Another transport profile with the same ID already exists!");
       }
 
     if (StringHelper.isEmpty (sName))

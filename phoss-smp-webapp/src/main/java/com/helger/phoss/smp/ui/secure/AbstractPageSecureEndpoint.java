@@ -874,7 +874,7 @@ public abstract class AbstractPageSecureEndpoint extends AbstractSMPWebPageForm 
                                                    .setCtrl (new HCEdit (new RequestField (FIELD_ENDPOINT_REFERENCE,
                                                                                            aSelectedEndpoint != null ? aSelectedEndpoint.getEndpointReference ()
                                                                                                                      : null)))
-                                                   .setHelpText ("The URL where messsages of this type should be targeted to.")
+                                                   .setHelpText ("The URL where messages of this type should be targeted to.")
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_ENDPOINT_REFERENCE)));
     }
 

@@ -422,10 +422,10 @@ public final class PageSecureRedirect extends AbstractSMPWebPageForm <ISMPRedire
                                                  .setCtrl (new HCTextArea (new RequestField (FIELD_EXTENSION,
                                                                                              aSelectedObject != null ? SMPExtensionUI.getSerializedExtensionsForEdit (aSelectedObject.getExtensions ())
                                                                                                                      : null)).setRows (CSMP.TEXT_AREA_CERT_EXTENSION))
-                                                 .setHelpText ("Optional extension to the service group. If present it must be valid " +
+                                                 .setHelpText ("Optional extension to the redirect. If present it must be valid " +
                                                                (SMPExtensionUI.ONLY_ONE_EXTENSION_ALLOWED ? "XML"
                                                                                                           : "JSON or XML") +
-                                                               "  content!")
+                                                               " content!")
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_EXTENSION)));
   }
 

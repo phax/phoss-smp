@@ -288,7 +288,7 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_SML_INFO)));
 
     aForm.addChild (getUIHandler ().createDataGroupHeader (sDirectoryName));
-    aForm.addFormGroup (new BootstrapFormGroup ().setLabel (sDirectoryName + " connection required?")
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabel (sDirectoryName + " integration required?")
                                                  .setCtrl (new HCCheckBox (new RequestFieldBoolean (FIELD_SML_DIRECTORY_INTEGRATION_REQUIRED,
                                                                                                     aObject.isDirectoryIntegrationRequired ())))
                                                  .setHelpText ("If this checkbox is checked, warnings are emitted if the " +

@@ -55,6 +55,6 @@ public class BusinessCardSMPServiceGroupCallback implements ISMPServiceGroupCall
       m_aBusinessCardMgr.deleteSMPBusinessCard (aBusinessCard, true);
     else
       if (LOGGER.isDebugEnabled ())
-        LOGGER.warn ("Found no BusinessCard for participant ID '" + aParticipantID.getURIEncoded () + "'");
+        LOGGER.debug ("Found no BusinessCard for participant ID '" + aParticipantID.getURIEncoded () + "'");
   }
 }

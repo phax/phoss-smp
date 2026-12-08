@@ -297,8 +297,8 @@ public final class PageSecureEndpointChangeURL extends AbstractSMPWebPage
             aSGSelect.addOption (sSGID, sSGID);
         aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Service group")
                                                      .setCtrl (aSGSelect)
-                                                     .setHelpText ("If a specific service group is selected, the URL change will only happen in the endpoints of the selected service group. Othwerwise the endpoint is changed in ALL service groups with matching endpoints.")
-                                                     .setErrorList (aFormErrors.getListOfField (FIELD_OLD_URL)));
+                                                     .setHelpText ("If a specific service group is selected, the URL change will only happen in the endpoints of the selected service group. Otherwise the endpoint is changed in ALL service groups with matching endpoints.")
+                                                     .setErrorList (aFormErrors.getListOfField (FIELD_SERVICE_GROUP)));
       }
       else
       {
