@@ -16,7 +16,7 @@ The name "${DirectoryName}" is taken from the configuration property `webapp.dir
 * **SML connection required** - if checked, the status box below the menu and the "Tasks/Problems" page warn if the SML connection is not enabled.
 * **SML connection enabled** - if checked, every service group that is created or deleted is also registered at or removed from the selected SML. The SML registration pages in the "Administration" menu are only shown if this is enabled.
 * **SML configuration** - the SML to operate on. Changing it does not move existing registrations from one SML to another.
-* **${DirectoryName} connection required** - if checked, the status box below the menu and the "Tasks/Problems" page warn if the ${DirectoryName} integration is not enabled.
+* **${DirectoryName} integration required** - if checked, the status box below the menu and the "Tasks/Problems" page warn if the ${DirectoryName} integration is not enabled.
 * **${DirectoryName} integration enabled** - if checked, business cards can be managed and published to the ${DirectoryName}. The "Business Cards" menu item is only shown if this is enabled.
 * **${DirectoryName} integration automatic update** - if checked, each creation, modification and deletion of a business card is pushed to the ${DirectoryName} automatically.
 * **${DirectoryName} hostname** - the URL of the ${DirectoryName} server. Only used if the integration is enabled.
