@@ -122,19 +122,27 @@ public class PageSecureSMLRegDelete extends AbstractPageSecureSMLReg
     if (aSMLInfo == null || StringHelper.isEmpty (sSMPID))
       return null;
 
+    // The count is only determined for the SML of the SMP Settings, not for the SML selected in the
+    // form
+    final String sSMLNote = "This refers to the SML '" +
+                            aSMLInfo.getDisplayName () +
+                            "' selected in the SMP Settings. If you select a different SML below, this information does not apply.";
+
     final SMLFirstPage aFirstPage = SMLFirstPage.read (aSMLInfo, sSMPID);
     if (aFirstPage.hasError ())
     {
       return warn (div ("The number of affected participants could not be determined, because the SML could not be queried: " +
-                        aFirstPage.getErrorMessage ())).addChild (div ("Unregistering is still possible - please make sure yourself that no participant is left."));
+                        aFirstPage.getErrorMessage ())).addChild (div ("Unregistering is still possible - please make sure yourself that no participant is left."))
+                                                .addChild (div (sSMLNote));
     }
 
     final int nCount = aFirstPage.getParticipantCount ();
     if (nCount == 0)
-      return success ("The SML currently has no participant registered for this SMP, so unregistering deletes nothing.");
+      return success (div ("The SML currently has no participant registered for this SMP, so unregistering deletes nothing.")).addChild (div (sSMLNote));
 
     final String sCount = aFirstPage.hasMorePages () ? "at least " + nCount : Integer.toString (nCount);
-    return error (div ("Unregistering this SMP deletes " + sCount + " participant(s) at the SML.")).addChild (div (
+    return error (div ("Unregistering this SMP deletes " + sCount + " participant(s) at the SML.")).addChild (div (sSMLNote))
+                                                                                                    .addChild (div (
                                                                                                                    "Every deleted participant becomes free for another SMP to claim, so re-creating them later may fail. Create a reconciliation report first - its ").addChild (code ("all-in-sml.txt"))
                                                                                                                                                                                                                                                                       .addChild (" is the list you need to restore them."));
   }

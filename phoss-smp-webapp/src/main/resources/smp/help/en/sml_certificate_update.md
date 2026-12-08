@@ -2,7 +2,7 @@
 
 This page tells the SML in advance that this SMP will use a new certificate from a certain date on.
 The SML links the SMP ID to the certificate used for the registration, so a new certificate must be announced to the SML before it is used.
-This is a custom extension of the SML software of the European Commission (BDMSL) and only works with the EC SML instances.
+This is a custom extension of the BDMSL web service and only works with DomiSML implementations.
 
 **What happens in the background**
 
@@ -22,6 +22,6 @@ This page does not change the keystore or any SMP setting.
 **Before and after**
 
 * This page is only shown in the menu if the SML connection is enabled in the "SMP Settings", and it only works if an SML is selected there and a valid keystore is configured.
-* This step must be done while the old certificate is still installed and valid. If the current certificate is already expired, the form is not shown; in that case contact EC-EDELIVERY-SUPPORT@ec.europa.eu with your SMP ID, the new certificate and the requested exchange date.
+* This step must be done while the old certificate is still installed and valid. If the current certificate is already expired, the form is not shown; in that case contact the operator of your SML with your SMP ID, the new certificate and the requested exchange date. There is no generic contact point; **for the SML of the European Commission only**, the contact is EC-EDELIVERY-SUPPORT@ec.europa.eu.
 * The certificate of this SMP is not exchanged automatically. At the migration date you must install the new key and certificate in the configured keystore (`smp.keystore.path`) yourself, and then either restart the SMP or use "Reload keystore" on the "Certificate Information" page.
 * If the configuration property `smp.hredelivery.extension` is enabled, a warning is shown, because the Croatian AMS does not seem to offer this interface.

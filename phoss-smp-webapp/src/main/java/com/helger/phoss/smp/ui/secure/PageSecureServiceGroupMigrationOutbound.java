@@ -274,7 +274,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
                                                   @NonNull final BootstrapForm aForm,
                                                   @Nullable final ISMPParticipantMigration aSelectedObject)
                         {
-                          aForm.addChild (question ("Are you sure you want to fianlize the outbound Participant Migration for '" +
+                          aForm.addChild (question ("Are you sure you want to finalize the outbound Participant Migration for '" +
                                                     aSelectedObject.getParticipantIdentifier ().getURIEncoded () +
                                                     "'? This action will delete the Service Group in this SMP."));
                         }

@@ -65,6 +65,9 @@ public class PageSecureSMLRegUpdate extends AbstractPageSecureSMLReg
     final ISMLInfo aSMLInfo = SMPMetaManager.getSMLInfoMgr ().getSMLInfoOfID (sSMLID);
     final String sLogicalAddress = aWPEC.params ().getAsStringTrimmed (FIELD_LOGICAL_ADDRESS);
 
+    if (aSMLInfo == null)
+      aFormErrors.addFieldError (FIELD_SML_ID, "A valid SML must be selected!");
+
     if (StringHelper.isEmpty (sLogicalAddress))
       aFormErrors.addFieldError (FIELD_LOGICAL_ADDRESS,
                                  "A logical address must be provided in the form 'http://smp.example.org'!");
