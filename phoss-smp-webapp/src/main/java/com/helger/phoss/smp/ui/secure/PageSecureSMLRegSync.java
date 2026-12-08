@@ -223,13 +223,6 @@ public final class PageSecureSMLRegSync extends AbstractPageSecureSMLReg
       // Never reached - the action performs a redirect
     }
 
-    aNodeList.addChild (info ("Compare the Service Groups of this SMP with the participants the SML has registered for it. " +
-                              "This reads the complete participant list from the SML, so it runs in the background and the " +
-                              "created report is stored on the server."));
-    aNodeList.addChild (div ("The report lists the participants that exist here but are ").addChild (em ("not"))
-                                                                                          .addChild (" registered at the SML - those cannot be resolved via DNS - and the participants the SML has registered for this SMP that do ")
-                                                                                          .addChild (em ("not"))
-                                                                                          .addChild (" exist here - those resolve to this SMP, which then answers HTTP 404."));
 
     final long nServiceGroupCount = SMPMetaManager.getServiceGroupMgr ().getSMPServiceGroupCount ();
     if (nServiceGroupCount == 0)

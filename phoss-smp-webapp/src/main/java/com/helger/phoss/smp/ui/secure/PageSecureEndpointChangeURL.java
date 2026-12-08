@@ -333,8 +333,7 @@ public final class PageSecureEndpointChangeURL extends AbstractSMPWebPage
                                                        .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                        .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the URLs of multiple endpoints at once. This is e.g. helpful when the underlying server got a new URL."),
-                                               div ("Currently " +
+      aNodeList.addChild (info ().addChildren (div ("Currently " +
                                                     (nTotalEndpointCount == 1 ? "1 endpoint is"
                                                                               : nTotalEndpointCount +
                                                                                 " endpoints are") +

@@ -172,7 +172,6 @@ public class PageSecureSMLRegUpdate extends AbstractPageSecureSMLReg
       // Update SMP at SML
       {
         final BootstrapForm aForm = getUIHandler ().createFormSelf (aWPEC);
-        aForm.addChild (info ("Update this SMP at the SML. This must only be done when the host name of the SMP changed!"));
         aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("SML")
                                                      .setCtrl (new HCSMLSelect (new RequestField (FIELD_SML_ID,
                                                                                                   aDefaultSML == null ? null

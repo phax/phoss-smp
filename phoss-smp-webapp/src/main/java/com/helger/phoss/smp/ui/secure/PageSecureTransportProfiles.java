@@ -299,8 +299,6 @@ public class PageSecureTransportProfiles extends AbstractSMPWebPageForm <ISMPTra
     final HCNodeList aNodeList = aWPEC.getNodeList ();
     final ISMPTransportProfileManager aTransportProfileMgr = SMPMetaManager.getTransportProfileMgr ();
 
-    aNodeList.addChild (info ("This page lets you create custom transport profiles that can be used in service information endpoints."));
-
     final ICommonsList <ISMPTransportProfile> aList = aTransportProfileMgr.getAllSMPTransportProfiles ();
 
     final BootstrapButtonToolbar aToolbar = new BootstrapButtonToolbar (aWPEC);

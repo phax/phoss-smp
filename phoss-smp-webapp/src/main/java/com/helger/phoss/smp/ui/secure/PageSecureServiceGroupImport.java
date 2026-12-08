@@ -41,7 +41,6 @@ import com.helger.phoss.smp.exchange.ImportActionItem;
 import com.helger.phoss.smp.exchange.ImportSummary;
 import com.helger.phoss.smp.exchange.ServiceGroupImport;
 import com.helger.phoss.smp.rest.APIExecutorImportXMLVer1;
-import com.helger.phoss.smp.settings.ISMPSettings;
 import com.helger.phoss.smp.ui.AbstractSMPWebPage;
 import com.helger.phoss.smp.ui.SMPCommonUI;
 import com.helger.phoss.smp.ui.secure.hc.HCUserSelect;
@@ -93,7 +92,6 @@ public final class PageSecureServiceGroupImport extends AbstractSMPWebPage
   {
     final HCNodeList aNodeList = aWPEC.getNodeList ();
     final Locale aDisplayLocale = aWPEC.getDisplayLocale ();
-    final ISMPSettings aSettings = SMPMetaManager.getSettings ();
     final ISMPServiceGroupManager aServiceGroupMgr = SMPMetaManager.getServiceGroupMgr ();
     final ISMPBusinessCardManager aBusinessCardMgr = SMPMetaManager.getBusinessCardMgr ();
     final IUserManager aUserMgr = PhotonSecurityManager.getUserMgr ();
@@ -188,8 +186,6 @@ public final class PageSecureServiceGroupImport extends AbstractSMPWebPage
       }
     }
 
-    final boolean bHandleBusinessCards = aSettings.isDirectoryIntegrationEnabled ();
-
     if (aImportResultUL.hasChildren ())
     {
       final BootstrapCard aPanel = new BootstrapCard ();
@@ -197,10 +193,6 @@ public final class PageSecureServiceGroupImport extends AbstractSMPWebPage
       aPanel.createAndAddBody ().addChild (aImportResultUL);
       aNodeList.addChild (aPanel);
     }
-
-    aNodeList.addChild (info ("Import service groups incl. all endpoints" +
-                              (bHandleBusinessCards ? " and business cards" : "") +
-                              " from a file."));
 
     final BootstrapForm aForm = aNodeList.addAndReturnChild (getUIHandler ().createFormFileUploadSelf (aWPEC));
 

@@ -140,8 +140,6 @@ public final class PageSecureUserTotpAdmin extends AbstractSMPWebPage
       return;
     }
 
-    aNodeList.addChild (info ("This page lists all users that started or finished the setup of two-factor authentication. Resetting the two-factor authentication of a user removes the second factor of that user, so that the user can log in with login name and password only."));
-
     final ICommonsList <ISMPUserTotp> aAllTotps = aTotpMgr.getAllTotps ();
 
     final BootstrapTable aTable = new BootstrapTable (new DTCol ("User"),

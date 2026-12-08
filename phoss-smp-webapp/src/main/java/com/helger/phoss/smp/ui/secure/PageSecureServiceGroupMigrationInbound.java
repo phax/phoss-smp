@@ -33,7 +33,6 @@ import com.helger.diagnostics.error.SingleError;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.forms.HCEdit;
 import com.helger.html.hc.html.forms.HCTextArea;
-import com.helger.html.hc.html.grouping.HCOL;
 import com.helger.html.hc.html.tabular.HCRow;
 import com.helger.html.hc.html.tabular.HCTable;
 import com.helger.html.hc.html.tabular.IHCCell;
@@ -530,16 +529,6 @@ public final class PageSecureServiceGroupMigrationInbound extends AbstractSMPWeb
     if (SMPServerConfiguration.isHREdeliveryExtensionMode ())
     {
       aNodeList.addChild (warn (HR_EXT_WARNING));
-    }
-
-    {
-      final HCOL aOL = new HCOL ();
-      aOL.addItem ("The migration was initiated by another SMP, and the SML must have been informed about the upcoming migration");
-      aOL.addItem ("This SMP, that is taking over the Service Group, must acknowledge the migration by providing the same migration code (created by the other SMP) to the SML");
-      aOL.addItem ("If the migration was successful, the Service Group must be deleted from the other SMP, ideally a temporary redirect to the new SMP is created");
-      aNodeList.addChild (info ().addChild (div ("The process of migrating a Service Group to another SMP consists of multiple steps:"))
-                                 .addChild (aOL)
-                                 .addChild (div ("If a Migration is unsuccessful, it can be retried later.")));
     }
 
     EValidity eCanMigrate = EValidity.VALID;

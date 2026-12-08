@@ -540,8 +540,6 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
     final XMLOffsetDateTime aNowXMLDT = XMLOffsetDateTime.of (aNowDT);
     final XMLOffsetDateTime aNowPlusXMLDT = XMLOffsetDateTime.of (aNowPlusDT);
 
-    aNodeList.addChild (info ("This page tries to identify upcoming tasks and potential problems in the SMP configuration. It is meant to highlight immediate and upcoming action items as well as potential misconfiguration."));
-
     final HCOL aOL = new HCOL ();
 
     // Check for default password

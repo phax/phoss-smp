@@ -93,9 +93,6 @@ public final class PageSecureSMPIdentifierMappings extends AbstractSMPWebPage
     final ICommonsOrderedMap <String, NiceNameEntry> aDocTypeEntries = NiceNameManager.getAllDocumentTypeMappings ();
     final ICommonsOrderedMap <String, NiceNameEntry> aProcEntries = NiceNameManager.getAllProcessMappings ();
 
-    if (aDocTypeEntries.isNotEmpty () || aProcEntries.isNotEmpty ())
-      aNodeList.addChild (info ("The lists below are only for display purposes. The lists are not in any way limiting the registration possibilities in the Endpoints."));
-
     final BootstrapButtonToolbar aToolbar = aNodeList.addAndReturnChild (new BootstrapButtonToolbar (aWPEC));
     aToolbar.addChild (new BootstrapButton ().addChild ("Reload")
                                              .setIcon (EDefaultIcon.REFRESH)

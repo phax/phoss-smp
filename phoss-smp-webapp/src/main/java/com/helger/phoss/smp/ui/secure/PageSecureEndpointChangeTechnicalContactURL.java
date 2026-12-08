@@ -331,8 +331,7 @@ public final class PageSecureEndpointChangeTechnicalContactURL extends AbstractS
                                                        .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                        .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the technical contact URLs of multiple endpoints at once. This is e.g. helpful when the support contact page of your organization changed."),
-                                               div ("Currently " +
+      aNodeList.addChild (info ().addChildren (div ("Currently " +
                                                     (nTotalEndpointCount == 1 ? "1 endpoint is"
                                                                               : nTotalEndpointCount +
                                                                                 " endpoints are") +

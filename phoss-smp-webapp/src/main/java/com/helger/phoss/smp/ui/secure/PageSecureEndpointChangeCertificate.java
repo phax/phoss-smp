@@ -343,8 +343,7 @@ public final class PageSecureEndpointChangeCertificate extends AbstractSMPWebPag
                                                  .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                  .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the certificates of multiple endpoints at once. This is e.g. helpful when the old certificate expired."),
-                                               div ("Currently " +
+      aNodeList.addChild (info ().addChildren (div ("Currently " +
                                                     (nTotalEndpointCount == 1 ? "1 endpoint is"
                                                                               : nTotalEndpointCount +
                                                                                 " endpoints are") +

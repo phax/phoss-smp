@@ -374,8 +374,7 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
 
     if (bShowList)
     {
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the owner of multiple service groups at once. This is e.g. helpful when a user leaves your organisation."),
-                                               div ("Currently " +
+      aNodeList.addChild (info ().addChildren (div ("Currently " +
                                                     (aSGIDsPerOwner.size () == 1 ? "1 user owns"
                                                                                  : aSGIDsPerOwner.size () +
                                                                                    " users own") +
