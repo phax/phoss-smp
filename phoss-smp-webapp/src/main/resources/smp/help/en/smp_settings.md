@@ -10,6 +10,8 @@ As soon as the settings are saved on this page, they are stored in the backend (
 
 **Options**
 
+The name "${DirectoryName}" is taken from the configuration property `webapp.directory.name` (default "Peppol Directory"), so the Directory options may be labelled differently on other installations.
+
 * **REST writable API disabled** - if checked, all writing REST APIs (create, change and delete of service groups, service metadata, business cards and custom properties, as well as import, migration and bulk changes) reject all calls. Reading is not affected, and neither is this management GUI.
 * **SML connection required** - if checked, the status box below the menu and the "Tasks/Problems" page warn if the SML connection is not enabled.
 * **SML connection enabled** - if checked, every service group that is created or deleted is also registered at or removed from the selected SML. The SML registration pages in the "Administration" menu are only shown if this is enabled.
