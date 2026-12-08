@@ -20,6 +20,6 @@ This page does not change any SMP setting.
 
 **Before and after**
 
-* This page is only available if the SML connection is enabled in the "SMP Settings" and a valid keystore is configured.
+* This page is only shown in the menu if the SML connection is enabled in the "SMP Settings", and it only works if a valid keystore is configured.
 * The registration must only be done once per SMP and SML. To change the logical address later, use "Update SML Registration"; to remove the SMP, use "Unregister from SML".
 * Service groups that were created while the SML connection was disabled are not known to the SML. Use "Reconcile participants" to find them and "Repair SML differences" to register them.
