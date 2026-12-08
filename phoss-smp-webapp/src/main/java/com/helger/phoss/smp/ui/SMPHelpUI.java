@@ -33,8 +33,11 @@ import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringReplace;
+import com.helger.html.css.DefaultCSSClassProvider;
+import com.helger.html.css.ICSSClassProvider;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.grouping.HCDiv;
+import com.helger.html.hc.html.textlevel.HCSpan;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phoss.smp.app.SMPWebAppConfiguration;
@@ -42,9 +45,9 @@ import com.helger.phoss.smp.ui.secure.SecureSessionState;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.alert.BootstrapInfoBox;
 import com.helger.photon.bootstrap5.button.BootstrapButton;
-import com.helger.photon.bootstrap5.button.EBootstrapButtonSize;
 import com.helger.photon.bootstrap5.button.EBootstrapButtonType;
 import com.helger.photon.bootstrap5.utils.BootstrapCollapseHelper;
+import com.helger.photon.icon.fontawesome6.EFontAwesome6Icon;
 import com.helger.photon.markdown.MarkdownConfiguration;
 import com.helger.photon.markdown.MarkdownProcessor;
 import com.helger.photon.uicore.icon.EDefaultIcon;
@@ -55,9 +58,10 @@ import com.helger.photon.uicore.page.WebPageExecutionContext;
  * file in the class path at <code>smp/help/{language}/{pageID}.md</code>. If no file exists for the
  * language of the display locale, the English one is used. Pages without a help file show no help.
  * <p>
- * If the extended help is enabled for the current session (see
- * {@link SecureSessionState#isExtendedHelpEnabled()}), the help text is shown expanded above the
- * page content. Otherwise only a small button is shown, that expands the help text on demand.
+ * The help text is shown in a box above the page content, that can be collapsed and expanded with
+ * the chevron in its header. If the extended help is enabled for the current session (see
+ * {@link SecureSessionState#isExtendedHelpEnabled()}), the box is initially expanded, otherwise it
+ * is initially collapsed.
  * </p>
  * The following placeholders are replaced in the help texts:
  * <ul>
@@ -72,6 +76,9 @@ import com.helger.photon.uicore.page.WebPageExecutionContext;
 public final class SMPHelpUI
 {
   public static final String PLACEHOLDER_DIRECTORY_NAME = "${DirectoryName}";
+
+  private static final ICSSClassProvider CSS_CLASS_HELP_TOGGLE = DefaultCSSClassProvider.create ("smp-help-toggle");
+  private static final ICSSClassProvider CSS_CLASS_HELP_CHEVRON = DefaultCSSClassProvider.create ("smp-help-chevron");
 
   private static final String HELP_BASE_PATH = "smp/help/";
   private static final String DEFAULT_LANGUAGE = "en";
@@ -181,22 +188,34 @@ public final class SMPHelpUI
     if (aHelpNode == null)
       return;
 
-    final HCNodeList aNodeList = aWPEC.getNodeList ();
-    final BootstrapInfoBox aBox = new BootstrapInfoBox ().addChild (aHelpNode);
+    // The header toggles the body; the chevron is rotated via CSS
+    final BootstrapButton aToggle = new BootstrapButton (EBootstrapButtonType.LINK).addClasses (CSS_CLASS_HELP_TOGGLE,
+                                                                                                CBootstrapCSS.P_0,
+                                                                                                CBootstrapCSS.W_100,
+                                                                                                CBootstrapCSS.D_FLEX,
+                                                                                                CBootstrapCSS.ALIGN_ITEMS_CENTER,
+                                                                                                CBootstrapCSS.TEXT_START)
+                                                                                   .addChild (EDefaultIcon.HELP.getAsNode ())
+                                                                                   .addChild (new HCSpan ().addClass (CBootstrapCSS.MS_2)
+                                                                                                           .addChild ("Help on this page"))
+                                                                                   .addChild (EFontAwesome6Icon.CHEVRON_DOWN.getAsNode ()
+                                                                                                                            .addClasses (CSS_CLASS_HELP_CHEVRON,
+                                                                                                                                         CBootstrapCSS.MS_AUTO));
+    final HCDiv aBody = new HCDiv ().addChild (new HCDiv ().addClass (CBootstrapCSS.MT_2).addChild (aHelpNode));
+    BootstrapCollapseHelper.makeCollapsible (aToggle, aBody);
+
     if (isExtendedHelpEnabled ())
     {
-      // Always show
-      aNodeList.addChild (aBox);
+      // Initially expanded
+      aBody.addClass (CBootstrapCSS.SHOW);
+      aToggle.customAttrs ().setAriaExpanded (true);
     }
     else
     {
-      // Show on demand only
-      final BootstrapButton aToggle = new BootstrapButton (EBootstrapButtonType.OUTLINE_INFO,
-                                                           EBootstrapButtonSize.SMALL).setIcon (EDefaultIcon.HELP)
-                                                                                      .addChild ("Help on this page");
-      BootstrapCollapseHelper.makeCollapsible (aToggle, aBox);
-      aNodeList.addChild (new HCDiv ().addClass (CBootstrapCSS.MB_2).addChild (aToggle));
-      aNodeList.addChild (aBox);
+      // Initially collapsed
+      aToggle.addClass (CBootstrapCSS.COLLAPSED);
     }
+
+    aWPEC.getNodeList ().addChild (new BootstrapInfoBox ().addChild (aToggle).addChild (aBody));
   }
 }
