@@ -36,6 +36,7 @@ import com.helger.peppol.sml.ESML;
 import com.helger.phoss.smp.config.SMPConfig;
 import com.helger.phoss.smp.config.SMPConfigProvider;
 import com.helger.phoss.smp.domain.SMPMetaManager;
+import com.helger.phoss.smp.settings.SMPSettings;
 import com.helger.photon.jetty.JettyRunner;
 import com.helger.servlet.StaticServerInfo;
 
@@ -100,7 +101,8 @@ public class SMPServerRESTTestRule extends ExternalResource
                                      "https://dummy-directory.from.unitests.com",
                                      false,
                                      false,
-                                     ESML.DEVELOPMENT_LOCAL.getID ());
+                                     ESML.DEVELOPMENT_LOCAL.getID (),
+                                     SMPSettings.DEFAULT_SMP_UI_EXTENDED_HELP_ENABLED);
 
     LOGGER.info ("Finished SMPServerRESTTestRule before. Listening at '" + getFullURL () + "'");
   }

@@ -61,7 +61,7 @@ public final class SMPSettingsManagerMongoDBTest
       final ISMPSettingsManager aMgr = SMPMetaManager.getSettingsMgr ();
       final ISMPSettings aSettings = aMgr.getSettings ();
       assertNotNull (aSettings);
-      aMgr.updateSettings (true, true, true, true, "v1", true, true, aSMLInfo.getID ());
+      aMgr.updateSettings (true, true, true, true, "v1", true, true, aSMLInfo.getID (), false);
       assertTrue (aSettings.isRESTWritableAPIDisabled ());
       assertTrue (aSettings.isDirectoryIntegrationRequired ());
       assertTrue (aSettings.isDirectoryIntegrationEnabled ());
@@ -70,8 +70,9 @@ public final class SMPSettingsManagerMongoDBTest
       assertTrue (aSettings.isSMLRequired ());
       assertTrue (aSettings.isSMLEnabled ());
       assertEquals (aSMLInfo, aSettings.getSMLInfo ());
+      assertFalse (aSettings.isExtendedHelpEnabled ());
 
-      aMgr.updateSettings (false, false, false, false, "v2", false, false, aSMLInfo.getID ());
+      aMgr.updateSettings (false, false, false, false, "v2", false, false, aSMLInfo.getID (), true);
       assertFalse (aSettings.isRESTWritableAPIDisabled ());
       assertFalse (aSettings.isDirectoryIntegrationRequired ());
       assertFalse (aSettings.isDirectoryIntegrationEnabled ());
@@ -80,6 +81,7 @@ public final class SMPSettingsManagerMongoDBTest
       assertFalse (aSettings.isSMLRequired ());
       assertFalse (aSettings.isSMLEnabled ());
       assertEquals (aSMLInfo, aSettings.getSMLInfo ());
+      assertTrue (aSettings.isExtendedHelpEnabled ());
     }
     finally
     {

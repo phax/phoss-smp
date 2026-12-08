@@ -61,6 +61,15 @@ public abstract class AbstractSMPWebPageForm <DATATYPE extends IHasID <String>> 
   }
 
   @Override
+  protected void beforeFillContent (@NonNull final WebPageExecutionContext aWPEC)
+  {
+    super.beforeFillContent (aWPEC);
+
+    // Add the help text of this page (if any)
+    SMPHelpUI.addPageHelp (aWPEC, getID ());
+  }
+
+  @Override
   protected void onInputFormError (@NonNull final WebPageExecutionContext aWPEC,
                                    @NonNull final FormErrorList aFormErrors)
   {

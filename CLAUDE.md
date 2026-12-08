@@ -166,7 +166,13 @@ The management UI uses the **ph-oton / Photon** framework (Bootstrap 5, server-s
 | `/ping/*` | `PingPongServlet` | Liveness probe |
 | `/logout/*` | `SMPLogoutServlet` | Logout |
 
-UI page classes extend `AbstractSMPWebPageForm` or `AbstractSMPWebPageSimpleForm`.
+UI page classes extend `AbstractSMPWebPage`, `AbstractSMPWebPageForm` or `AbstractSMPWebPageSimpleForm`.
+
+### Help texts (8.9.0+)
+
+The help text of a page is the Markdown file `phoss-smp-webapp/src/main/resources/smp/help/{language}/{pageID}.md` (English `en` is the fallback), rendered with `ph-oton-markdown` by `SMPHelpUI`. The three page base classes add it in `beforeFillContent`, so a new help text needs no code change. The placeholder `${DirectoryName}` is replaced with the configured Directory name. Help texts must be derived from the code of the page, and `SMPHelpUITest` checks that each file belongs to a `CMenuSecure` page ID.
+
+Whether the help is shown expanded or only on demand is `SecureSessionState.isExtendedHelpEnabled ()`: the per-session choice of the *Extended help* navbar button (`CAjax.FUNCTION_TOGGLE_EXTENDED_HELP`), otherwise the GUI setting `ISMPSettings.isExtendedHelpEnabled ()` (`smp.ui.extendedhelp.enabled`, default `true`). Per-user settings are not available yet, because ph-oton has no generic per-user settings (phax/ph-oton#62).
 
 ## SQL Backend Details
 
@@ -236,6 +242,7 @@ smp.totp.enabled = false       # two-factor auth (TOTP) for the management GUI; 
 smp.totp.issuer = ...          # issuer shown in the authenticator app; defaults to the application title
 smp.readonly = false           # read-only mode: no GUI, no writing REST APIs, backend never modified; restart required
 smp.security.predefined.create = true  # create the predefined users, user groups and roles on startup; false if managed externally
+smp.ui.extendedhelp.enabled = true     # GUI setting: show the extended help texts expanded by default; changeable on the "SMP Settings" page
 
 # Reverse proxy support
 smp.forceroot = false          # Set true when behind a reverse proxy stripping context path

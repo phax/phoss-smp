@@ -70,6 +70,8 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
   private static final String FIELD_SMP_DIRECTORY_INTEGRATION_AUTO_UPDATE = "smppdiau";
   private static final String FIELD_SMP_DIRECTORY_HOSTNAME = "smppdh";
 
+  private static final String FIELD_UI_EXTENDED_HELP_ENABLED = "uiexthelp";
+
   public PageSecureSMPSettings (@NonNull @Nonempty final String sID)
   {
     super (sID, "SMP Settings");
@@ -145,6 +147,17 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
       aTable.addFormGroup (new BootstrapFormGroup ().setLabel (sDirectoryName + " hostname")
                                                     .setCtrl (HCA.createLinkedWebsite (aObject.getDirectoryHostName ())));
     }
+
+    {
+      final BootstrapCard aCard = aNodeList.addAndReturnChild (new BootstrapCard ());
+      aCard.createAndAddHeader ().addChild ("User Interface");
+      final BootstrapCardBody aCardBody = aCard.createAndAddBody ();
+
+      final BootstrapViewForm aTable = aCardBody.addAndReturnChild (new BootstrapViewForm ());
+      aTable.addFormGroup (new BootstrapFormGroup ().setLabel ("Show extended help texts by default?")
+                                                    .setCtrl (EPhotonCoreText.getYesOrNo (aObject.isExtendedHelpEnabled (),
+                                                                                          aDisplayLocale)));
+    }
   }
 
   @Override
@@ -175,6 +188,10 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
                                                          .isCheckBoxChecked (FIELD_SMP_DIRECTORY_INTEGRATION_AUTO_UPDATE,
                                                                              SMPSettings.DEFAULT_SMP_DIRECTORY_INTEGRATION_AUTO_UPDATE);
     final String sDirectoryHostName = aWPEC.params ().getAsStringTrimmed (FIELD_SMP_DIRECTORY_HOSTNAME);
+
+    final boolean bExtendedHelpEnabled = aWPEC.params ()
+                                              .isCheckBoxChecked (FIELD_UI_EXTENDED_HELP_ENABLED,
+                                                                  SMPSettings.DEFAULT_SMP_UI_EXTENDED_HELP_ENABLED);
 
     if (bSMLActive && !SMPKeyManager.isKeyStoreValid ())
       aFormErrors.addFieldError (FIELD_SML_ACTIVE,
@@ -209,7 +226,8 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
                                      sDirectoryHostName,
                                      bSMLActive,
                                      bSMLRequired,
-                                     aSMLInfo == null ? null : aSMLInfo.getID ());
+                                     aSMLInfo == null ? null : aSMLInfo.getID (),
+                                     bExtendedHelpEnabled);
       aWPEC.postRedirectGetInternal (success ("The SMP settings were successfully saved."));
     }
   }
@@ -239,7 +257,7 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
     aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("REST writable API disabled?")
                                                  .setCtrl (new HCCheckBox (new RequestFieldBoolean (FIELD_SMP_REST_WRITABLE_API_DISABLED,
                                                                                                     aObject.isRESTWritableAPIDisabled ())))
-                                                 .setHelpText ("If this checkbox is checked, all non-standard writing REST APIs are disabled.")
+                                                 .setHelpText ("If this checkbox is checked, all writing REST APIs are disabled.")
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_SMP_REST_WRITABLE_API_DISABLED)));
 
     aForm.addChild (getUIHandler ().createDataGroupHeader ("SMK/SML"));
@@ -302,5 +320,14 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
                                                                sDirectoryName +
                                                                " integration (see above) is enabled.")
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_SMP_DIRECTORY_HOSTNAME)));
+
+    aForm.addChild (getUIHandler ().createDataGroupHeader ("User Interface"));
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Show extended help texts by default?")
+                                                 .setCtrl (new HCCheckBox (new RequestFieldBoolean (FIELD_UI_EXTENDED_HELP_ENABLED,
+                                                                                                    aObject.isExtendedHelpEnabled ())))
+                                                 .setHelpText ("If this checkbox is checked, the explanations of the pages and their background processes are shown expanded by default. " +
+                                                               "Otherwise they are only shown on demand. " +
+                                                               "Each user may change this for the current session with the 'Extended help' button at the top.")
+                                                 .setErrorList (aFormErrors.getListOfField (FIELD_UI_EXTENDED_HELP_ENABLED)));
   }
 }

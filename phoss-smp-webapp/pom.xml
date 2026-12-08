@@ -104,6 +104,10 @@
       <artifactId>ph-oton-icon-fontawesome6</artifactId>
     </dependency>
     <dependency>
+      <groupId>com.helger.photon</groupId>
+      <artifactId>ph-oton-markdown</artifactId>
+    </dependency>
+    <dependency>
       <groupId>com.helger.peppol.ui</groupId>
       <artifactId>peppol-ui</artifactId>
     </dependency>
