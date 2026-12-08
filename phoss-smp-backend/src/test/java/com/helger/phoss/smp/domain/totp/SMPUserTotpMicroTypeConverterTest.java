@@ -44,6 +44,7 @@ public final class SMPUserTotpMicroTypeConverterTest
     assertEquals (aSrc.getSecret (), aDst.getSecret ());
     assertTrue (aSrc.isEnabled () == aDst.isEnabled ());
     assertEquals (aSrc.getRegistrationDateTime (), aDst.getRegistrationDateTime ());
+    assertEquals (aSrc.getConfirmationDateTime (), aDst.getConfirmationDateTime ());
     assertEquals (aSrc.getLastUsedTimeSlot (), aDst.getLastUsedTimeSlot ());
     assertEquals (aSrc.getAllRecoveryCodeHashes (), aDst.getAllRecoveryCodeHashes ());
   }
@@ -53,6 +54,7 @@ public final class SMPUserTotpMicroTypeConverterTest
   {
     final LocalDateTime aNow = PDTFactory.getCurrentLocalDateTime ();
     final SMPUserTotp aSrc = new SMPUserTotp ("user1", "ABCDEFGHIJKLMNOP", false, aNow, null, null);
+    assertNull (aSrc.getConfirmationDateTime ());
     assertNull (aSrc.getLastUsedTimeSlot ());
     assertTrue (aSrc.getAllRecoveryCodeHashes ().isEmpty ());
     _testRoundTrip (aSrc);
@@ -67,6 +69,7 @@ public final class SMPUserTotpMicroTypeConverterTest
                                               "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
                                               true,
                                               aNow,
+                                              aNow.plusMinutes (2),
                                               Long.valueOf (123456789L),
                                               aHashes);
     assertEquals (3, aSrc.getRecoveryCodeCount ());

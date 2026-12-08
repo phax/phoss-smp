@@ -56,6 +56,18 @@ public interface ISMPUserTotp extends IHasID <String>
   LocalDateTime getRegistrationDateTime ();
 
   /**
+   * @return The date and time when this enrollment was confirmed by the user. May be
+   *         <code>null</code> if the enrollment is still pending, or if it was confirmed before
+   *         this date was stored (before v8.9.0).
+   * @since 8.9.0
+   */
+  @Nullable
+  default LocalDateTime getConfirmationDateTime ()
+  {
+    return null;
+  }
+
+  /**
    * @return The last successfully used TOTP time slot. It is stored to prevent a replay of the very
    *         same one-time password within its validity window.
    */

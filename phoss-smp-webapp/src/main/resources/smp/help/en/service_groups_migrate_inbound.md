@@ -9,7 +9,7 @@ The tab "Migrated" lists all participants taken over this way. Failed attempts a
 2. Click "Start Participant Migration", enter both values and click "Migrate".
 3. This SMP sends the participant ID, the migration key and the SMP ID from `sml.smpid` to the SML ("migrate"). If the SML rejects the call, nothing is changed on this SMP and the form is shown again with the error, so you can correct the input and retry.
 4. If the SML accepts it, the participant is now registered for this SMP. The Service Group is created locally, without registering it at the SML a second time, and the migration is stored as "Migrated".
-5. Inform the operator of the other SMP that the migration was successful, so that they can finalise it, which deletes the Service Group there.
+5. Inform the operator of the other SMP that the migration was successful. Ideally they create temporary redirects to this SMP, because senders may still use a cached DNS entry pointing to the other SMP for up to 24 hours. After that period they finalise the migration, which deletes the Service Group there.
 
 Only the Service Group itself is created. Endpoints, redirects and a business card are not transferred and must be created on this SMP afterwards.
 

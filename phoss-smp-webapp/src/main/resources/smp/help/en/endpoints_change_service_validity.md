@@ -25,6 +25,9 @@ At least one of the two dates must be changed. If both are set, "Not before" mus
 **Before and after**
 
 * At least one service group must exist before this page can be used.
-* Unlike the "Endpoint List" page, the bulk change does not check whether the new validity periods overlap with those of other endpoints, nor whether a newly set date conflicts with the date that is kept unchanged.
+* **The bulk change does fewer checks than the "Endpoint List" page.** It only checks the two dates entered here against each other. It does not check:
+    * whether a newly set date conflicts with the date that is kept unchanged. E.g. setting "Not after" to a date before the existing "Not before" of an endpoint makes that endpoint never valid.
+    * whether the validity periods of endpoints with the same service group, process and transport profile overlap afterwards. E.g. if an old and a new endpoint were valid one after the other, setting the same dates on both makes them overlap, and senders cannot tell which one to use.
+* Check the result on the "Endpoint List" page. The "Tasks/Problems" page reports endpoints that are not yet active or no longer active.
 * Unlike a change on the "Endpoint List" page, the bulk change does not push the affected participants to the ${DirectoryName}.
 * The change cannot be undone automatically.

@@ -37,6 +37,7 @@ import com.helger.html.hc.html.tabular.HCTable;
 import com.helger.html.hc.html.textlevel.HCA;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.html.hc.impl.HCTextNode;
+import com.helger.peppol.ui.CertificateUI;
 import com.helger.peppol.ui.nicename.NiceNameUI;
 import com.helger.peppolid.CIdentifier;
 import com.helger.peppolid.IDocumentTypeIdentifier;
@@ -78,6 +79,8 @@ import com.helger.photon.uictrls.datatables.ajax.DataTablesOnDemandHelper;
 import com.helger.photon.uictrls.datatables.ajax.DataTablesOnDemandRequest;
 import com.helger.photon.uictrls.datatables.ajax.DataTablesOnDemandResult;
 import com.helger.photon.uictrls.datatables.column.DTCol;
+import com.helger.security.certificate.CertificateDecodeHelper;
+import com.helger.security.certificate.CertificateHelper;
 import com.helger.smpclient.extension.SMPExtensionList;
 import com.helger.typeconvert.collection.StringMap;
 import com.helger.url.ISimpleURL;
@@ -93,6 +96,7 @@ public final class PageSecureRedirect extends AbstractSMPWebPageForm <ISMPRedire
   private static final String FIELD_DOCTYPE_ID = "doctypeid";
   private static final String FIELD_REDIRECT_TO = "redirectto";
   private static final String FIELD_SUBJECT_UNIQUE_IDENTIFIER = "suidentifier";
+  private static final String FIELD_CERTIFICATE = "certificate";
   private static final String FIELD_EXTENSION = "extension";
 
   private static final String ATTR_SERVICE_GROUP = "$servicegroup";
@@ -260,6 +264,13 @@ public final class PageSecureRedirect extends AbstractSMPWebPageForm <ISMPRedire
                                                                                     HC_Target.BLANK)));
     aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Subject unique identifier")
                                                  .setCtrl (aSelectedObject.getSubjectUniqueIdentifier ()));
+    if (aSelectedObject.hasCertificate ())
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Certificate")
+                                                   .setCtrl (CertificateUI.createCertificateDetailsTable (null,
+                                                                                                          aSelectedObject.getCertificate (),
+                                                                                                          SMPMetaManager.getTimestampMgr ()
+                                                                                                                        .getCurrentDateTime (),
+                                                                                                          aWPEC.getDisplayLocale ())));
     if (aSelectedObject.getExtensions ().extensions ().isNotEmpty ())
       aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Extension")
                                                    .setCtrl (SMPExtensionUI.getExtensionDisplay (aSelectedObject)));
@@ -288,8 +299,8 @@ public final class PageSecureRedirect extends AbstractSMPWebPageForm <ISMPRedire
     IDocumentTypeIdentifier aDocTypeID = null;
     final String sRedirectTo = aWPEC.params ().getAsStringTrimmed (FIELD_REDIRECT_TO);
     final String sSubjectUniqueIdentifier = aWPEC.params ().getAsStringTrimmed (FIELD_SUBJECT_UNIQUE_IDENTIFIER);
-    // TODO add certificate redirect support
-    final X509Certificate aCertificate = null;
+    final String sCertificate = aWPEC.params ().getAsStringTrimmed (FIELD_CERTIFICATE);
+    X509Certificate aCertificate = null;
     final String sExtension = aWPEC.params ().getAsStringTrimmed (FIELD_EXTENSION);
 
     // validations
@@ -334,6 +345,13 @@ public final class PageSecureRedirect extends AbstractSMPWebPageForm <ISMPRedire
 
     if (StringHelper.isEmpty (sSubjectUniqueIdentifier))
       aFormErrors.addFieldError (FIELD_SUBJECT_UNIQUE_IDENTIFIER, "Subject Unique Identifier must not be empty!");
+
+    if (StringHelper.isNotEmpty (sCertificate))
+    {
+      aCertificate = new CertificateDecodeHelper ().source (sCertificate).pemEncoded (true).getDecodedOrNull ();
+      if (aCertificate == null)
+        aFormErrors.addFieldError (FIELD_CERTIFICATE, "The provided certificate string is not a valid X509 certificate!");
+    }
 
     if (StringHelper.isNotEmpty (sExtension))
     {
@@ -417,6 +435,16 @@ public final class PageSecureRedirect extends AbstractSMPWebPageForm <ISMPRedire
                                                                "destination SMP matches the Subject Unique Identifier published in " +
                                                                "the redirecting SMP.")
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_SUBJECT_UNIQUE_IDENTIFIER)));
+
+    final String sOldCertificate = aSelectedObject != null && aSelectedObject.hasCertificate ()
+                                                                                              ? CertificateHelper.getPEMEncodedCertificate (aSelectedObject.getCertificate ())
+                                                                                              : null;
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Certificate")
+                                                 .setCtrl (new HCTextArea (new RequestField (FIELD_CERTIFICATE,
+                                                                                             sOldCertificate)).setRows (CSMP.TEXT_AREA_CERT_ROWS))
+                                                 .setHelpText ("Optional certificate of the destination SMP, as a PEM encoded X509 DER formatted value. " +
+                                                               "It is only part of the response of the OASIS BDXR SMP v2 API (smp.rest.type = bdxr2).")
+                                                 .setErrorList (aFormErrors.getListOfField (FIELD_CERTIFICATE)));
 
     aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Extension")
                                                  .setCtrl (new HCTextArea (new RequestField (FIELD_EXTENSION,

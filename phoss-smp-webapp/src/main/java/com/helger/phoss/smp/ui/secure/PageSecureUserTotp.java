@@ -246,9 +246,10 @@ public final class PageSecureUserTotp extends AbstractSMPWebPage
       aNodeList.addChild (success ().addChild (div ().addChild ("Two-factor authentication is enabled for user ")
                                                      .addChild (code (_getAccountLabel (aUser)))
                                                      .addChild ("."))
-                                    .addChild (div ().addChild ("Enabled since: " +
-                                                                PDTToString.getAsString (aTotp.getRegistrationDateTime (),
-                                                                                         aDisplayLocale)))
+                                    .addChild (aTotp.getConfirmationDateTime () == null ? null
+                                                                                        : div ().addChild ("Enabled since: " +
+                                                                                                           PDTToString.getAsString (aTotp.getConfirmationDateTime (),
+                                                                                                                                    aDisplayLocale)))
                                     .addChild (div ().addChild (nRecoveryCodes +
                                                                 " unused recovery code" +
                                                                 (nRecoveryCodes == 1 ? "" : "s") +

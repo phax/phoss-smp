@@ -15,6 +15,7 @@ Redirects can be created, viewed, edited, copied and deleted. Each redirect belo
 * **Document Type ID** - the document type to redirect, prefilled with the default document type identifier scheme. It cannot be changed when editing. It must not have endpoints in this SMP, and on creation no other redirect may exist for the same service group and document type.
 * **Redirect To** - the URL of the service metadata at the other SMP. It must be a valid URL and must include the service group and the document type.
 * **Subject Unique Identifier** - the Subject Unique Identifier of the certificate of the destination SMP. A client should check that the certificate used to sign the response of the destination SMP matches this value.
+* **Certificate** - optional; the PEM encoded X.509 certificate of the destination SMP. It is only part of the response of the OASIS BDXR SMP v2 API (`smp.rest.type` = `bdxr2`); the other APIs ignore it.
 * **Extension** - optional. If the REST API type (`smp.rest.type`) is `peppol`, it must be valid XML; otherwise it may be JSON or XML.
 
 **Before and after**

@@ -32,8 +32,10 @@ import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.helger.phoss.smp.domain.totp.ISMPUserTotp;
 import com.helger.phoss.smp.domain.totp.ISMPUserTotpManager;
 import com.helger.phoss.smp.ui.AbstractSMPWebPage;
-import com.helger.photon.app.csrf.CSRFSessionManager;
 import com.helger.photon.bootstrap5.button.BootstrapButton;
+import com.helger.photon.bootstrap5.button.BootstrapSubmitButton;
+import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
+import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.security.mgr.PhotonSecurityManager;
@@ -91,39 +93,61 @@ public final class PageSecureUserTotpAdmin extends AbstractSMPWebPage
     // Reset the enrollment of a single user
     if (aWPEC.hasAction (ACTION_RESET))
     {
+      final String sUserID = aWPEC.params ().getAsStringTrimmed (PARAM_USER_ID);
+      if (StringHelper.isEmpty (sUserID))
+      {
+        aWPEC.postRedirectGetInternal (error ("No user ID was provided."));
+        return;
+      }
+
+      if (!aWPEC.hasSubAction (CPageParam.ACTION_PERFORM))
+      {
+        // Ask for confirmation first
+        final BootstrapForm aForm = aNodeList.addAndReturnChild (getUIHandler ().createFormSelf (aWPEC));
+        aForm.addChild (question (div ("Are you sure you want to reset the two-factor authentication of user '" +
+                                       _getUserLabel (sUserID) +
+                                       "'?")).addChild (div ("The secret and all recovery codes of that user are deleted, so that the user can log in with login name and password only. This cannot be undone.")));
+        aForm.addChild (WebPageCSRFHandler.INSTANCE.createCSRFNonceField ());
+
+        final BootstrapButtonToolbar aToolbar = aForm.addAndReturnChild (getUIHandler ().createToolbar (aWPEC));
+        aToolbar.addHiddenField (CPageParam.PARAM_ACTION, ACTION_RESET);
+        aToolbar.addHiddenField (CPageParam.PARAM_SUBACTION, CPageParam.ACTION_PERFORM);
+        aToolbar.addHiddenField (PARAM_USER_ID, sUserID);
+        aToolbar.addChild (new BootstrapSubmitButton ().addChild ("Yes, reset").setIcon (EDefaultIcon.YES));
+        aToolbar.addButton ("No", aWPEC.getSelfHref (), EDefaultIcon.NO);
+        return;
+      }
+
       // State changing action - a plain link from a foreign page must not be sufficient
       if (WebPageCSRFHandler.INSTANCE.checkCSRFNonce (aWPEC).isBreak ())
         return;
 
-      final String sUserID = aWPEC.params ().getAsStringTrimmed (PARAM_USER_ID);
-      if (StringHelper.isEmpty (sUserID))
-        aWPEC.postRedirectGetInternal (error ("No user ID was provided."));
+      if (aTotpMgr.deleteTotp (sUserID).isChanged ())
+      {
+        LOGGER.info ("Administrator '" +
+                     aWPEC.getLoggedInUserID () +
+                     "' reset the two-factor authentication of user ID '" +
+                     sUserID +
+                     "'");
+        aWPEC.postRedirectGetInternal (success ("The two-factor authentication of user '" +
+                                                _getUserLabel (sUserID) +
+                                                "' was successfully reset."));
+      }
       else
-        if (aTotpMgr.deleteTotp (sUserID).isChanged ())
-        {
-          LOGGER.info ("Administrator '" +
-                       aWPEC.getLoggedInUserID () +
-                       "' reset the two-factor authentication of user ID '" +
-                       sUserID +
-                       "'");
-          aWPEC.postRedirectGetInternal (success ("The two-factor authentication of user '" +
-                                                  _getUserLabel (sUserID) +
-                                                  "' was successfully reset."));
-        }
-        else
-          aWPEC.postRedirectGetInternal (warn ("The two-factor authentication of user '" +
-                                               _getUserLabel (sUserID) +
-                                               "' could not be reset."));
+        aWPEC.postRedirectGetInternal (warn ("The two-factor authentication of user '" +
+                                             _getUserLabel (sUserID) +
+                                             "' could not be reset."));
       return;
     }
 
-    aNodeList.addChild (info ("This page lists all users that started or finished the setup of two-factor authentication. Resetting the two-factor authentication of a user removes the second factor of that user, so that the user can login with login name and password only."));
+    aNodeList.addChild (info ("This page lists all users that started or finished the setup of two-factor authentication. Resetting the two-factor authentication of a user removes the second factor of that user, so that the user can log in with login name and password only."));
 
     final ICommonsList <ISMPUserTotp> aAllTotps = aTotpMgr.getAllTotps ();
 
     final BootstrapTable aTable = new BootstrapTable (new DTCol ("User"),
                                                       new DTCol ("Enabled").setWidth (100),
                                                       new DTCol ("Registration date"),
+                                                      new DTCol ("Confirmation date"),
                                                       new DTCol ("Recovery codes").setWidth (140),
                                                       new DTCol ("Action").setWidth (110)).setID (getID ());
     for (final ISMPUserTotp aTotp : aAllTotps)
@@ -133,12 +157,14 @@ public final class PageSecureUserTotpAdmin extends AbstractSMPWebPage
       aRow.addCell (_getUserLabel (sUserID));
       aRow.addCell (aTotp.isEnabled () ? "yes" : "no (setup pending)");
       aRow.addCell (PDTToString.getAsString (aTotp.getRegistrationDateTime (), aDisplayLocale));
+      aRow.addCell (aTotp.getConfirmationDateTime () != null ? PDTToString.getAsString (aTotp.getConfirmationDateTime (),
+                                                                                         aDisplayLocale)
+                                                             : aTotp.isEnabled () ? "unknown" : "");
       aRow.addCell (Integer.toString (aTotp.getRecoveryCodeCount ()));
 
       final SimpleURL aResetURL = aWPEC.getSelfHref ()
                                        .add (CPageParam.PARAM_ACTION, ACTION_RESET)
-                                       .add (PARAM_USER_ID, sUserID)
-                                       .add (CPageParam.FIELD_NONCE, CSRFSessionManager.getInstance ().getNonce ());
+                                       .add (PARAM_USER_ID, sUserID);
       aRow.addCell (new BootstrapButton ().addChild ("Reset").setIcon (EDefaultIcon.DELETE).setOnClick (aResetURL));
     }
 

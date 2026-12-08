@@ -8,11 +8,12 @@ For each user the list shows:
 * **User** - the login name and the user ID.
 * **Enabled** - "yes" if the setup was confirmed and the second factor is required, "no (setup pending)" if the user started but did not yet confirm the setup.
 * **Registration date** - when the user started the (last) setup.
+* **Confirmation date** - when the user confirmed the setup. Empty while the setup is pending, and "unknown" for setups confirmed before this date was stored (before v8.9.0).
 * **Recovery codes** - the number of unused recovery codes.
 
 **Options**
 
-* **Reset** - deletes the secret and all recovery codes of that user immediately, without a further confirmation. The user can then log in with login name and password only, and may set up two-factor authentication again on the page "Two-factor Authentication".
+* **Reset** - asks for a confirmation and then deletes the secret and all recovery codes of that user. The user can then log in with login name and password only, and may set up two-factor authentication again on the page "Two-factor Authentication".
 
 **Before and after**
 

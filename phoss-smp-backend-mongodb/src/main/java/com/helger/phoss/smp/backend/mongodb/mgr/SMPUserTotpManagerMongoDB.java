@@ -30,6 +30,7 @@ import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
+import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.helger.phoss.smp.domain.totp.ISMPUserTotp;
 import com.helger.phoss.smp.domain.totp.ISMPUserTotpManager;
 import com.helger.phoss.smp.domain.totp.SMPUserTotp;
@@ -53,6 +54,7 @@ public class SMPUserTotpManagerMongoDB extends AbstractManagerMongoDB implements
   private static final String BSON_SECRET = "secret";
   private static final String BSON_ENABLED = "enabled";
   private static final String BSON_REGISTRATION_DT = "regdt";
+  private static final String BSON_CONFIRMATION_DT = "confdt";
   private static final String BSON_LAST_USED_TIME_SLOT = "lastslot";
   private static final String BSON_RECOVERY_CODES = "reccodes";
 
@@ -71,6 +73,8 @@ public class SMPUserTotpManagerMongoDB extends AbstractManagerMongoDB implements
                                         .append (BSON_ENABLED, Boolean.valueOf (aValue.isEnabled ()))
                                         .append (BSON_REGISTRATION_DT,
                                                  TypeConverter.convert (aValue.getRegistrationDateTime (), Date.class));
+    if (aValue.getConfirmationDateTime () != null)
+      ret.append (BSON_CONFIRMATION_DT, TypeConverter.convert (aValue.getConfirmationDateTime (), Date.class));
     if (aValue.hasLastUsedTimeSlot ())
       ret.append (BSON_LAST_USED_TIME_SLOT, aValue.getLastUsedTimeSlot ());
     ret.append (BSON_RECOVERY_CODES, aValue.getAllRecoveryCodeHashes ());
@@ -86,6 +90,10 @@ public class SMPUserTotpManagerMongoDB extends AbstractManagerMongoDB implements
     final Boolean aEnabled = aDoc.getBoolean (BSON_ENABLED);
     final LocalDateTime aRegistrationDT = TypeConverter.convert (aDoc.getDate (BSON_REGISTRATION_DT),
                                                                  LocalDateTime.class);
+    final Date aConfirmationDate = aDoc.getDate (BSON_CONFIRMATION_DT);
+    final LocalDateTime aConfirmationDT = aConfirmationDate == null ? null
+                                                                    : TypeConverter.convert (aConfirmationDate,
+                                                                                             LocalDateTime.class);
     final Long aLastUsedTimeSlot = aDoc.getLong (BSON_LAST_USED_TIME_SLOT);
     final ICommonsList <String> aRecoveryCodeHashes = new CommonsArrayList <> ();
     final List <?> aRecoveryCodes = aDoc.get (BSON_RECOVERY_CODES, List.class);
@@ -97,6 +105,7 @@ public class SMPUserTotpManagerMongoDB extends AbstractManagerMongoDB implements
                             sSecret,
                             aEnabled != null && aEnabled.booleanValue (),
                             aRegistrationDT,
+                            aConfirmationDT,
                             aLastUsedTimeSlot,
                             aRecoveryCodeHashes);
   }
@@ -125,17 +134,25 @@ public class SMPUserTotpManagerMongoDB extends AbstractManagerMongoDB implements
     if (StringHelper.isEmpty (sUserID))
       return EChange.UNCHANGED;
 
-    final Document aOldDoc = getCollection ().findOneAndUpdate (new Document (BSON_USER_ID, sUserID),
-                                                                Updates.set (BSON_ENABLED, Boolean.valueOf (bEnabled)));
+    // The confirmation date is set on enabling and removed on disabling. Only change it if the
+    // enabled state really changes.
+    final Document aOldDoc = getCollection ().findOneAndUpdate (Filters.and (Filters.eq (BSON_USER_ID, sUserID),
+                                                                             Filters.ne (BSON_ENABLED,
+                                                                                         Boolean.valueOf (bEnabled))),
+                                                                Updates.combine (Updates.set (BSON_ENABLED,
+                                                                                              Boolean.valueOf (bEnabled)),
+                                                                                 bEnabled ? Updates.set (BSON_CONFIRMATION_DT,
+                                                                                                         TypeConverter.convert (SMPMetaManager.getTimestampMgr ()
+                                                                                                                                              .getCurrentLocalDateTime (),
+                                                                                                                                Date.class))
+                                                                                          : Updates.unset (BSON_CONFIRMATION_DT)));
     if (aOldDoc == null)
     {
-      AuditHelper.onAuditModifyFailure (SMPUserTotp.OT, "set-enabled", sUserID, "no-such-id");
+      // Either no such enrollment or the enabled state is already the requested one
+      if (getCollection ().countDocuments (new Document (BSON_USER_ID, sUserID)) == 0)
+        AuditHelper.onAuditModifyFailure (SMPUserTotp.OT, "set-enabled", sUserID, "no-such-id");
       return EChange.UNCHANGED;
     }
-
-    final Boolean aOldEnabled = aOldDoc.getBoolean (BSON_ENABLED);
-    if (aOldEnabled != null && aOldEnabled.booleanValue () == bEnabled)
-      return EChange.UNCHANGED;
 
     SMPUserTotpEnabledCache.clearCache (sUserID);
 
