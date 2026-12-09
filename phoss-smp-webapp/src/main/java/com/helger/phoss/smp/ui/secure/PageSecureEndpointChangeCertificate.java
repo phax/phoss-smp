@@ -343,33 +343,39 @@ public final class PageSecureEndpointChangeCertificate extends AbstractSMPWebPag
                                                  .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                  .sum ();
 
-      aNodeList.addChild (info ().addChild (div ("Currently " +
-                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                           : nTotalEndpointCount + " endpoints are") +
-                                                 " registered.")));
+      if (nTotalEndpointCount == 0)
+        aNodeList.addChild (warn ("No endpoint is present."));
+      else
+        aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                   (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                             : nTotalEndpointCount + " endpoints are") +
+                                                   " registered.")));
 
-      final HCTable aTable = new HCTable (new DTCol ("Certificate").setInitialSorting (ESortOrder.ASCENDING),
-                                          new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
-                                                                                            aDisplayLocale),
-                                          new DTCol ("Endpoint Count").setDisplayType (EDTColType.INT, aDisplayLocale),
-                                          new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
-      aCertUsage.forEach ((sCert, aUsageInfo) -> {
-        final HCRow aRow = aTable.addBodyRow ();
-        aRow.addCell (_getCertificateDisplay (sCert, aDisplayLocale));
+      if (aCertUsage.isNotEmpty ())
+      {
+        final HCTable aTable = new HCTable (new DTCol ("Certificate").setInitialSorting (ESortOrder.ASCENDING),
+                                            new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
+                                                                                              aDisplayLocale),
+                                            new DTCol ("Endpoint Count").setDisplayType (EDTColType.INT, aDisplayLocale),
+                                            new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
+        aCertUsage.forEach ((sCert, aUsageInfo) -> {
+          final HCRow aRow = aTable.addBodyRow ();
+          aRow.addCell (_getCertificateDisplay (sCert, aDisplayLocale));
 
-        aRow.addCell (Integer.toString (aUsageInfo.getServiceGroupCount ()));
+          aRow.addCell (Integer.toString (aUsageInfo.getServiceGroupCount ()));
 
-        aRow.addCell (Integer.toString (aUsageInfo.getEndpointCount ()));
+          aRow.addCell (Integer.toString (aUsageInfo.getEndpointCount ()));
 
-        final ISimpleURL aEditURL = aWPEC.getSelfHref ()
-                                         .add (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT)
-                                         .add (FIELD_OLD_CERTIFICATE, sCert);
-        aRow.addCell (new HCA (aEditURL).setTitle ("Change all endpoints using this certificate")
-                                        .addChild (EDefaultIcon.EDIT.getAsNode ()));
-      });
+          final ISimpleURL aEditURL = aWPEC.getSelfHref ()
+                                           .add (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT)
+                                           .add (FIELD_OLD_CERTIFICATE, sCert);
+          aRow.addCell (new HCA (aEditURL).setTitle ("Change all endpoints using this certificate")
+                                          .addChild (EDefaultIcon.EDIT.getAsNode ()));
+        });
 
-      final DataTables aDataTables = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
-      aNodeList.addChild (aTable).addChild (aDataTables);
+        final DataTables aDataTables = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
+        aNodeList.addChild (aTable).addChild (aDataTables);
+      }
     }
   }
 }

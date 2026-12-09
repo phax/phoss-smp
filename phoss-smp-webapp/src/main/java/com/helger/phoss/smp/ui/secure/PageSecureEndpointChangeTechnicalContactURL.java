@@ -331,38 +331,44 @@ public final class PageSecureEndpointChangeTechnicalContactURL extends AbstractS
                                                        .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                        .sum ();
 
-      aNodeList.addChild (info ().addChild (div ("Currently " +
-                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                           : nTotalEndpointCount + " endpoints are") +
-                                                 " registered" +
-                                                 (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
-                                                                                                     nTotalEndpointCountWithURL +
-                                                                                                     " have a technical contact URL"
-                                                                                                   : "") +
-                                                 ".")));
+      if (nTotalEndpointCount == 0)
+        aNodeList.addChild (warn ("No endpoint is present."));
+      else
+        aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                   (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                             : nTotalEndpointCount + " endpoints are") +
+                                                   " registered" +
+                                                   (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
+                                                                                                       nTotalEndpointCountWithURL +
+                                                                                                       " have a technical contact URL"
+                                                                                                     : "") +
+                                                   ".")));
 
-      final HCTable aTable = new HCTable (new DTCol ("Technical Contact URL").setInitialSorting (ESortOrder.ASCENDING),
-                                          new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
-                                                                                            aDisplayLocale),
-                                          new DTCol ("Endpoint Count").setDisplayType (EDTColType.INT, aDisplayLocale),
-                                          new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
-      aURLUsage.forEach ((sURL, aUsageInfo) -> {
-        final HCRow aRow = aTable.addBodyRow ();
-        aRow.addCell (sURL);
+      if (aURLUsage.isNotEmpty ())
+      {
+        final HCTable aTable = new HCTable (new DTCol ("Technical Contact URL").setInitialSorting (ESortOrder.ASCENDING),
+                                            new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
+                                                                                              aDisplayLocale),
+                                            new DTCol ("Endpoint Count").setDisplayType (EDTColType.INT, aDisplayLocale),
+                                            new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
+        aURLUsage.forEach ((sURL, aUsageInfo) -> {
+          final HCRow aRow = aTable.addBodyRow ();
+          aRow.addCell (sURL);
 
-        aRow.addCell (Integer.toString (aUsageInfo.getServiceGroupCount ()));
+          aRow.addCell (Integer.toString (aUsageInfo.getServiceGroupCount ()));
 
-        aRow.addCell (Integer.toString (aUsageInfo.getEndpointCount ()));
+          aRow.addCell (Integer.toString (aUsageInfo.getEndpointCount ()));
 
-        final ISimpleURL aEditURL = aWPEC.getSelfHref ()
-                                         .add (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT)
-                                         .add (FIELD_OLD_URL, sURL);
-        aRow.addCell (new HCA (aEditURL).setTitle ("Change all endpoints with technical contact URL " + sURL)
-                                        .addChild (EDefaultIcon.EDIT.getAsNode ()));
-      });
+          final ISimpleURL aEditURL = aWPEC.getSelfHref ()
+                                           .add (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT)
+                                           .add (FIELD_OLD_URL, sURL);
+          aRow.addCell (new HCA (aEditURL).setTitle ("Change all endpoints with technical contact URL " + sURL)
+                                          .addChild (EDefaultIcon.EDIT.getAsNode ()));
+        });
 
-      final DataTables aDataTables = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
-      aNodeList.addChild (aTable).addChild (aDataTables);
+        final DataTables aDataTables = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
+        aNodeList.addChild (aTable).addChild (aDataTables);
+      }
     }
   }
 }

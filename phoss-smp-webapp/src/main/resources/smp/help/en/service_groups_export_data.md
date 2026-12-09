@@ -22,7 +22,7 @@ An export that is still running is not yet listed. Use **Refresh** to reload the
 
 **Retention**
 
-The info box at the top shows how long the files are kept. This is configured with `smp.export.retention.days` (default 30 days). A value of 0 or less keeps the files forever. Outdated files are deleted before each new export and once a day at 2 a.m., and they disappear from this list together with their job results.
+Created exports are stored on the server and are ${ExportRetention}. This is configured with `smp.export.retention.days` (default 30 days). A value of 0 or less keeps the files forever. Outdated files are deleted before each new export and once a day at 2 a.m., and they disappear from this list together with their job results.
 
 **Before and after**
 

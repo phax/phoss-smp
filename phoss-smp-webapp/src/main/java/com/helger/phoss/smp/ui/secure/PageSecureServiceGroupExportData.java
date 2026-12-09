@@ -36,7 +36,6 @@ import com.helger.html.hc.impl.HCNodeList;
 import com.helger.http.CHttp;
 import com.helger.io.misc.SizeHelper;
 import com.helger.io.resource.FileSystemResource;
-import com.helger.phoss.smp.config.SMPServerConfiguration;
 import com.helger.phoss.smp.exchange.ServiceGroupExport;
 import com.helger.phoss.smp.exchange.ServiceGroupExportJob;
 import com.helger.phoss.smp.ui.AbstractSMPWebPage;
@@ -174,16 +173,6 @@ public final class PageSecureServiceGroupExportData extends AbstractSMPWebPage
     final SizeHelper aSH = SizeHelper.getSizeHelperOfLocale (aDisplayLocale);
 
     final ICommonsList <LongRunningJobData> aAllExports = _getAllDownloadableExports ();
-
-    final int nRetentionDays = SMPServerConfiguration.getExportRetentionDays ();
-    if (nRetentionDays > 0)
-    {
-      aNodeList.addChild (info ("Created exports are stored on the server and are automatically deleted after " +
-                                nRetentionDays +
-                                " days."));
-    }
-    else
-      aNodeList.addChild (info ("Created exports are stored on the server and are never deleted automatically."));
 
     if (aAllExports.isEmpty ())
       aNodeList.addChild (warn ("No Service Group export is currently available for download."));

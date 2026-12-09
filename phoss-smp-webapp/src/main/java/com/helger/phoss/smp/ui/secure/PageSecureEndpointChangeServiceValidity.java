@@ -392,32 +392,37 @@ public final class PageSecureEndpointChangeServiceValidity extends AbstractSMPWe
       if (aDocTypeUsage == null)
         aDocTypeUsage = aServiceInfoMgr.getEndpointDocumentTypeUsageMap ();
 
-      final HCTable aTable = new HCTable (new DTCol ("Document type ID").setInitialSorting (ESortOrder.ASCENDING),
-                                          new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
-                                                                                            aDisplayLocale),
-                                          new DTCol ("Endpoint Count").setDisplayType (EDTColType.INT, aDisplayLocale),
-                                          new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
-      aDocTypeUsage.forEach ((sDocTypeID, aUsageInfo) -> {
-        final HCRow aRow = aTable.addBodyRow ();
-        final IDocumentTypeIdentifier aRowDocTypeID = aIdentifierFactory.parseDocumentTypeIdentifier (sDocTypeID);
-        if (aRowDocTypeID != null)
-          aRow.addCell (NiceNameUI.createDocTypeID (aRowDocTypeID, false));
-        else
-          aRow.addCell (sDocTypeID);
+      if (aDocTypeUsage.isEmpty ())
+        aNodeList.addChild (warn ("No endpoint is present."));
+      else
+      {
+        final HCTable aTable = new HCTable (new DTCol ("Document type ID").setInitialSorting (ESortOrder.ASCENDING),
+                                            new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
+                                                                                              aDisplayLocale),
+                                            new DTCol ("Endpoint Count").setDisplayType (EDTColType.INT, aDisplayLocale),
+                                            new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
+        aDocTypeUsage.forEach ((sDocTypeID, aUsageInfo) -> {
+          final HCRow aRow = aTable.addBodyRow ();
+          final IDocumentTypeIdentifier aRowDocTypeID = aIdentifierFactory.parseDocumentTypeIdentifier (sDocTypeID);
+          if (aRowDocTypeID != null)
+            aRow.addCell (NiceNameUI.createDocTypeID (aRowDocTypeID, false));
+          else
+            aRow.addCell (sDocTypeID);
 
-        aRow.addCell (Integer.toString (aUsageInfo.getServiceGroupCount ()));
+          aRow.addCell (Integer.toString (aUsageInfo.getServiceGroupCount ()));
 
-        aRow.addCell (Integer.toString (aUsageInfo.getEndpointCount ()));
+          aRow.addCell (Integer.toString (aUsageInfo.getEndpointCount ()));
 
-        final ISimpleURL aEditURL = aWPEC.getSelfHref ()
-                                         .add (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT)
-                                         .add (FIELD_DOCTYPE_ID, sDocTypeID);
-        aRow.addCell (new HCA (aEditURL).setTitle ("Change the service validity of all endpoints of " + sDocTypeID)
-                                        .addChild (EDefaultIcon.EDIT.getAsNode ()));
-      });
+          final ISimpleURL aEditURL = aWPEC.getSelfHref ()
+                                           .add (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT)
+                                           .add (FIELD_DOCTYPE_ID, sDocTypeID);
+          aRow.addCell (new HCA (aEditURL).setTitle ("Change the service validity of all endpoints of " + sDocTypeID)
+                                          .addChild (EDefaultIcon.EDIT.getAsNode ()));
+        });
 
-      final DataTables aDataTables = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
-      aNodeList.addChild (aTable).addChild (aDataTables);
+        final DataTables aDataTables = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
+        aNodeList.addChild (aTable).addChild (aDataTables);
+      }
     }
   }
 }

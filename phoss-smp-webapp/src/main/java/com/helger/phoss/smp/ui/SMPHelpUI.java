@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.phoss.smp.app.SMPWebAppConfiguration;
+import com.helger.phoss.smp.config.SMPServerConfiguration;
 import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.helger.phoss.smp.settings.ISMPSettings;
 import com.helger.photon.bootstrap5.pages.BootstrapWebPageHelpRenderer;
@@ -44,6 +45,8 @@ import com.helger.photon.uicore.page.help.WebPageHelpSettings;
  * <ul>
  * <li><code>${DirectoryName}</code> - the configured name of the Directory (see
  * {@link SMPWebAppConfiguration#getDirectoryName()})</li>
+ * <li><code>${ExportRetention}</code> - how long the Service Group exports are kept, e.g.
+ * "automatically deleted after 30 days" (see {@link SMPServerConfiguration#getExportRetentionDays()})</li>
  * </ul>
  *
  * @author Philip Helger
@@ -55,16 +58,28 @@ public final class SMPHelpUI
   public static final String HELP_BASE_PATH = "smp/help/";
   public static final String DEFAULT_LANGUAGE = "en";
   public static final String PLACEHOLDER_DIRECTORY_NAME = "DirectoryName";
+  public static final String PLACEHOLDER_EXPORT_RETENTION = "ExportRetention";
   /** The key of the per-user setting for the extended help */
   public static final String USER_SETTING_EXTENDED_HELP = "smp.ui.extendedhelp.enabled";
 
   private static final MarkdownClassPathWebPageHelpProvider HELP_PROVIDER = new MarkdownClassPathWebPageHelpProvider (HELP_BASE_PATH,
                                                                                                                       SMPHelpUI.class.getClassLoader (),
                                                                                                                       DEFAULT_LANGUAGE).addPlaceholder (PLACEHOLDER_DIRECTORY_NAME,
-                                                                                                                                                        SMPWebAppConfiguration::getDirectoryName);
+                                                                                                                                                        SMPWebAppConfiguration::getDirectoryName)
+                                                                                                                                      .addPlaceholder (PLACEHOLDER_EXPORT_RETENTION,
+                                                                                                                                                       SMPHelpUI::_getExportRetention);
 
   private SMPHelpUI ()
   {}
+
+  @NonNull
+  private static String _getExportRetention ()
+  {
+    final int nRetentionDays = SMPServerConfiguration.getExportRetentionDays ();
+    if (nRetentionDays > 0)
+      return "automatically deleted after " + nRetentionDays + " days";
+    return "never deleted automatically";
+  }
 
   /**
    * @return The help provider of the management GUI. Never <code>null</code>.

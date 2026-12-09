@@ -281,13 +281,13 @@ public abstract class AbstractPageSecureEndpoint extends AbstractSMPWebPageForm 
     if (aTransportProfileMgr.getSMPTransportProfileCount () <= 0)
     {
       aNodeList.addChild (warn ("No Transport Profile is present! At least one Transport Profile must be present to create an Endpoint for it."));
-      aNodeList.addChild (new BootstrapButton ().addChild ("Create new transport profile")
-                                                .setOnClick (createCreateURL (aWPEC,
-                                                                              CMenuSecure.MENU_TRANSPORT_PROFILES))
-                                                .setIcon (EDefaultIcon.YES));
-      aNodeList.addChild (new BootstrapButton ().addChild ("Check default transport profiles")
-                                                .setOnClick (aWPEC.getLinkToMenuItem (CMenuSecure.MENU_TRANSPORT_PROFILES))
-                                                .setIcon (EDefaultIcon.YES));
+      final BootstrapButtonToolbar aToolbar = aNodeList.addAndReturnChild (new BootstrapButtonToolbar (aWPEC));
+      aToolbar.addButton ("Create new transport profile",
+                          createCreateURL (aWPEC, CMenuSecure.MENU_TRANSPORT_PROFILES),
+                          EDefaultIcon.YES);
+      aToolbar.addButton ("Check default transport profiles",
+                          aWPEC.getLinkToMenuItem (CMenuSecure.MENU_TRANSPORT_PROFILES),
+                          EDefaultIcon.YES);
       return EValidity.INVALID;
     }
     return super.isValidToDisplayPage (aWPEC);
