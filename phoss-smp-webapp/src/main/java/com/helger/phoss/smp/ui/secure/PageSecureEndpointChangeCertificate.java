@@ -343,11 +343,10 @@ public final class PageSecureEndpointChangeCertificate extends AbstractSMPWebPag
                                                  .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                  .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("Currently " +
-                                                    (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                              : nTotalEndpointCount +
-                                                                                " endpoints are") +
-                                                    " registered.")));
+      aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                           : nTotalEndpointCount + " endpoints are") +
+                                                 " registered.")));
 
       final HCTable aTable = new HCTable (new DTCol ("Certificate").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,

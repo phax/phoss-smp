@@ -331,16 +331,15 @@ public final class PageSecureEndpointChangeTechnicalContactURL extends AbstractS
                                                        .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                        .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("Currently " +
-                                                    (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                              : nTotalEndpointCount +
-                                                                                " endpoints are") +
-                                                    " registered" +
-                                                    (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
-                                                                                                        nTotalEndpointCountWithURL +
-                                                                                                        " have a technical contact URL"
-                                                                                                      : "") +
-                                                    ".")));
+      aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                           : nTotalEndpointCount + " endpoints are") +
+                                                 " registered" +
+                                                 (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
+                                                                                                     nTotalEndpointCountWithURL +
+                                                                                                     " have a technical contact URL"
+                                                                                                   : "") +
+                                                 ".")));
 
       final HCTable aTable = new HCTable (new DTCol ("Technical Contact URL").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,

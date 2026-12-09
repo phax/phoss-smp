@@ -541,12 +541,15 @@ public final class SMPServiceInformationManagerXML extends
     final ICommonsMap <String, IEndpointUsageInfo> ret = new CommonsHashMap <> ();
     forEachValue (aSI -> {
       final String sDocTypeID = aSI.getDocumentTypeIdentifier ().getURIEncoded ();
+      final String sServiceGroupID = aSI.getServiceGroupID ();
+
       // Count each endpoint, like the other backends
       for (final ISMPProcess aProcess : aSI.getAllProcesses ())
-        for (final ISMPEndpoint aEndpoint : aProcess.getAllEndpoints ())
+        for (@SuppressWarnings ("unused")
+        final ISMPEndpoint aEndpoint : aProcess.getAllEndpoints ())
         {
           final IEndpointUsageInfo aInfo = ret.computeIfAbsent (sDocTypeID, k -> new EndpointUsageInfo ());
-          ((EndpointUsageInfo) aInfo).incrementForServiceGroupID (aSI.getServiceGroupID ());
+          ((EndpointUsageInfo) aInfo).incrementForServiceGroupID (sServiceGroupID);
         }
     });
     return ret;
@@ -570,6 +573,7 @@ public final class SMPServiceInformationManagerXML extends
       {
         if (!aSI.getDocumentTypeIdentifier ().hasSameContent (aDocTypeID))
           continue;
+
         if (aServiceGroupID != null && !aSI.getServiceGroupParticipantIdentifier ().hasSameContent (aServiceGroupID))
           continue;
 
@@ -585,6 +589,7 @@ public final class SMPServiceInformationManagerXML extends
             bSIChanged = true;
             aEndpointsChanged.inc ();
           }
+
         if (bSIChanged)
         {
           m_aRWLock.writeLocked (() -> { internalUpdateItem ((SMPServiceInformation) aSI); });
