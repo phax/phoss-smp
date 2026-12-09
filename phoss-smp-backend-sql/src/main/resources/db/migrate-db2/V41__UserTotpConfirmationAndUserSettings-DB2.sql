@@ -18,3 +18,17 @@
 -- The date and time the TOTP enrollment was confirmed by the user (8.9.0+)
 ALTER TABLE smp_sectotp ADD COLUMN confdt timestamp;
 CALL SYSPROC.ADMIN_CMD('REORG TABLE smp_sectotp');
+
+-- Generic per-user settings, written by the ph-oton UserSettingsManagerJDBC (8.9.0+)
+-- One row per user and setting key. The primary key starts with 'userid', so it also serves the
+-- lookup of all settings of one user. 'settingvalue' is nullable, because Oracle stores an empty
+-- string as NULL - the manager never writes NULL but deletes the row instead.
+CREATE TABLE smp_secusersetting (
+    userid        varchar(45)  NOT NULL,
+    settingkey    varchar(255) NOT NULL,
+    settingvalue  clob(16M),
+    lastmoddt     timestamp,
+    lastmoduserid varchar(45),
+    CONSTRAINT pk_smp_secusersetting PRIMARY KEY
+      (userid, settingkey)
+  );
