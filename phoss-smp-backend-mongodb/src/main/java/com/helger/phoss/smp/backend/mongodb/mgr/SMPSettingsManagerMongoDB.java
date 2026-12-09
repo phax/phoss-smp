@@ -51,6 +51,7 @@ public class SMPSettingsManagerMongoDB extends AbstractManagerMongoDB implements
   private static final String BSON_SML_REQUIRED = "sml-required";
   private static final String BSON_SML_ENABLED = "sml-enabled";
   private static final String BSON_SML_INFO_ID = "smlinfo-id";
+  private static final String BSON_UI_EXTENDED_HELP_ENABLED = "ui-extended-help-enabled";
 
   private final SMPSettings m_aSMPSettings = SMPSettings.createInitializedFromConfiguration ();
   private final CallbackList <ISMPSettingsCallback> m_aCallbacks = new CallbackList <> ();
@@ -72,7 +73,8 @@ public class SMPSettingsManagerMongoDB extends AbstractManagerMongoDB implements
                           .append (BSON_DIRECTORY_HOSTNAME, aValue.getDirectoryHostName ())
                           .append (BSON_SML_REQUIRED, Boolean.valueOf (aValue.isSMLRequired ()))
                           .append (BSON_SML_ENABLED, Boolean.valueOf (aValue.isSMLEnabled ()))
-                          .append (BSON_SML_INFO_ID, aValue.getSMLInfoID ());
+                          .append (BSON_SML_INFO_ID, aValue.getSMLInfoID ())
+                          .append (BSON_UI_EXTENDED_HELP_ENABLED, Boolean.valueOf (aValue.isExtendedHelpEnabled ()));
   }
 
   public static void toDomain (@NonNull final Document aDoc, @NonNull final SMPSettings aTarget)
@@ -97,6 +99,7 @@ public class SMPSettingsManagerMongoDB extends AbstractManagerMongoDB implements
     aTarget.setSMLEnabled (aDoc.getBoolean (BSON_SML_ENABLED, aTarget.isSMLEnabled ()));
     aTarget.setSMLRequired (aDoc.getBoolean (BSON_SML_REQUIRED, aTarget.isSMLRequired ()));
     aTarget.setSMLInfoID (aDoc.getString (BSON_SML_INFO_ID));
+    aTarget.setExtendedHelpEnabled (aDoc.getBoolean (BSON_UI_EXTENDED_HELP_ENABLED, aTarget.isExtendedHelpEnabled ()));
   }
 
   public SMPSettingsManagerMongoDB ()
@@ -129,7 +132,8 @@ public class SMPSettingsManagerMongoDB extends AbstractManagerMongoDB implements
                                  @Nullable final String sDirectoryHostName,
                                  final boolean bSMLEnabled,
                                  final boolean bSMLRequired,
-                                 @Nullable final String sSMLInfoID)
+                                 @Nullable final String sSMLInfoID,
+                                 final boolean bExtendedHelpEnabled)
   {
     EChange eChange = EChange.UNCHANGED;
     eChange = eChange.or (m_aSMPSettings.setRESTWritableAPIDisabled (bRESTWritableAPIDisabled));
@@ -140,6 +144,7 @@ public class SMPSettingsManagerMongoDB extends AbstractManagerMongoDB implements
     eChange = eChange.or (m_aSMPSettings.setSMLEnabled (bSMLEnabled));
     eChange = eChange.or (m_aSMPSettings.setSMLRequired (bSMLRequired));
     eChange = eChange.or (m_aSMPSettings.setSMLInfoID (sSMLInfoID));
+    eChange = eChange.or (m_aSMPSettings.setExtendedHelpEnabled (bExtendedHelpEnabled));
     if (eChange.isChanged ())
     {
       // Write to DB

@@ -166,7 +166,13 @@ The management UI uses the **ph-oton / Photon** framework (Bootstrap 5, server-s
 | `/ping/*` | `PingPongServlet` | Liveness probe |
 | `/logout/*` | `SMPLogoutServlet` | Logout |
 
-UI page classes extend `AbstractSMPWebPageForm` or `AbstractSMPWebPageSimpleForm`.
+UI page classes extend `AbstractSMPWebPage`, `AbstractSMPWebPageForm` or `AbstractSMPWebPageSimpleForm`.
+
+### Help texts (8.9.0+)
+
+The help text of a page is the Markdown file `phoss-smp-webapp/src/main/resources/smp/help/{language}/{pageID}.md` (English `en` is the fallback). The mechanism lives in ph-oton (10.10.0+): `SMPHelpUI.init` (called from `SMPWebAppListener.initUI`, not in read-only mode) registers a `MarkdownClassPathWebPageHelpProvider` and a `BootstrapWebPageHelpRenderer` in `WebPageHelpSettings`, and ph-oton's `AbstractWebPage` adds the help above every page, including the pages provided by ph-oton. So a new help text needs no code change. The placeholder `${DirectoryName}` is replaced with the configured Directory name. Help texts must be derived from the code of the page, and `SMPHelpUITest` checks that each file belongs to a `CMenuSecure` page ID. Static explanations of a page belong in its help text, not in info boxes on the page; boxes are only for current data and state.
+
+Whether the help is shown expanded or only on demand is `SMPHelpUI.isExtendedHelpEnabled ()`, resolved with ph-oton's `UserSettingsHelper` (10.10.0+, phax/ph-oton#62): a session value, otherwise the per-user setting `smp.ui.extendedhelp.enabled` (`SMPHelpUI.USER_SETTING_EXTENDED_HELP`, stored by the `IUserSettingsManager` of the backend: table `smp_secusersetting` (V41) in SQL, collection `user-settings` in MongoDB), otherwise the GUI setting `ISMPSettings.isExtendedHelpEnabled ()` (`smp.ui.extendedhelp.enabled`, default `true`). The *Extended help* navbar button (`CAjax.FUNCTION_TOGGLE_EXTENDED_HELP`) writes the user setting, so the choice is kept across logins. The JDBC user settings manager has no cache, so this costs a query per page.
 
 ## SQL Backend Details
 
@@ -177,6 +183,7 @@ UI page classes extend `AbstractSMPWebPageForm` or `AbstractSMPWebPageSimpleForm
 - Oracle stores an empty string as `NULL`: a column that may receive an empty string must be nullable (on Oracle at least), and mandatory values are read back with `StringHelper.getNotNull (...)` so that all databases behave the same. Since ph-db 8.5.3 a `NULL` CLOB is read as `null`, not as an empty string.
 - Oracle and DB2 cannot use a CLOB column in `DISTINCT`, `ORDER BY` or (Oracle) `=` comparisons. Compare in Java and update by primary key, and sort with `SMPJDBCQueryHelper.getLobSortExpression` (passed as LOB column names to `getOrderByAndPagingClause`).
 - `smp_service_group.lastmoddt` (V40) is the last modification of the whole participant (Service Group, Service Information, Endpoints, Redirects), used for the HTTP `Last-Modified` header (#597). Every write path must update it - in the SQL backend inside the same transaction via `SMPServiceGroupManagerJDBC.updateLastModification`, in the XML and MongoDB backends via `ISMPServiceGroupManager.updateSMPServiceGroupLastModification`. The value is an `OffsetDateTime` in UTC (ph-commons `IHasLastModificationOffsetDateTime`, 12.9.0+), always from `SMPMetaManager.getTimestampMgr ().getCurrentDateTimeUTC ()`; SQL stores it as UTC in a plain `TIMESTAMP` column via ph-db `DBTimestampUTC` (8.5.4+) and reads it with `DBResultRow.getAsOffsetDateTimeUTC`, so it is independent of the JVM time zone and of daylight saving time changes (verified on all 5 databases). The endpoint activation and expiration dates still use `DBValueHelper.toTimestamp`, which the drivers convert with the JVM time zone - only correct if all instances use the same `smp.timezone` (default `UTC`). `Last-Modified` is set with ph-web's `UnifiedResponse.setLastModified (OffsetDateTime)` (11.5.2+), and `If-Modified-Since` is parsed strictly as IMF-fixdate with `DateTimeFormatter.RFC_1123_DATE_TIME`. ph-commons before 12.9.0 formatted and parsed RFC 822 dates in the default time zone - phoss-smp requires 12.9.0+. Tests must not rely on `smp.timezone = UTC` (the default) - `RestHttpCacheLastModifiedTest` runs with `Europe/Vienna`. Read it with `ISMPServiceGroupManager.getSMPServiceGroupLastModification` (`null` if the Service Group doesn't exist), which bypasses the Service Group cache.
+- The value range of stored texts is limited on purpose and documented on the wiki page Configuration (section "Value range of stored texts"); it is not checked in code. MySQL: the V1 participant tables and `smp_user` use `latin1`, all later tables `utf8` (3 bytes, no `utf8mb4`) - new MySQL tables use `utf8` as well. SQL Server uses `varchar` (range defined by the collation), not `nvarchar`. PostgreSQL, Oracle and DB2 depend on the database encoding. ph-oton's own Flyway scripts (e.g. `secusersetting`) use `utf8mb4`/`NVARCHAR`; the SMP scripts deliberately don't.
 - A new Flyway migration needs a script for every database (`migrate-{db2,mysql,oracle,postgresql,sqlserver}`), even if only one database is affected - otherwise the versions diverge.
 
 Connection pool properties (v8.0.11+):
@@ -236,6 +243,7 @@ smp.totp.enabled = false       # two-factor auth (TOTP) for the management GUI; 
 smp.totp.issuer = ...          # issuer shown in the authenticator app; defaults to the application title
 smp.readonly = false           # read-only mode: no GUI, no writing REST APIs, backend never modified; restart required
 smp.security.predefined.create = true  # create the predefined users, user groups and roles on startup; false if managed externally
+smp.ui.extendedhelp.enabled = true     # GUI setting: show the extended help texts expanded by default; changeable on the "SMP Settings" page
 
 # Reverse proxy support
 smp.forceroot = false          # Set true when behind a reverse proxy stripping context path

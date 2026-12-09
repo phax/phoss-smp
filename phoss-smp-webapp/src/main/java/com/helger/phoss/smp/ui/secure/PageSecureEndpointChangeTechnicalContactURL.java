@@ -295,8 +295,8 @@ public final class PageSecureEndpointChangeTechnicalContactURL extends AbstractS
             aSGSelect.addOption (sSGID, sSGID);
         aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Service group")
                                                      .setCtrl (aSGSelect)
-                                                     .setHelpText ("If a specific service group is selected, the technical contact URL change will only happen in the endpoints of the selected service group. Othwerwise the endpoint is changed in ALL service groups with matching endpoints.")
-                                                     .setErrorList (aFormErrors.getListOfField (FIELD_OLD_URL)));
+                                                     .setHelpText ("If a specific service group is selected, the technical contact URL change will only happen in the endpoints of the selected service group. Otherwise the endpoint is changed in ALL service groups with matching endpoints.")
+                                                     .setErrorList (aFormErrors.getListOfField (FIELD_SERVICE_GROUP)));
       }
       else
       {
@@ -331,17 +331,15 @@ public final class PageSecureEndpointChangeTechnicalContactURL extends AbstractS
                                                        .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                        .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the technical contact URLs of multiple endpoints at once. This is e.g. helpful when the support contact page of your organization changed."),
-                                               div ("Currently " +
-                                                    (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                              : nTotalEndpointCount +
-                                                                                " endpoints are") +
-                                                    " registered" +
-                                                    (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
-                                                                                                        nTotalEndpointCountWithURL +
-                                                                                                        " have a technical contact URL"
-                                                                                                      : "") +
-                                                    ".")));
+      aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                           : nTotalEndpointCount + " endpoints are") +
+                                                 " registered" +
+                                                 (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
+                                                                                                     nTotalEndpointCountWithURL +
+                                                                                                     " have a technical contact URL"
+                                                                                                   : "") +
+                                                 ".")));
 
       final HCTable aTable = new HCTable (new DTCol ("Technical Contact URL").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,

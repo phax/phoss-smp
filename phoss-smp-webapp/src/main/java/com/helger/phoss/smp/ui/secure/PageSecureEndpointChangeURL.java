@@ -44,8 +44,8 @@ import com.helger.phoss.smp.domain.servicegroup.ISMPServiceGroup;
 import com.helger.phoss.smp.domain.servicegroup.ISMPServiceGroupManager;
 import com.helger.phoss.smp.domain.serviceinfo.IEndpointUsageInfo;
 import com.helger.phoss.smp.domain.serviceinfo.ISMPServiceInformationManager;
-import com.helger.phoss.smp.restapi.cache.SMPRestResponseCache;
 import com.helger.phoss.smp.rest.SMPBulkChangeLocks;
+import com.helger.phoss.smp.restapi.cache.SMPRestResponseCache;
 import com.helger.phoss.smp.ui.AbstractSMPWebPage;
 import com.helger.photon.bootstrap5.button.BootstrapButton;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
@@ -107,7 +107,8 @@ public final class PageSecureEndpointChangeURL extends AbstractSMPWebPage
       final long nEndpointsChanged = aServiceInfoMgr.updateAllEndpointURLs (m_aServiceGroupPID, m_sOldURL, m_sNewURL);
       if (nEndpointsChanged > 0)
       {
-        // The bulk update does not trigger the callbacks and affects an unknown number of participants
+        // The bulk update does not trigger the callbacks and affects an unknown number of
+        // participants
         SMPRestResponseCache.invalidateAll ();
       }
 
@@ -297,8 +298,8 @@ public final class PageSecureEndpointChangeURL extends AbstractSMPWebPage
             aSGSelect.addOption (sSGID, sSGID);
         aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Service group")
                                                      .setCtrl (aSGSelect)
-                                                     .setHelpText ("If a specific service group is selected, the URL change will only happen in the endpoints of the selected service group. Othwerwise the endpoint is changed in ALL service groups with matching endpoints.")
-                                                     .setErrorList (aFormErrors.getListOfField (FIELD_OLD_URL)));
+                                                     .setHelpText ("If a specific service group is selected, the URL change will only happen in the endpoints of the selected service group. Otherwise the endpoint is changed in ALL service groups with matching endpoints.")
+                                                     .setErrorList (aFormErrors.getListOfField (FIELD_SERVICE_GROUP)));
       }
       else
       {
@@ -333,17 +334,15 @@ public final class PageSecureEndpointChangeURL extends AbstractSMPWebPage
                                                        .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                        .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the URLs of multiple endpoints at once. This is e.g. helpful when the underlying server got a new URL."),
-                                               div ("Currently " +
-                                                    (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                              : nTotalEndpointCount +
-                                                                                " endpoints are") +
-                                                    " registered" +
-                                                    (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
-                                                                                                        nTotalEndpointCountWithURL +
-                                                                                                        " have an endpoint reference"
-                                                                                                      : "") +
-                                                    ".")));
+      aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                           : nTotalEndpointCount + " endpoints are") +
+                                                 " registered" +
+                                                 (nTotalEndpointCountWithURL < nTotalEndpointCount ? " of which " +
+                                                                                                     nTotalEndpointCountWithURL +
+                                                                                                     " have an endpoint reference"
+                                                                                                   : "") +
+                                                 ".")));
 
       final HCTable aTable = new HCTable (new DTCol ("Endpoint URL").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,

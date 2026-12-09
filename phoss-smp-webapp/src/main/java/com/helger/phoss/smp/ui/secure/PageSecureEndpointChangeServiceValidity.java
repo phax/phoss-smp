@@ -392,9 +392,6 @@ public final class PageSecureEndpointChangeServiceValidity extends AbstractSMPWe
       if (aDocTypeUsage == null)
         aDocTypeUsage = aServiceInfoMgr.getEndpointDocumentTypeUsageMap ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the service activation date (\"Not before\") and the service expiration date (\"Not after\") of all endpoints of a document type at once."),
-                                               div ("Each date can be kept, set to a new value or removed.")));
-
       final HCTable aTable = new HCTable (new DTCol ("Document type ID").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
                                                                                             aDisplayLocale),

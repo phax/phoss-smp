@@ -1353,7 +1353,7 @@ public final class PageSecureServiceGroup extends AbstractSMPWebPageForm <ISMPSe
     aToolbar.addButton ("Refresh", aWPEC.getSelfHref (), EDefaultIcon.REFRESH);
     if (aSettings.isSMLRequired () || aSettings.isSMLEnabled ())
     {
-      // Disable button if no SML URL is configured
+      // Disable button if no SML DNS zone is configured
       // Disable button if no service group is present
       final boolean bTooMany = nTotalServiceGroupCount > 10_000;
       aToolbar.addAndReturnButton ("Check DNS state" + (bTooMany ? " (too many entries)" : ""),

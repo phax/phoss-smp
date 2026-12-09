@@ -40,7 +40,8 @@ final class MockSMPSettingsManager implements ISMPSettingsManager
                                  @Nullable final String sDirectoryHostName,
                                  final boolean bSMLActive,
                                  final boolean bSMLRequired,
-                                 @Nullable final String sSMLInfoID)
+                                 @Nullable final String sSMLInfoID,
+                                 final boolean bExtendedHelpEnabled)
   {
     throw new UnsupportedOperationException ();
   }

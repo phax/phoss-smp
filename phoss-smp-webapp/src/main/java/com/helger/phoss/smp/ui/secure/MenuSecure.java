@@ -99,7 +99,7 @@ public final class MenuSecure
                                                           SMPMetaManager.hasBusinessCardMgr ();
     final IMenuObjectFilter aFilterMultipleActiveUsers = x -> PhotonSecurityManager.getUserMgr ()
                                                                                     .getActiveUserCount () > 1;
-    final IMenuObjectFilter aFilterSMLConnectionActive =x -> SMPMetaManager.getSettings ().isSMLEnabled ();
+    final IMenuObjectFilter aFilterSMLConnectionActive = x -> SMPMetaManager.getSettings ().isSMLEnabled ();
     final IMenuObjectFilter aFilterSMLConnectionActiveOrNeeded = x -> {
       final ISMPSettings aSettings = SMPMetaManager.getSettings ();
       return aSettings.isSMLEnabled () || aSettings.isSMLRequired ();

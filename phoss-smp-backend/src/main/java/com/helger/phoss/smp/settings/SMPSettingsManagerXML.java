@@ -85,7 +85,8 @@ public class SMPSettingsManagerXML extends AbstractPhotonSimpleDAO implements IS
                                  @Nullable final String sDirectoryHostName,
                                  final boolean bSMLActive,
                                  final boolean bSMLRequired,
-                                 @Nullable final String sSMLInfoID)
+                                 @Nullable final String sSMLInfoID,
+                                 final boolean bExtendedHelpEnabled)
   {
     EChange eChange = EChange.UNCHANGED;
     m_aRWLock.writeLock ().lock ();
@@ -99,6 +100,7 @@ public class SMPSettingsManagerXML extends AbstractPhotonSimpleDAO implements IS
       eChange = eChange.or (m_aSMPSettings.setSMLRequired (bSMLRequired));
       eChange = eChange.or (m_aSMPSettings.setSMLEnabled (bSMLActive));
       eChange = eChange.or (m_aSMPSettings.setSMLInfoID (sSMLInfoID));
+      eChange = eChange.or (m_aSMPSettings.setExtendedHelpEnabled (bExtendedHelpEnabled));
       if (eChange.isChanged ())
         markAsChanged ();
     }

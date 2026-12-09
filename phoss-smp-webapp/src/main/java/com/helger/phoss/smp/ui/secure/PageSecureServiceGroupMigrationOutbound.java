@@ -30,7 +30,6 @@ import com.helger.collection.commons.ICommonsIterable;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.datetime.format.PDTToString;
 import com.helger.html.hc.IHCNode;
-import com.helger.html.hc.html.grouping.HCOL;
 import com.helger.html.hc.html.tabular.HCRow;
 import com.helger.html.hc.html.tabular.HCTable;
 import com.helger.html.hc.html.tabular.IHCCell;
@@ -274,7 +273,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
                                                   @NonNull final BootstrapForm aForm,
                                                   @Nullable final ISMPParticipantMigration aSelectedObject)
                         {
-                          aForm.addChild (question ("Are you sure you want to fianlize the outbound Participant Migration for '" +
+                          aForm.addChild (question ("Are you sure you want to finalize the outbound Participant Migration for '" +
                                                     aSelectedObject.getParticipantIdentifier ().getURIEncoded () +
                                                     "'? This action will delete the Service Group in this SMP."));
                         }
@@ -639,18 +638,6 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
     if (SMPServerConfiguration.isHREdeliveryExtensionMode ())
     {
       aNodeList.addChild (warn (HR_EXT_WARNING));
-    }
-
-    {
-      final HCOL aOL = new HCOL ();
-      aOL.addItem ("The migration is initiated on this SMP, and the SML is informed about the upcoming migration");
-      aOL.addItem ("The other SMP, that is taking over the Service Group, must acknowledge the migration by providing the same migration code (created by this SMP) to the SML");
-      aOL.addItem ("If the migration was successful, the Service Group must be deleted from this SMP, ideally a temporary redirect to the new SMP is created. If the migration was cancelled no action is needed.");
-      aNodeList.addChild (info ().addChild (div ("The process of migrating a Service Group to another SMP consists of multiple steps:"))
-                                 .addChild (aOL)
-                                 .addChild (div ("Therefore each open Migration must either be finished (deleting the Service Group) or cancelled (no action taken)." +
-                                                 " If a Migration is cancelled, it can be retried later.")));
-      aNodeList.addChild (warn (CANCEL_MIGRATION_NOTE));
     }
 
     EValidity eCanStartMigration = EValidity.VALID;

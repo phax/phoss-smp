@@ -57,7 +57,8 @@ public class V14__MigrateSettingsToDB extends BaseJavaMigration
                                     aSettings.getDirectoryHostName (),
                                     aSettings.isSMLEnabled (),
                                     aSettings.isSMLRequired (),
-                                    aSettings.getSMLInfoID ()).isUnchanged ())
+                                    aSettings.getSMLInfoID (),
+                                    aSettings.isExtendedHelpEnabled ()).isUnchanged ())
           throw new IllegalStateException ("Failed to migrate SMP settings to DB");
 
         // Rename to avoid later inconsistencies

@@ -226,19 +226,19 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
       final OffsetDateTime aNotBefore = PDTFactory.createOffsetDateTime (aX509Cert.getNotBefore ());
       if (aNowDT.isBefore (aNotBefore))
       {
-        aOL.addItem (_createError (sLogPrefix + " is not yet valid."),
+        aOL.addItem (_createError (sLogPrefix + "is not yet valid."),
                      div ("It will be valid from " + PDTToString.getAsString (aNotBefore, aDisplayLocale)));
       }
 
       final OffsetDateTime aNotAfter = PDTFactory.createOffsetDateTime (aX509Cert.getNotAfter ());
       if (aNowDT.isAfter (aNotAfter))
       {
-        aOL.addItem (_createError (sLogPrefix + " is already expired."),
+        aOL.addItem (_createError (sLogPrefix + "is already expired."),
                      div ("It was valid until " + PDTToString.getAsString (aNotAfter, aDisplayLocale)));
       }
       else
         if (aNowPlusDT.isAfter (aNotAfter))
-          aOL.addItem (_createWarning (sLogPrefix + " will expire soon."),
+          aOL.addItem (_createWarning (sLogPrefix + "will expire soon."),
                        div ("It is only valid until " + PDTToString.getAsString (aNotAfter, aDisplayLocale)));
     }
   }
@@ -293,7 +293,7 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
           final OffsetDateTime aNotBefore = PDTFactory.createOffsetDateTime (aX509Cert.getNotBefore ());
           if (aNowDT.isBefore (aNotBefore))
           {
-            aTrustStoreOL.addItem (_createError (sLogPrefix + " is not yet valid."),
+            aTrustStoreOL.addItem (_createError (sLogPrefix + "is not yet valid."),
                                    div ("It will be valid from " +
                                         PDTToString.getAsString (aNotBefore, aDisplayLocale)));
             bHasError = true;
@@ -302,13 +302,13 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
           final OffsetDateTime aNotAfter = PDTFactory.createOffsetDateTime (aX509Cert.getNotAfter ());
           if (aNowDT.isAfter (aNotAfter))
           {
-            aTrustStoreOL.addItem (_createError (sLogPrefix + " is already expired."),
+            aTrustStoreOL.addItem (_createError (sLogPrefix + "is already expired."),
                                    div ("It was valid until " + PDTToString.getAsString (aNotAfter, aDisplayLocale)));
             bHasError = true;
           }
           else
             if (aNowPlusDT.isAfter (aNotAfter))
-              aTrustStoreOL.addItem (_createWarning (sLogPrefix + " will expire soon."),
+              aTrustStoreOL.addItem (_createWarning (sLogPrefix + "will expire soon."),
                                      div ("It is only valid until " +
                                           PDTToString.getAsString (aNotAfter, aDisplayLocale)));
         }
@@ -434,7 +434,7 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
       if (aSMLInfo == null)
       {
         aOL.addItem (_createError ("No SML is selected in the SMP settings."),
-                     div ("All creations and deletions of service groups needs to be repeated when the SML connection is active!"));
+                     div ("All creations and deletions of service groups need to be repeated when the SML connection is active!"));
       }
       else
       {
@@ -446,7 +446,7 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
       if (aSMPSettings.isSMLRequired ())
       {
         aOL.addItem (_createError ("The connection to the SML is not enabled."),
-                     div ("All creations and deletions of service groups needs to be repeated when the SML connection is active!"));
+                     div ("All creations and deletions of service groups need to be repeated when the SML connection is active!"));
       }
     }
   }
@@ -463,7 +463,7 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
     {
       if (StringHelper.isEmpty (aSMPSettings.getDirectoryHostName ()))
         aOL.addItem (_createError ("An empty " + sDirectoryName + " hostname is provided"),
-                     div ("A connection to the " + sDirectoryName + " server cannot be establised!"));
+                     div ("A connection to the " + sDirectoryName + " server cannot be established!"));
 
       // Check key store
       if (PDClientConfiguration.getKeyStoreType () == null)
@@ -539,8 +539,6 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
     final OffsetDateTime aNowPlusDT = aNowDT.plusMonths (3);
     final XMLOffsetDateTime aNowXMLDT = XMLOffsetDateTime.of (aNowDT);
     final XMLOffsetDateTime aNowPlusXMLDT = XMLOffsetDateTime.of (aNowPlusDT);
-
-    aNodeList.addChild (info ("This page tries to identify upcoming tasks and potential problems in the SMP configuration. It is meant to highlight immediate and upcoming action items as well as potential misconfiguration."));
 
     final HCOL aOL = new HCOL ();
 

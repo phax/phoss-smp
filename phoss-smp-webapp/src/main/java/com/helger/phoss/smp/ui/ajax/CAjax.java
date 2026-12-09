@@ -66,6 +66,12 @@ public final class CAjax
                                                                                                       .filter (FILTER_IS_USER_LOGGED_IN)
                                                                                                       .build ();
 
+  public static final IAjaxFunctionDeclaration FUNCTION_TOGGLE_EXTENDED_HELP = AjaxFunctionDeclaration.builder ("toggleExtendedHelp")
+                                                                                                      .executor (AjaxExecutorSecureToggleExtendedHelp.class)
+                                                                                                      .filter (x -> FILTER_HTTP_POST.test (x) &&
+                                                                                                                       FILTER_IS_USER_LOGGED_IN.test (x))
+                                                                                                      .build ();
+
   private static final Logger LOGGER = LoggerFactory.getLogger (CAjax.class);
 
   private CAjax ()
@@ -77,6 +83,7 @@ public final class CAjax
     aAjaxRegistry.registerFunction (DATATABLES_I18N);
     aAjaxRegistry.registerFunction (FUNCTION_BACKEND_CONNECTION_RESET);
     aAjaxRegistry.registerFunction (FUNCTION_SERVICE_GROUP_SELECT);
+    aAjaxRegistry.registerFunction (FUNCTION_TOGGLE_EXTENDED_HELP);
     LOGGER.info ("Successfully registered the Ajax functions");
   }
 

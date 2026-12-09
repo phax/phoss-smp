@@ -44,6 +44,7 @@ public class SMPUserTotp implements ISMPUserTotp
   private final String m_sSecret;
   private boolean m_bEnabled;
   private final LocalDateTime m_aRegistrationDT;
+  private LocalDateTime m_aConfirmationDT;
   private Long m_aLastUsedTimeSlot;
   private final ICommonsList <String> m_aRecoveryCodeHashes = new CommonsArrayList <> ();
 
@@ -51,6 +52,36 @@ public class SMPUserTotp implements ISMPUserTotp
                       @NonNull @Nonempty final String sSecret,
                       final boolean bEnabled,
                       @NonNull final LocalDateTime aRegistrationDT,
+                      @Nullable final Long aLastUsedTimeSlot,
+                      @Nullable final Iterable <String> aRecoveryCodeHashes)
+  {
+    this (sUserID, sSecret, bEnabled, aRegistrationDT, null, aLastUsedTimeSlot, aRecoveryCodeHashes);
+  }
+
+  /**
+   * Constructor
+   *
+   * @param sUserID
+   *        The ID of the user. May neither be <code>null</code> nor empty.
+   * @param sSecret
+   *        The Base32 encoded secret. May neither be <code>null</code> nor empty.
+   * @param bEnabled
+   *        <code>true</code> if the enrollment was confirmed.
+   * @param aRegistrationDT
+   *        The date and time the enrollment was created. May not be <code>null</code>.
+   * @param aConfirmationDT
+   *        The date and time the enrollment was confirmed. May be <code>null</code>.
+   * @param aLastUsedTimeSlot
+   *        The last successfully used time slot. May be <code>null</code>.
+   * @param aRecoveryCodeHashes
+   *        The hashes of the unused recovery codes. May be <code>null</code>.
+   * @since 8.9.0
+   */
+  public SMPUserTotp (@NonNull @Nonempty final String sUserID,
+                      @NonNull @Nonempty final String sSecret,
+                      final boolean bEnabled,
+                      @NonNull final LocalDateTime aRegistrationDT,
+                      @Nullable final LocalDateTime aConfirmationDT,
                       @Nullable final Long aLastUsedTimeSlot,
                       @Nullable final Iterable <String> aRecoveryCodeHashes)
   {
@@ -62,6 +93,7 @@ public class SMPUserTotp implements ISMPUserTotp
     m_sSecret = sSecret;
     m_bEnabled = bEnabled;
     m_aRegistrationDT = aRegistrationDT;
+    m_aConfirmationDT = aConfirmationDT;
     m_aLastUsedTimeSlot = aLastUsedTimeSlot;
     if (aRecoveryCodeHashes != null)
       m_aRecoveryCodeHashes.addAll (aRecoveryCodeHashes);
@@ -86,12 +118,21 @@ public class SMPUserTotp implements ISMPUserTotp
     return m_bEnabled;
   }
 
+  /**
+   * Enable or disable this enrollment. Enabling sets the confirmation date and time to now,
+   * disabling removes it.
+   *
+   * @param bEnabled
+   *        <code>true</code> to enable, <code>false</code> to disable.
+   * @return {@link EChange#CHANGED} if something changed.
+   */
   @NonNull
   public final EChange setEnabled (final boolean bEnabled)
   {
     if (bEnabled == m_bEnabled)
       return EChange.UNCHANGED;
     m_bEnabled = bEnabled;
+    m_aConfirmationDT = bEnabled ? SMPMetaManager.getTimestampMgr ().getCurrentLocalDateTime () : null;
     return EChange.CHANGED;
   }
 
@@ -99,6 +140,12 @@ public class SMPUserTotp implements ISMPUserTotp
   public final LocalDateTime getRegistrationDateTime ()
   {
     return m_aRegistrationDT;
+  }
+
+  @Nullable
+  public final LocalDateTime getConfirmationDateTime ()
+  {
+    return m_aConfirmationDT;
   }
 
   @Nullable
@@ -186,6 +233,7 @@ public class SMPUserTotp implements ISMPUserTotp
                                        .append ("SecretLength", m_sSecret.length ())
                                        .append ("Enabled", m_bEnabled)
                                        .append ("RegistrationDateTime", m_aRegistrationDT)
+                                       .append ("ConfirmationDateTime", m_aConfirmationDT)
                                        .append ("LastUsedTimeSlot", m_aLastUsedTimeSlot)
                                        .append ("RecoveryCodeCount", m_aRecoveryCodeHashes.size ())
                                        .getToString ();

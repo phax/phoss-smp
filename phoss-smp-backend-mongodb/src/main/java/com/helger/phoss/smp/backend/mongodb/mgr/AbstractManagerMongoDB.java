@@ -34,6 +34,7 @@ import com.helger.phoss.smp.backend.mongodb.MongoClientSingleton;
 import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.mongodb.WriteConcern;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.IndexOptions;
 
 /**
  * Abstract base class for MongoDB backends
@@ -98,6 +99,24 @@ public abstract class AbstractManagerMongoDB
   {
     if (!SMPMetaManager.isReadOnly ())
       m_aCollection.createIndex (aKeys);
+  }
+
+  /**
+   * Create an index with specific options on the collection of this manager, unless the SMP runs in
+   * read-only mode. In read-only mode the backend must not be modified, so the indexes are expected
+   * to be created by a writable SMP instance on the same database.
+   *
+   * @param aKeys
+   *        The index keys. May not be <code>null</code>.
+   * @param aIndexOptions
+   *        The index options, e.g. to create a unique index. May not be <code>null</code>.
+   * @see SMPMetaManager#isReadOnly()
+   * @since 8.9.0
+   */
+  protected final void createIndexUnlessReadOnly (@NonNull final Bson aKeys, @NonNull final IndexOptions aIndexOptions)
+  {
+    if (!SMPMetaManager.isReadOnly ())
+      m_aCollection.createIndex (aKeys, aIndexOptions);
   }
 
   @NonNull

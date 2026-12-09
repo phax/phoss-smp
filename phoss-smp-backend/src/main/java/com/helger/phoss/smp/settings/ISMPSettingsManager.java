@@ -59,6 +59,9 @@ public interface ISMPSettingsManager
    *        <code>true</code> to warn if SML is disabled
    * @param sSMLInfoID
    *        The SMLInfo object ID to use. May be <code>null</code> if not active.
+   * @param bExtendedHelpEnabled
+   *        <code>true</code> to show the extended help texts in the management GUI by default.
+   *        Since 8.9.0.
    * @return {@link EChange}
    */
   @NonNull
@@ -69,5 +72,6 @@ public interface ISMPSettingsManager
                           @Nullable String sDirectoryHostName,
                           boolean bSMLEnabled,
                           boolean bSMLRequired,
-                          @Nullable String sSMLInfoID);
+                          @Nullable String sSMLInfoID,
+                          boolean bExtendedHelpEnabled);
 }

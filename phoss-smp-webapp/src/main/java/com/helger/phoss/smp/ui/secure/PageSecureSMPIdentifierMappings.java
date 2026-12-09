@@ -84,23 +84,20 @@ public final class PageSecureSMPIdentifierMappings extends AbstractSMPWebPage
   protected void fillContent (@NonNull final WebPageExecutionContext aWPEC)
   {
     final HCNodeList aNodeList = aWPEC.getNodeList ();
+    if (aWPEC.hasAction (ACTION_RELOAD))
+    {
+      NiceNameHandler.reloadNames ();
+      aNodeList.addChild (success ("Successfully reloaded name mappings"));
+    }
+
     final ICommonsOrderedMap <String, NiceNameEntry> aDocTypeEntries = NiceNameManager.getAllDocumentTypeMappings ();
     final ICommonsOrderedMap <String, NiceNameEntry> aProcEntries = NiceNameManager.getAllProcessMappings ();
-
-    if (aDocTypeEntries.isNotEmpty () || aProcEntries.isNotEmpty ())
-      aNodeList.addChild (info ("The lists below are only for display purposes. The lists are not in any way limiting the registration possibilities in the Endpoints."));
 
     final BootstrapButtonToolbar aToolbar = aNodeList.addAndReturnChild (new BootstrapButtonToolbar (aWPEC));
     aToolbar.addChild (new BootstrapButton ().addChild ("Reload")
                                              .setIcon (EDefaultIcon.REFRESH)
                                              .setOnClick (aWPEC.getSelfHref ()
                                                                .add (CPageParam.PARAM_ACTION, ACTION_RELOAD)));
-
-    if (aWPEC.hasAction (ACTION_RELOAD))
-    {
-      NiceNameHandler.reloadNames ();
-      aNodeList.addChild (success ("Successfully reloaded name mappings"));
-    }
 
     final BootstrapTabBox aTabBox = aNodeList.addAndReturnChild (new BootstrapTabBox ());
     aTabBox.addTab ("doctypes", "Document Types", _createList (aWPEC, aDocTypeEntries, "doctypes"));

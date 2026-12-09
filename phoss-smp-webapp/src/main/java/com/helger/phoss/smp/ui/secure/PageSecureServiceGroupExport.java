@@ -101,7 +101,7 @@ public final class PageSecureServiceGroupExport extends AbstractSMPWebPage
                                                            : "all " + nServiceGroupCount + " service groups") +
                                   (bExportBusinessCards ? " and business card" + (nServiceGroupCount == 1 ? "" : "s")
                                                         : "") +
-                                  " to an XML file. The export runs in the background and the created file is stored on the server."));
+                                  " to an XML file."));
       }
 
     // Only a single export may run at a time

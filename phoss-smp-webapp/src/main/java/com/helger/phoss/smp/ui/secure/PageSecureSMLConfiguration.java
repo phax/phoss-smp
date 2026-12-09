@@ -340,8 +340,6 @@ public class PageSecureSMLConfiguration extends AbstractSMPWebPageForm <ISMLInfo
     final ISMLInfoManager aSMLInfoMgr = SMPMetaManager.getSMLInfoMgr ();
     final boolean bIsPeppol = SMPServerConfiguration.getRESTType () == ESMPRESTType.PEPPOL;
 
-    aNodeList.addChild (info ("This page lets you create custom SML configurations that can be used for registration."));
-
     final BootstrapButtonToolbar aToolbar = new BootstrapButtonToolbar (aWPEC);
     aToolbar.addButton ("Create new SML configuration", createCreateURL (aWPEC), EDefaultIcon.NEW);
     aNodeList.addChild (aToolbar);

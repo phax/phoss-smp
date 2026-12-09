@@ -37,6 +37,7 @@ public final class SMPUserTotpMicroTypeConverter implements IMicroTypeConverter 
   private static final MicroQName ATTR_SECRET = new MicroQName ("secret");
   private static final MicroQName ATTR_ENABLED = new MicroQName ("enabled");
   private static final MicroQName ATTR_REGISTRATION_DATETIME = new MicroQName ("regdt");
+  private static final MicroQName ATTR_CONFIRMATION_DATETIME = new MicroQName ("confdt");
   private static final MicroQName ATTR_LAST_USED_TIME_SLOT = new MicroQName ("lastslot");
   private static final String ELEMENT_RECOVERY_CODE = "recoverycode";
   private static final MicroQName ATTR_RECOVERY_CODE_HASH = new MicroQName ("hash");
@@ -51,6 +52,7 @@ public final class SMPUserTotpMicroTypeConverter implements IMicroTypeConverter 
     aElement.setAttribute (ATTR_SECRET, aValue.getSecret ());
     aElement.setAttribute (ATTR_ENABLED, aValue.isEnabled ());
     aElement.setAttributeWithConversion (ATTR_REGISTRATION_DATETIME, aValue.getRegistrationDateTime ());
+    aElement.setAttributeWithConversion (ATTR_CONFIRMATION_DATETIME, aValue.getConfirmationDateTime ());
     if (aValue.hasLastUsedTimeSlot ())
       aElement.setAttribute (ATTR_LAST_USED_TIME_SLOT, aValue.getLastUsedTimeSlot ().longValue ());
 
@@ -68,6 +70,8 @@ public final class SMPUserTotpMicroTypeConverter implements IMicroTypeConverter 
     final boolean bEnabled = aElement.getAttributeValueAsBool (ATTR_ENABLED, false);
     final LocalDateTime aRegistrationDT = aElement.getAttributeValueWithConversion (ATTR_REGISTRATION_DATETIME,
                                                                                     LocalDateTime.class);
+    final LocalDateTime aConfirmationDT = aElement.getAttributeValueWithConversion (ATTR_CONFIRMATION_DATETIME,
+                                                                                    LocalDateTime.class);
     final String sLastUsedTimeSlot = aElement.getAttributeValue (ATTR_LAST_USED_TIME_SLOT);
     final Long aLastUsedTimeSlot = sLastUsedTimeSlot == null ? null : StringParser.parseLongObj (sLastUsedTimeSlot);
 
@@ -79,6 +83,12 @@ public final class SMPUserTotpMicroTypeConverter implements IMicroTypeConverter 
         aRecoveryCodeHashes.add (sHash);
     }
 
-    return new SMPUserTotp (sUserID, sSecret, bEnabled, aRegistrationDT, aLastUsedTimeSlot, aRecoveryCodeHashes);
+    return new SMPUserTotp (sUserID,
+                            sSecret,
+                            bEnabled,
+                            aRegistrationDT,
+                            aConfirmationDT,
+                            aLastUsedTimeSlot,
+                            aRecoveryCodeHashes);
   }
 }

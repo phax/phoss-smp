@@ -126,14 +126,19 @@ public class SMPUserTotpManagerJDBC extends AbstractJDBCEnabledManager implement
     if (StringHelper.isEmpty (sUserID))
       return EChange.UNCHANGED;
 
+    // The confirmation date is set on enabling and removed on disabling
+    final LocalDateTime aConfirmationDT = bEnabled ? SMPMetaManager.getTimestampMgr ().getCurrentLocalDateTime ()
+                                                   : null;
     final MutableLong aUpdated = new MutableLong (-1);
     final DBExecutor aExecutor = newExecutor ();
     final ESuccess eSuccess = aExecutor.performInTransaction (() -> {
       final long nUpdated = aExecutor.insertOrUpdateOrDelete ("UPDATE " +
                                                               m_sTableName +
-                                                              " SET enabled=? WHERE userid=?",
+                                                              " SET enabled=?, confdt=? WHERE userid=? AND enabled<>?",
                                                               new ConstantPreparedStatementDataProvider (Boolean.valueOf (bEnabled),
-                                                                                                         sUserID));
+                                                                                                         DBValueHelper.toTimestamp (aConfirmationDT),
+                                                                                                         sUserID,
+                                                                                                         Boolean.valueOf (bEnabled)));
       aUpdated.set (nUpdated);
     });
 
@@ -264,7 +269,7 @@ public class SMPUserTotpManagerJDBC extends AbstractJDBCEnabledManager implement
       return null;
 
     final Wrapper <DBResultRow> aDBResult = new Wrapper <> ();
-    newExecutor ().querySingle ("SELECT secret, enabled, regdt, lastslot, reccodes FROM " +
+    newExecutor ().querySingle ("SELECT secret, enabled, regdt, confdt, lastslot, reccodes FROM " +
                                 m_sTableName +
                                 " WHERE userid=?",
                                 new ConstantPreparedStatementDataProvider (sUserID),
@@ -277,8 +282,9 @@ public class SMPUserTotpManagerJDBC extends AbstractJDBCEnabledManager implement
                             aRow.getAsString (0),
                             aRow.getAsBoolean (1, false),
                             aRow.getAsLocalDateTime (2),
-                            aRow.getAsLongObj (3),
-                            SMPUserTotpRecoveryCodeHelper.getAsList (aRow.getAsString (4)));
+                            aRow.getAsLocalDateTime (3),
+                            aRow.getAsLongObj (4),
+                            SMPUserTotpRecoveryCodeHelper.getAsList (aRow.getAsString (5)));
   }
 
   @NonNull
@@ -286,7 +292,7 @@ public class SMPUserTotpManagerJDBC extends AbstractJDBCEnabledManager implement
   public ICommonsList <ISMPUserTotp> getAllTotps ()
   {
     final ICommonsList <ISMPUserTotp> ret = new CommonsArrayList <> ();
-    final ICommonsList <DBResultRow> aDBResult = newExecutor ().queryAll ("SELECT userid, secret, enabled, regdt, lastslot, reccodes FROM " +
+    final ICommonsList <DBResultRow> aDBResult = newExecutor ().queryAll ("SELECT userid, secret, enabled, regdt, confdt, lastslot, reccodes FROM " +
                                                                           m_sTableName);
     if (aDBResult != null)
       for (final DBResultRow aRow : aDBResult)
@@ -294,8 +300,9 @@ public class SMPUserTotpManagerJDBC extends AbstractJDBCEnabledManager implement
                                   aRow.getAsString (1),
                                   aRow.getAsBoolean (2, false),
                                   aRow.getAsLocalDateTime (3),
-                                  aRow.getAsLongObj (4),
-                                  SMPUserTotpRecoveryCodeHelper.getAsList (aRow.getAsString (5))));
+                                  aRow.getAsLocalDateTime (4),
+                                  aRow.getAsLongObj (5),
+                                  SMPUserTotpRecoveryCodeHelper.getAsList (aRow.getAsString (6))));
     return ret;
   }
 }

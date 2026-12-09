@@ -379,15 +379,18 @@ public final class SMPKeyManager extends AbstractGlobalSingleton
         // _loadKeyStore () is called in the constructor
         getInstance ();
       }
-
-      // Cached responses were signed with the previous key
-      SMPRestResponseCache.invalidateAll ();
-      // All responses changed, so the HTTP "Last-Modified" must change as well
-      SMPRestLastModification.updateGlobalLastModificationDateTime ();
     }
     catch (final Exception ex)
     {
       LOGGER.error ("Failed to reload from configuration", ex);
+    }
+    finally
+    {
+      // Also after a failed reload, because then the key store is invalid and the responses changed
+      // as well. Cached responses were signed with the previous key.
+      SMPRestResponseCache.invalidateAll ();
+      // All responses changed, so the HTTP "Last-Modified" must change as well
+      SMPRestLastModification.updateGlobalLastModificationDateTime ();
     }
   }
 }

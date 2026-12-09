@@ -1232,7 +1232,7 @@ public final class PageSecureBusinessCard extends AbstractSMPWebPageForm <ISMPBu
     else
       ret.addChild (createEmptyAction ());
     ret.addChild (new HCTextNode (" "));
-    if (isActionAllowed (aWPEC, EWebPageFormAction.EDIT, aCurObject))
+    if (isActionAllowed (aWPEC, EWebPageFormAction.COPY, aCurObject))
       ret.addChild (new HCA (createCopyURL (aWPEC, aCurObject)).setTitle ("Create a copy of " + sDisplayName)
                                                                .addChild (EDefaultIcon.COPY.getAsNode ()));
     else

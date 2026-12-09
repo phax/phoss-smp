@@ -267,7 +267,7 @@ public class PageSecureTransportProfiles extends AbstractSMPWebPageForm <ISMPTra
       {
         final ISMPTransportProfile aOther = aTransportProfileMgr.getSMPTransportProfileOfID (sID);
         if (aOther != null)
-          aFormErrors.addFieldError (FIELD_ID, "Another transport profile with the same name already exists!");
+          aFormErrors.addFieldError (FIELD_ID, "Another transport profile with the same ID already exists!");
       }
 
     if (StringHelper.isEmpty (sName))
@@ -298,8 +298,6 @@ public class PageSecureTransportProfiles extends AbstractSMPWebPageForm <ISMPTra
     final Locale aDisplayLocale = aWPEC.getDisplayLocale ();
     final HCNodeList aNodeList = aWPEC.getNodeList ();
     final ISMPTransportProfileManager aTransportProfileMgr = SMPMetaManager.getTransportProfileMgr ();
-
-    aNodeList.addChild (info ("This page lets you create custom transport profiles that can be used in service information endpoints."));
 
     final ICommonsList <ISMPTransportProfile> aList = aTransportProfileMgr.getAllSMPTransportProfiles ();
 

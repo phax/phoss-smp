@@ -64,6 +64,7 @@ public class SMPSettingsManagerJDBC extends AbstractJDBCEnabledManager implement
   private static final String SML_REQUIRED = "sml-required";
   private static final String SML_ENABLED = "sml-enabled";
   private static final String SML_INFO_ID = "smlinfo-id";
+  private static final String UI_EXTENDED_HELP_ENABLED = "ui-extended-help-enabled";
 
   private final String m_sTableName;
   private final CallbackList <ISMPSettingsCallback> m_aCallbacks = new CallbackList <> ();
@@ -248,6 +249,8 @@ public class SMPSettingsManagerJDBC extends AbstractJDBCEnabledManager implement
     ret.setSMLEnabled (StringParser.parseBool (aValues.get (SML_ENABLED), ret.isSMLEnabled ()));
     ret.setSMLRequired (StringParser.parseBool (aValues.get (SML_REQUIRED), ret.isSMLRequired ()));
     ret.setSMLInfoID (aValues.get (SML_INFO_ID));
+    ret.setExtendedHelpEnabled (StringParser.parseBool (aValues.get (UI_EXTENDED_HELP_ENABLED),
+                                                        ret.isExtendedHelpEnabled ()));
     return ret;
   }
 
@@ -315,7 +318,8 @@ public class SMPSettingsManagerJDBC extends AbstractJDBCEnabledManager implement
                                  @Nullable final String sDirectoryHostName,
                                  final boolean bSMLEnabled,
                                  final boolean bSMLRequired,
-                                 @Nullable final String sSMLInfoID)
+                                 @Nullable final String sSMLInfoID,
+                                 final boolean bExtendedHelpEnabled)
   {
     final IStringMap aMap = new StringMap ();
     aMap.putIn (SMP_REST_WRITABLE_API_DISABLED, bRESTWritableAPIDisabled);
@@ -326,6 +330,7 @@ public class SMPSettingsManagerJDBC extends AbstractJDBCEnabledManager implement
     aMap.putIn (SML_ENABLED, bSMLEnabled);
     aMap.putIn (SML_REQUIRED, bSMLRequired);
     aMap.putIn (SML_INFO_ID, sSMLInfoID);
+    aMap.putIn (UI_EXTENDED_HELP_ENABLED, bExtendedHelpEnabled);
 
     // Save
     if (setSettingsValuesInDB (aMap).isFailure ())

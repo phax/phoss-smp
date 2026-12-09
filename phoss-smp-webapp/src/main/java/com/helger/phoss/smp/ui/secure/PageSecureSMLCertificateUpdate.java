@@ -255,7 +255,7 @@ public class PageSecureSMLCertificateUpdate extends AbstractSMPWebPage
     }
 
     aNodeList.addChild (info ().addChildren (div ("Prepare the update of your SMP certificate in the future."),
-                                             div ("Note: this is a custom SML extension that only works with the EC SML instances!")));
+                                             div ("Note: this is a custom SML extension that only works with DomiSML implementations!")));
 
     aNodeList.addChild (warn ("This step MUST be performed with the old SMP certificate installed, as long as it is valid!"));
 
@@ -275,9 +275,10 @@ public class PageSecureSMLCertificateUpdate extends AbstractSMPWebPage
         }
         catch (final CertificateExpiredException ex)
         {
-          aNodeList.addChild (error ("Your SMP certificate is already expired." +
-                                     " This functionality works only if your SMP certificate is NOT expired yet." +
-                                     " Please contact EC-EDELIVERY-SUPPORT@ec.europa.eu with your SMP ID, the new certificate and the requested exchange date!"));
+          aNodeList.addChild (error (div ("Your SMP certificate is already expired." +
+                                          " This functionality works only if your SMP certificate is NOT expired yet." +
+                                          " Please contact the operator of your SML with your SMP ID, the new certificate and the requested exchange date." +
+                                          " There is no generic contact point.")).addChild (div (strong ("EC only:")).addChild (" for the SML of the European Commission, contact EC-EDELIVERY-SUPPORT@ec.europa.eu.")));
           bShowForm = false;
         }
         catch (final CertificateNotYetValidException ex)

@@ -137,8 +137,7 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
             if (aServiceGroupMgr.updateSMPServiceGroup (aPID,
                                                         m_sNewOwnerID,
                                                         aServiceGroup.getExtensions ().getExtensionsAsJsonString (),
-                                                        aServiceGroup.getCustomProperties ())
-                                .isChanged ())
+                                                        aServiceGroup.getCustomProperties ()).isChanged ())
               nChanged++;
           }
           catch (final SMPServerException ex)
@@ -264,8 +263,9 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
         if (aWPEC.hasSubAction (CPageParam.ACTION_SAVE))
         {
           final String sNewOwnerID = aWPEC.params ().getAsStringTrimmed (FIELD_NEW_OWNER);
-          final IUser aNewOwner = StringHelper.isEmpty (sNewOwnerID) ? null : PhotonSecurityManager.getUserMgr ()
-                                                                                                    .getUserOfID (sNewOwnerID);
+          final IUser aNewOwner = StringHelper.isEmpty (sNewOwnerID) ? null
+                                                                     : PhotonSecurityManager.getUserMgr ()
+                                                                                            .getUserOfID (sNewOwnerID);
 
           // Only consider the service groups that are really owned by the old owner
           final ICommonsList <IParticipantIdentifier> aSelectedPIDs = new CommonsArrayList <> ();
@@ -319,7 +319,8 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
               aWPEC.postRedirectGetInternal (success ("The bulk change of the owner of " +
                                                       aSelectedPIDs.size () +
                                                       " " +
-                                                      (aSelectedPIDs.size () == 1 ? "service group" : "service groups") +
+                                                      (aSelectedPIDs.size () == 1 ? "service group"
+                                                                                  : "service groups") +
                                                       " from '" +
                                                       SMPCommonUI.getOwnerName (sOldOwnerID) +
                                                       "' to '" +
@@ -358,8 +359,8 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
         final HCNodeList aSGCtrl = new HCNodeList ();
         for (final String sSGID : aOldOwnerSGIDs.getSortedInline (Comparator.naturalOrder ()))
           aSGCtrl.addChild (new HCDiv ().addChild (new HCLabel ().addChild (new HCCheckBox (new RequestFieldBooleanMultiValue (FIELD_SERVICE_GROUP,
-                                                                                                                                 sSGID,
-                                                                                                                                 true)))
+                                                                                                                               sSGID,
+                                                                                                                               true)))
                                                                  .addChild (" " + sSGID)));
         aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("Service groups")
                                                      .setCtrl (aSGCtrl)
@@ -374,18 +375,16 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
 
     if (bShowList)
     {
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the owner of multiple service groups at once. This is e.g. helpful when a user leaves your organisation."),
-                                               div ("Currently " +
-                                                    (aSGIDsPerOwner.size () == 1 ? "1 user owns"
-                                                                                 : aSGIDsPerOwner.size () +
-                                                                                   " users own") +
-                                                    " service groups.")));
+      aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                 (aSGIDsPerOwner.size () == 1 ? "1 user owns"
+                                                                              : aSGIDsPerOwner.size () + " users own") +
+                                                 " service groups.")));
 
       final HCTable aTable = new HCTable (new DTCol ("Owner").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,
                                                                                             aDisplayLocale),
                                           new BootstrapDTColAction (aDisplayLocale)).setID (getID ());
-      aSGIDsPerOwner.forEach ( (sOwnerID, aSGIDs) -> {
+      aSGIDsPerOwner.forEach ((sOwnerID, aSGIDs) -> {
         final String sOwnerName = SMPCommonUI.getOwnerName (sOwnerID);
 
         final HCRow aRow = aTable.addBodyRow ();

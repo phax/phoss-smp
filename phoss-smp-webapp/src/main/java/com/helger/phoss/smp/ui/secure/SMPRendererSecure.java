@@ -29,6 +29,10 @@ import com.helger.html.hc.html.textlevel.HCA;
 import com.helger.html.hc.html.textlevel.HCSpan;
 import com.helger.html.hc.html.textlevel.HCStrong;
 import com.helger.html.hc.impl.HCNodeList;
+import com.helger.html.jquery.JQueryAjaxBuilder;
+import com.helger.html.jscode.JSAnonymousFunction;
+import com.helger.html.jscode.html.JSHtml;
+import com.helger.http.EHttpMethod;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.phoss.smp.ESMPRESTType;
 import com.helger.phoss.smp.app.CSMP;
@@ -38,6 +42,7 @@ import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.helger.phoss.smp.security.SMPKeyManager;
 import com.helger.phoss.smp.servlet.SMPLogoutServlet;
 import com.helger.phoss.smp.settings.ISMPSettings;
+import com.helger.phoss.smp.ui.SMPHelpUI;
 import com.helger.phoss.smp.ui.ajax.CAjax;
 import com.helger.phoss.smp.ui.pub.SMPRendererPublic;
 import com.helger.photon.app.url.LinkHelper;
@@ -47,6 +52,7 @@ import com.helger.photon.bootstrap5.alert.EBootstrapAlertType;
 import com.helger.photon.bootstrap5.breadcrumb.BootstrapBreadcrumb;
 import com.helger.photon.bootstrap5.breadcrumb.BootstrapBreadcrumbProvider;
 import com.helger.photon.bootstrap5.button.BootstrapButton;
+import com.helger.photon.bootstrap5.button.EBootstrapButtonType;
 import com.helger.photon.bootstrap5.layout.BootstrapContainer;
 import com.helger.photon.bootstrap5.navbar.BootstrapNavbar;
 import com.helger.photon.bootstrap5.navbar.BootstrapNavbarToggleable;
@@ -89,8 +95,24 @@ public final class SMPRendererSecure
     final BootstrapNavbarToggleable aToggleable = aNavbar.addAndReturnToggleable ();
 
     {
-      aToggleable.addChild (new BootstrapButton ().addClass (CBootstrapCSS.MS_AUTO)
-                                                  .addClass (CBootstrapCSS.ME_2)
+      // Toggle extended help for the current user
+      final boolean bExtendedHelp = SMPHelpUI.isExtendedHelpEnabled ();
+      final JSAnonymousFunction aOnSuccess = new JSAnonymousFunction ();
+      aOnSuccess.body ().add (JSHtml.windowLocationReload ());
+      aToggleable.addChild (new BootstrapButton (bExtendedHelp ? EBootstrapButtonType.INFO
+                                                               : EBootstrapButtonType.OUTLINE_INFO).addClass (CBootstrapCSS.MS_AUTO)
+                                                                                                   .addClass (CBootstrapCSS.ME_2)
+                                                                                                   .setIcon (EDefaultIcon.HELP)
+                                                                                                   .setTitle (bExtendedHelp ? "Hide the extended help texts for your user"
+                                                                                                                            : "Show the extended help texts for your user")
+                                                                                                   .setOnClick (new JQueryAjaxBuilder ().url (CAjax.FUNCTION_TOGGLE_EXTENDED_HELP.getInvocationURL (aRequestScope))
+                                                                                                                                        .method (EHttpMethod.POST)
+                                                                                                                                        .success (aOnSuccess)
+                                                                                                                                        .build ())
+                                                                                                   .addChild (bExtendedHelp ? "Extended help: on"
+                                                                                                                            : "Extended help: off"));
+
+      aToggleable.addChild (new BootstrapButton ().addClass (CBootstrapCSS.ME_2)
                                                   .setOnClick (LinkHelper.getURLWithContext (AbstractPublicApplicationServlet.SERVLET_DEFAULT_PATH +
                                                                                              "/"))
                                                   .addChild ("Goto public view"));

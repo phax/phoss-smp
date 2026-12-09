@@ -345,13 +345,16 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
         }
 
       // An error occurred - restore in SML again
-      try
+      if (bDeleteInSML)
       {
-        aHook.undoDeleteServiceGroup (aParticipantID);
-      }
-      catch (final RegistrationHookException ex2)
-      {
-        LOGGER.error ("Failed to undoDeleteServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex2);
+        try
+        {
+          aHook.undoDeleteServiceGroup (aParticipantID);
+        }
+        catch (final RegistrationHookException ex2)
+        {
+          LOGGER.error ("Failed to undoDeleteServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex2);
+        }
       }
       throw ex;
     }

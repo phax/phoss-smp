@@ -243,12 +243,12 @@ public final class PageSecureEndpointChangeCertificate extends AbstractSMPWebPag
         final String sNewUnifiedCert = SMPCertificateHelper.getNormalizedCert (sNewCert);
 
         if (StringHelper.isEmpty (sOldUnifiedCert))
-          aFormErrors.addFieldInfo (FIELD_OLD_CERTIFICATE, "An old certificate must be provided");
+          aFormErrors.addFieldError (FIELD_OLD_CERTIFICATE, "An old certificate must be provided");
         else
         {
           final String sErrorDetails = _getCertificateParsingError (sOldUnifiedCert);
           if (sErrorDetails != null)
-            aFormErrors.addFieldInfo (FIELD_OLD_CERTIFICATE, "The old certificate is invalid: " + sErrorDetails);
+            aFormErrors.addFieldError (FIELD_OLD_CERTIFICATE, "The old certificate is invalid: " + sErrorDetails);
         }
 
         if (StringHelper.isEmpty (sNewUnifiedCert))
@@ -343,12 +343,10 @@ public final class PageSecureEndpointChangeCertificate extends AbstractSMPWebPag
                                                  .mapToInt (IEndpointUsageInfo::getEndpointCount)
                                                  .sum ();
 
-      aNodeList.addChild (info ().addChildren (div ("This page lets you change the certificates of multiple endpoints at once. This is e.g. helpful when the old certificate expired."),
-                                               div ("Currently " +
-                                                    (nTotalEndpointCount == 1 ? "1 endpoint is"
-                                                                              : nTotalEndpointCount +
-                                                                                " endpoints are") +
-                                                    " registered.")));
+      aNodeList.addChild (info ().addChild (div ("Currently " +
+                                                 (nTotalEndpointCount == 1 ? "1 endpoint is"
+                                                                           : nTotalEndpointCount + " endpoints are") +
+                                                 " registered.")));
 
       final HCTable aTable = new HCTable (new DTCol ("Certificate").setInitialSorting (ESortOrder.ASCENDING),
                                           new DTCol ("Service Group Count").setDisplayType (EDTColType.INT,

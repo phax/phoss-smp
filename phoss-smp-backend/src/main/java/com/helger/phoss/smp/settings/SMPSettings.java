@@ -61,6 +61,8 @@ public class SMPSettings implements ISMPSettings
   private static final String KEY_SMP_DIRECTORY_HOSTNAME = "smp.directory.hostname";
   private static final String KEY_SMP_DIRECTORY_HOSTNAME_OLD = "smp.peppol.directory.hostname";
 
+  private static final String KEY_SMP_UI_EXTENDED_HELP_ENABLED = "smp.ui.extendedhelp.enabled";
+
   public static final boolean DEFAULT_SMP_REST_WRITABLE_API_DISABLED = false;
 
   public static final boolean DEFAULT_SML_REQUIRED = true;
@@ -71,6 +73,8 @@ public class SMPSettings implements ISMPSettings
   public static final boolean DEFAULT_SMP_DIRECTORY_INTEGRATION_AUTO_UPDATE = true;
   public static final String DEFAULT_SMP_DIRECTORY_HOSTNAME_PROD = "https://directory.peppol.eu";
   public static final String DEFAULT_SMP_DIRECTORY_HOSTNAME_TEST = "https://test-directory.peppol.eu";
+
+  public static final boolean DEFAULT_SMP_UI_EXTENDED_HELP_ENABLED = true;
 
   private static final Logger LOGGER = LoggerFactory.getLogger (SMPSettings.class);
   private static final ObjectType OT = new ObjectType ("smp-settings");
@@ -115,6 +119,7 @@ public class SMPSettings implements ISMPSettings
       aGetSetMulti.accept (KEY_SMP_DIRECTORY_INTEGRATION_AUTO_UPDATE,
                            new String [] { KEY_SMP_DIRECTORY_INTEGRATION_AUTO_UPDATE_OLD });
       aGetSetMulti.accept (KEY_SMP_DIRECTORY_HOSTNAME, new String [] { KEY_SMP_DIRECTORY_HOSTNAME_OLD });
+      aGetSet.accept (KEY_SMP_UI_EXTENDED_HELP_ENABLED);
     }
   }
 
@@ -230,6 +235,17 @@ public class SMPSettings implements ISMPSettings
   public EChange setDirectoryHostName (@Nullable final String sDirectoryHostName)
   {
     return m_aSettings.putIn (KEY_SMP_DIRECTORY_HOSTNAME, sDirectoryHostName);
+  }
+
+  public boolean isExtendedHelpEnabled ()
+  {
+    return m_aSettings.getAsBoolean (KEY_SMP_UI_EXTENDED_HELP_ENABLED, DEFAULT_SMP_UI_EXTENDED_HELP_ENABLED);
+  }
+
+  @NonNull
+  public EChange setExtendedHelpEnabled (final boolean bExtendedHelpEnabled)
+  {
+    return m_aSettings.putIn (KEY_SMP_UI_EXTENDED_HELP_ENABLED, bExtendedHelpEnabled);
   }
 
   @NonNull
