@@ -42,6 +42,7 @@ import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.helger.phoss.smp.security.SMPKeyManager;
 import com.helger.phoss.smp.servlet.SMPLogoutServlet;
 import com.helger.phoss.smp.settings.ISMPSettings;
+import com.helger.phoss.smp.ui.SMPHelpUI;
 import com.helger.phoss.smp.ui.ajax.CAjax;
 import com.helger.phoss.smp.ui.pub.SMPRendererPublic;
 import com.helger.photon.app.url.LinkHelper;
@@ -94,16 +95,16 @@ public final class SMPRendererSecure
     final BootstrapNavbarToggleable aToggleable = aNavbar.addAndReturnToggleable ();
 
     {
-      // Toggle extended help for this session
-      final boolean bExtendedHelp = SecureSessionState.getInstance ().isExtendedHelpEnabled ();
+      // Toggle extended help for the current user
+      final boolean bExtendedHelp = SMPHelpUI.isExtendedHelpEnabled ();
       final JSAnonymousFunction aOnSuccess = new JSAnonymousFunction ();
       aOnSuccess.body ().add (JSHtml.windowLocationReload ());
       aToggleable.addChild (new BootstrapButton (bExtendedHelp ? EBootstrapButtonType.INFO
                                                                : EBootstrapButtonType.OUTLINE_INFO).addClass (CBootstrapCSS.MS_AUTO)
                                                                                                    .addClass (CBootstrapCSS.ME_2)
                                                                                                    .setIcon (EDefaultIcon.HELP)
-                                                                                                   .setTitle (bExtendedHelp ? "Hide the extended help texts in this session"
-                                                                                                                            : "Show the extended help texts in this session")
+                                                                                                   .setTitle (bExtendedHelp ? "Hide the extended help texts for your user"
+                                                                                                                            : "Show the extended help texts for your user")
                                                                                                    .setOnClick (new JQueryAjaxBuilder ().url (CAjax.FUNCTION_TOGGLE_EXTENDED_HELP.getInvocationURL (aRequestScope))
                                                                                                                                         .method (EHttpMethod.POST)
                                                                                                                                         .success (aOnSuccess)

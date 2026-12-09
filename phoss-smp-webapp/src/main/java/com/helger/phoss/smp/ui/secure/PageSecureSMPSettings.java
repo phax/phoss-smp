@@ -327,7 +327,7 @@ public final class PageSecureSMPSettings extends AbstractSMPWebPageSimpleForm <I
                                                                                                     aObject.isExtendedHelpEnabled ())))
                                                  .setHelpText ("If this checkbox is checked, the explanations of the pages and their background processes are shown expanded by default. " +
                                                                "Otherwise they are only shown on demand. " +
-                                                               "Each user may change this for the current session with the 'Extended help' button at the top.")
+                                                               "Each user may change this for themselves with the 'Extended help' button at the top.")
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_UI_EXTENDED_HELP_ENABLED)));
   }
 }

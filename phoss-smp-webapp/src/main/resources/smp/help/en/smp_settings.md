@@ -20,4 +20,4 @@ The name "${DirectoryName}" is taken from the configuration property `webapp.dir
 * **${DirectoryName} integration enabled** - if checked, business cards can be managed and published to the ${DirectoryName}. The "Business Cards" menu item is only shown if this is enabled.
 * **${DirectoryName} integration automatic update** - if checked, each creation, modification and deletion of a business card is pushed to the ${DirectoryName} automatically.
 * **${DirectoryName} hostname** - the URL of the ${DirectoryName} server. Only used if the integration is enabled.
-* **Show extended help texts by default** - if checked, the help texts like this one are shown expanded on all pages. Each user may change this for the current session with the "Extended help" button at the top.
+* **Show extended help texts by default** - if checked, the help texts like this one are shown expanded on all pages. Each user may change this for themselves with the "Extended help" button at the top. This choice is stored as a setting of the user (`smp.ui.extendedhelp.enabled`) and is kept across logins.

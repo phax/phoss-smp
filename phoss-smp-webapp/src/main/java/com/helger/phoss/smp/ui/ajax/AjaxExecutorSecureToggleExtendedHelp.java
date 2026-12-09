@@ -18,12 +18,12 @@ package com.helger.phoss.smp.ui.ajax;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.phoss.smp.ui.secure.SecureSessionState;
+import com.helger.phoss.smp.ui.SMPHelpUI;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.photon.core.execcontext.LayoutExecutionContext;
 
 /**
- * Toggle the display of the extended help texts for the current session.
+ * Toggle the display of the extended help texts for the current user.
  *
  * @author Philip Helger
  * @since 8.9.0
@@ -34,8 +34,7 @@ public final class AjaxExecutorSecureToggleExtendedHelp extends AbstractSMPAjaxE
   protected void mainHandleRequest (@NonNull final LayoutExecutionContext aLEC,
                                     @NonNull final PhotonUnifiedResponse aAjaxResponse) throws Exception
   {
-    final SecureSessionState aSSS = SecureSessionState.getInstance ();
-    aSSS.setExtendedHelpEnabled (!aSSS.isExtendedHelpEnabled ());
+    SMPHelpUI.setExtendedHelpEnabled (!SMPHelpUI.isExtendedHelpEnabled ());
 
     aAjaxResponse.jsonEmpty ();
   }

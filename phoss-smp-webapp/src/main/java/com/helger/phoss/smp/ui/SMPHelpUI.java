@@ -20,9 +20,13 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.phoss.smp.app.SMPWebAppConfiguration;
-import com.helger.phoss.smp.ui.secure.SecureSessionState;
+import com.helger.phoss.smp.domain.SMPMetaManager;
+import com.helger.phoss.smp.settings.ISMPSettings;
 import com.helger.photon.bootstrap5.pages.BootstrapWebPageHelpRenderer;
 import com.helger.photon.icon.fontawesome6.EFontAwesome6Icon;
+import com.helger.photon.security.login.LoggedInUserManager;
+import com.helger.photon.security.mgr.PhotonSecurityManager;
+import com.helger.photon.security.usersettings.UserSettingsHelper;
 import com.helger.photon.uicore.page.help.MarkdownClassPathWebPageHelpProvider;
 import com.helger.photon.uicore.page.help.WebPageHelpSettings;
 
@@ -33,9 +37,8 @@ import com.helger.photon.uicore.page.help.WebPageHelpSettings;
  * The help is added to each page by ph-oton (see {@link WebPageHelpSettings}).
  * <p>
  * The help text is shown in a box above the page content, that can be collapsed and expanded with
- * the chevron in its header. If the extended help is enabled for the current session (see
- * {@link SecureSessionState#isExtendedHelpEnabled()}), the box is initially expanded, otherwise it
- * is initially collapsed.
+ * the chevron in its header. If the extended help is enabled (see {@link #isExtendedHelpEnabled()}),
+ * the box is initially expanded, otherwise it is initially collapsed.
  * </p>
  * The following placeholders are replaced in the help texts:
  * <ul>
@@ -52,6 +55,8 @@ public final class SMPHelpUI
   public static final String HELP_BASE_PATH = "smp/help/";
   public static final String DEFAULT_LANGUAGE = "en";
   public static final String PLACEHOLDER_DIRECTORY_NAME = "DirectoryName";
+  /** The key of the per-user setting for the extended help */
+  public static final String USER_SETTING_EXTENDED_HELP = "smp.ui.extendedhelp.enabled";
 
   private static final MarkdownClassPathWebPageHelpProvider HELP_PROVIDER = new MarkdownClassPathWebPageHelpProvider (HELP_BASE_PATH,
                                                                                                                       SMPHelpUI.class.getClassLoader (),
@@ -71,11 +76,35 @@ public final class SMPHelpUI
   }
 
   /**
-   * @return <code>true</code> if the extended help texts should be shown in the current session.
+   * Check if the extended help texts should be shown expanded. The fallback chain of
+   * {@link UserSettingsHelper} is used: a value in the current session, the setting
+   * {@link #USER_SETTING_EXTENDED_HELP} of the logged in user, and finally the global setting
+   * {@link ISMPSettings#isExtendedHelpEnabled()}.
+   *
+   * @return <code>true</code> if the extended help texts should be shown expanded.
    */
   public static boolean isExtendedHelpEnabled ()
   {
-    return SecureSessionState.getInstance ().isExtendedHelpEnabled ();
+    return UserSettingsHelper.getEffectiveValueAsBoolean (USER_SETTING_EXTENDED_HELP,
+                                                          LoggedInUserManager.getInstance (),
+                                                          SMPMetaManager.getSettings ().isExtendedHelpEnabled ());
+  }
+
+  /**
+   * Enable or disable the extended help texts for the logged in user. This overrides the global
+   * setting {@link ISMPSettings#isExtendedHelpEnabled()} for that user. If no user is logged in,
+   * nothing happens.
+   *
+   * @param bExtendedHelpEnabled
+   *        <code>true</code> to show the extended help texts expanded, <code>false</code> to show
+   *        them collapsed.
+   */
+  public static void setExtendedHelpEnabled (final boolean bExtendedHelpEnabled)
+  {
+    final String sUserID = LoggedInUserManager.getInstance ().getCurrentUserID ();
+    if (sUserID != null)
+      PhotonSecurityManager.getUserSettingsMgr ()
+                           .setUserSetting (sUserID, USER_SETTING_EXTENDED_HELP, Boolean.toString (bExtendedHelpEnabled));
   }
 
   /**
