@@ -67,10 +67,10 @@
   </developers>
 
   <properties>
-    <flyway.version>13.13.0</flyway.version>
+    <flyway.version>13.14.0</flyway.version>
     <log4j.version>2.26.1</log4j.version>
     <mongodb.version>5.17.0</mongodb.version>
-    <protobuf.version>4.36.2</protobuf.version>
+    <protobuf.version>4.37.0</protobuf.version>
     
     <ph-db.version>8.5.4</ph-db.version>
   </properties>
@@ -170,7 +170,7 @@
       <dependency>
         <groupId>org.glassfish.jaxb</groupId>
         <artifactId>jaxb-bom</artifactId>
-        <version>4.0.9</version>
+        <version>4.0.10</version>
         <scope>import</scope>
         <type>pom</type>
       </dependency>
