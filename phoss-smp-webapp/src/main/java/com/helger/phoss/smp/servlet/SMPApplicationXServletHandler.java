@@ -59,7 +59,7 @@ public abstract class SMPApplicationXServletHandler extends AbstractApplicationX
     final String sMenuItemID = RequestSettings.getMenuItemID (aRequestScope);
     if (StringHelper.isNotEmpty (sMenuItemID))
       aTarget.put (CSP_PARAM_PAGE, sMenuItemID);
-    aTarget.put (CSP_PARAM_BUILD, CSMPServer.getVersionNumber ());
+    aTarget.put (CSP_PARAM_BUILD, CSMPServer.BUILD_VERSION);
   };
 
   /**

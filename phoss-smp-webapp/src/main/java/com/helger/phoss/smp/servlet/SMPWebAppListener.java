@@ -477,8 +477,8 @@ public class SMPWebAppListener extends WebAppListenerBootstrap
     LOGGER.info ("| .__/|_| |_|\\___/|___/___/ |____/|_|  |_|_|");
     // Ensure version is always right aligned
     // Use 20 chars to also cater for "SNAPSHOT" versions
-    final String sSpaces = StringHelper.getRepeated (' ', Math.max (20 - CSMPServer.getVersionNumber ().length (), 0));
-    LOGGER.info ("|_|                        " + sSpaces + "v" + CSMPServer.getVersionNumber ());
+    final String sSpaces = StringHelper.getRepeated (' ', Math.max (20 - CSMPServer.BUILD_VERSION.length (), 0));
+    LOGGER.info ("|_|                        " + sSpaces + "v" + CSMPServer.BUILD_VERSION);
   }
 
   private static boolean _hasStaticServerInfoPath ()

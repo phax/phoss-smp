@@ -61,19 +61,31 @@ public final class CSMPServer
   public static final boolean SML_CONFIGURATION_DEFAULT_CLIENT_CERTIFICATE_REQUIRES = true;
   public static final int MAX_LEN_ID = 45;
 
-  private static final String VERSION_NUMBER;
-  private static final String TIMESTAMP;
+  /**
+   * The version number of the SMP server read from the internal properties file. Never
+   * <code>null</code>.
+   *
+   * @since 8.9.0
+   */
+  public static final String BUILD_VERSION;
+  /**
+   * The build timestamp of the SMP server read from the internal properties file. Never
+   * <code>null</code>.
+   *
+   * @since 8.9.0
+   */
+  public static final String BUILD_TIMESTAMP;
 
   static
   {
     // Read version number
     final SettingsPersistenceProperties aSPP = new SettingsPersistenceProperties ();
     final ISettings aVersionProps = aSPP.readSettings (new ClassPathResource (SMP_SERVER_VERSION_FILENAME));
-    VERSION_NUMBER = aVersionProps.getAsString ("smp.version");
-    if (VERSION_NUMBER == null)
+    BUILD_VERSION = aVersionProps.getAsString ("smp.version");
+    if (BUILD_VERSION == null)
       throw new InitializationException ("Error determining SMP version number!");
-    TIMESTAMP = aVersionProps.getAsString ("timestamp");
-    if (TIMESTAMP == null)
+    BUILD_TIMESTAMP = aVersionProps.getAsString ("timestamp");
+    if (BUILD_TIMESTAMP == null)
       throw new InitializationException ("Error determining SMP build timestamp!");
   }
 
@@ -83,20 +95,24 @@ public final class CSMPServer
   /**
    * @return The version number of the SMP server read from the internal properties file. Never
    *         <code>null</code>.
+   * @deprecated Use {@link #BUILD_VERSION} instead
    */
   @NonNull
+  @Deprecated (forRemoval = true, since = "8.9.0")
   public static String getVersionNumber ()
   {
-    return VERSION_NUMBER;
+    return BUILD_VERSION;
   }
 
   /**
    * @return The build timestamp of the SMP server read from the internal properties file. Never
    *         <code>null</code>.
+   * @deprecated Use {@link #BUILD_TIMESTAMP} instead
    */
   @NonNull
+  @Deprecated (forRemoval = true, since = "8.9.0")
   public static String getBuildTimestamp ()
   {
-    return TIMESTAMP;
+    return BUILD_TIMESTAMP;
   }
 }

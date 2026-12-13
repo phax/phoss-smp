@@ -169,7 +169,7 @@ public final class ServiceGroupExport
     final IMicroDocument aDoc = new MicroDocument ();
     final IMicroElement eRoot = aDoc.addElement (CSMPExchange.ELEMENT_SMP_DATA);
     eRoot.setAttribute (CSMPExchange.ATTR_VERSION, CSMPExchange.VERSION_10);
-    eRoot.setAttribute (CSMPExchange.ATTR_SMP_VERSION, CSMPServer.getVersionNumber ());
+    eRoot.setAttribute (CSMPExchange.ATTR_SMP_VERSION, CSMPServer.BUILD_VERSION);
 
     final ICommonsList <ISMPServiceGroup> aSortedServiceGroups = aServiceGroups.getSorted (ISMPServiceGroup.comparator ());
 
@@ -259,7 +259,7 @@ public final class ServiceGroupExport
     }
     aEmitter.elementStartOpen (null, CSMPExchange.ELEMENT_SMP_DATA);
     aEmitter.elementAttr (null, CSMPExchange.ATTR_VERSION, CSMPExchange.VERSION_10);
-    aEmitter.elementAttr (null, CSMPExchange.ATTR_SMP_VERSION, CSMPServer.getVersionNumber ());
+    aEmitter.elementAttr (null, CSMPExchange.ATTR_SMP_VERSION, CSMPServer.BUILD_VERSION);
     aEmitter.elementStartClose (EXMLSerializeBracketMode.OPEN_CLOSE);
     aEmitter.newLine ();
 

@@ -93,7 +93,7 @@ public final class CSMP
   public static final boolean ENABLE_ISSUE_56 = false;
 
   private static String s_sAppTitle = APPLICATION_TITLE + getApplicationSuffix ();
-  private static String s_sAppVersion = CSMPServer.getVersionNumber ();
+  private static String s_sAppVersion = CSMPServer.BUILD_VERSION;
   private static String s_sAuthor = AUTHOR;
   private static String s_sAuthorEmail = AUTHOR_EMAIL;
 

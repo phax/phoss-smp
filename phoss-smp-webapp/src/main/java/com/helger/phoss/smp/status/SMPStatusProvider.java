@@ -88,7 +88,7 @@ public final class SMPStatusProvider
 
     final IJsonObject aStatusData = new JsonObject ();
     // Since 5.0.7
-    aStatusData.add ("build.timestamp", CSMPServer.getBuildTimestamp ());
+    aStatusData.add ("build.timestamp", CSMPServer.BUILD_TIMESTAMP);
     // Since 5.3.3
     aStatusData.addIfNotNull ("startup.datetime",
                               PDTWebDateHelper.getAsStringXSD (SMPWebAppListener.getStartupDateTime ()));

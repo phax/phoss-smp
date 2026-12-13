@@ -12,6 +12,7 @@ package com.helger.phoss.smp;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -87,5 +88,16 @@ public final class CSMPServerTest
                                           "a2345678901",
                                           "12345-78901" })
       assertFalse (RegExHelper.stringMatchesPattern (CSMPServer.PATTERN_HR_OIB, s));
+  }
+
+  @Test
+  public void testVersion ()
+  {
+    assertNotNull (CSMPServer.BUILD_VERSION);
+    assertNotEquals ("undefined", CSMPServer.BUILD_VERSION);
+    assertFalse (CSMPServer.BUILD_VERSION.contains ("${"));
+    assertNotNull (CSMPServer.BUILD_TIMESTAMP);
+    assertNotEquals ("undefined", CSMPServer.BUILD_TIMESTAMP);
+    assertFalse (CSMPServer.BUILD_TIMESTAMP.contains ("${"));
   }
 }
