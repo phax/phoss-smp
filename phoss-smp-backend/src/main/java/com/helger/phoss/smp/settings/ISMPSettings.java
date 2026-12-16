@@ -112,7 +112,7 @@ public interface ISMPSettings extends ITypedObject <String>
   /**
    * @return <code>true</code> if the extended help texts (page and process explanations) should be
    *         shown in the management GUI by default, <code>false</code> if not. Each user may
-   *         overwrite this for the current session. Default is <code>true</code>.
+   *         overwrite this for the current session. Default is <code>false</code>.
    * @since 8.9.0
    */
   boolean isExtendedHelpEnabled ();

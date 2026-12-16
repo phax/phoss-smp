@@ -74,7 +74,7 @@ public class SMPSettings implements ISMPSettings
   public static final String DEFAULT_SMP_DIRECTORY_HOSTNAME_PROD = "https://directory.peppol.eu";
   public static final String DEFAULT_SMP_DIRECTORY_HOSTNAME_TEST = "https://test-directory.peppol.eu";
 
-  public static final boolean DEFAULT_SMP_UI_EXTENDED_HELP_ENABLED = true;
+  public static final boolean DEFAULT_SMP_UI_EXTENDED_HELP_ENABLED = false;
 
   private static final Logger LOGGER = LoggerFactory.getLogger (SMPSettings.class);
   private static final ObjectType OT = new ObjectType ("smp-settings");
