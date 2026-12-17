@@ -138,6 +138,9 @@ public final class ServiceGroupInterfaceTest
 
     final ISMPServiceGroupManager aSGMgr = SMPMetaManager.getServiceGroupMgr ();
 
+    // Make sure to delete (if there is any left-over)
+    m_aClient.delete (sPI_LC, CREDENTIALS);
+
     // GET
     _testResponse (m_aClient.get (sPI_LC), 404);
     _testResponse (m_aClient.get (sPI_UC), 404);
@@ -202,6 +205,16 @@ public final class ServiceGroupInterfaceTest
 
     final ISMPServiceGroupManager aSGMgr = SMPMetaManager.getServiceGroupMgr ();
     final SMPClient aSMPClient = new MockSMPClient ();
+
+    // Make sure to delete (if there is any left-over)
+    try
+    {
+      aSMPClient.deleteServiceGroup (aPI_LC, CREDENTIALS);
+    }
+    catch (final SMPClientNotFoundException ex)
+    {
+      // ignore
+    }
 
     // GET
     assertNull (aSMPClient.getServiceGroupOrNull (aPI_LC));
