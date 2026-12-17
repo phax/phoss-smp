@@ -67,12 +67,12 @@
   </developers>
 
   <properties>
-    <flyway.version>13.14.0</flyway.version>
+    <flyway.version>13.15.0</flyway.version>
     <log4j.version>2.26.1</log4j.version>
     <mongodb.version>5.17.0</mongodb.version>
     <protobuf.version>4.37.0</protobuf.version>
     
-    <ph-db.version>8.5.4</ph-db.version>
+    <ph-db.version>8.5.5</ph-db.version>
   </properties>
   
   <dependencyManagement>
