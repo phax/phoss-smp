@@ -23,6 +23,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 import org.apache.hc.core5.http.HttpEntity;
 import org.jspecify.annotations.NonNull;
@@ -50,6 +51,9 @@ import com.helger.phoss.smp.mock.MockHttpResponse;
 import com.helger.phoss.smp.mock.MockSMPClient;
 import com.helger.phoss.smp.mock.SMPServerRESTTestRule;
 import com.helger.photon.security.CSecurity;
+import com.helger.photon.security.mgr.PhotonSecurityManager;
+import com.helger.photon.security.user.IUser;
+import com.helger.photon.security.user.IUserManager;
 import com.helger.smpclient.exception.SMPClientException;
 import com.helger.smpclient.exception.SMPClientNotFoundException;
 import com.helger.smpclient.peppol.SMPClient;
@@ -249,6 +253,63 @@ public final class ServiceGroupInterfaceTest
       assertNull (aSMPClient.getServiceGroupOrNull (aPI_UC));
       assertFalse (aSGMgr.containsSMPServiceGroupWithID (aPI_LC));
       assertFalse (aSGMgr.containsSMPServiceGroupWithID (aPI_UC));
+    }
+  }
+
+  @Test
+  public void testUpdateServiceGroupOfOtherOwner ()
+  {
+    final IParticipantIdentifier aPI = PeppolIdentifierFactory.INSTANCE.createParticipantIdentifierWithDefaultScheme ("9930:de203827312");
+    final String sPI = aPI.getURIPercentEncoded ();
+
+    final ServiceGroupType aSG = new ServiceGroupType ();
+    aSG.setParticipantIdentifier (new SimpleParticipantIdentifier (aPI));
+    aSG.setServiceMetadataReferenceCollection (new ServiceMetadataReferenceCollectionType ());
+
+    final ISMPServiceGroupManager aSGMgr = SMPMetaManager.getServiceGroupMgr ();
+    final IUserManager aUserMgr = PhotonSecurityManager.getUserMgr ();
+
+    // Create a second user that does not own the Service Group
+    final String sOtherLoginName = "sg-other-owner-" + System.currentTimeMillis () + "@example.org";
+    final String sOtherPassword = "other password";
+    final IUser aOtherUser = aUserMgr.createNewUser (sOtherLoginName,
+                                                     sOtherLoginName,
+                                                     sOtherPassword,
+                                                     "Other",
+                                                     "Owner",
+                                                     null,
+                                                     Locale.US,
+                                                     null,
+                                                     false);
+    assertNotNull (aOtherUser);
+    final BasicAuthClientCredentials aOtherCredentials = new BasicAuthClientCredentials (sOtherLoginName,
+                                                                                         sOtherPassword);
+
+    _testResponse (m_aClient.get (sPI), 404);
+
+    try
+    {
+      // Create as administrator
+      _testResponse (m_aClient.put (sPI, CREDENTIALS, _xmlEntity (aSG)), 200);
+      assertEquals (CSecurity.USER_ADMINISTRATOR_ID, aSGMgr.getSMPServiceGroupOfID (aPI).getOwnerID ());
+
+      // Update by another user must fail and must not change the owner
+      _testResponse (m_aClient.put (sPI, aOtherCredentials, _xmlEntity (aSG)), 403);
+      assertEquals (CSecurity.USER_ADMINISTRATOR_ID, aSGMgr.getSMPServiceGroupOfID (aPI).getOwnerID ());
+
+      // Delete by another user must fail
+      _testResponse (m_aClient.delete (sPI, aOtherCredentials), 403);
+      assertTrue (aSGMgr.containsSMPServiceGroupWithID (aPI));
+
+      // Update by the owner still works
+      _testResponse (m_aClient.put (sPI, CREDENTIALS, _xmlEntity (aSG)), 200);
+      assertEquals (CSecurity.USER_ADMINISTRATOR_ID, aSGMgr.getSMPServiceGroupOfID (aPI).getOwnerID ());
+    }
+    finally
+    {
+      _testResponse (m_aClient.delete (sPI, CREDENTIALS), 200, 404);
+      assertFalse (aSGMgr.containsSMPServiceGroupWithID (aPI));
+      aUserMgr.deleteUser (aOtherUser.getID ());
     }
   }
 }

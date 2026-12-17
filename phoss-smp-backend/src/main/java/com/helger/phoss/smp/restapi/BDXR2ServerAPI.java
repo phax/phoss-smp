@@ -229,7 +229,11 @@ public final class BDXR2ServerAPI
       final String sExtension = convertToJsonString (aServiceGroup.getSMPExtensions ());
       final SGCustomPropertyList aCustomProperties = null;
       if (aServiceGroupMgr.containsSMPServiceGroupWithID (aPathServiceGroupID))
+      {
+        // Only the owner may update an existing Service Group
+        SMPUserManagerPhoton.verifyOwnership (aPathServiceGroupID, aSMPUser);
         aServiceGroupMgr.updateSMPServiceGroup (aPathServiceGroupID, aSMPUser.getID (), sExtension, aCustomProperties);
+      }
       else
         aServiceGroupMgr.createSMPServiceGroup (aSMPUser.getID (),
                                                 aPathServiceGroupID,
