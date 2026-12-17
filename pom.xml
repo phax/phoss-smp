@@ -127,7 +127,7 @@
       <dependency>
         <groupId>com.helger.photon</groupId>
         <artifactId>ph-oton-bom</artifactId>
-        <version>10.10.0</version>
+        <version>10.10.1-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -141,7 +141,7 @@
       <dependency>
         <groupId>com.helger.photon</groupId>
         <artifactId>ph-oton-bootstrap5-bom</artifactId>
-        <version>1.0.5</version>
+        <version>1.0.6-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -152,10 +152,11 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <!-- Only one submodule requires Java 21 so we're good to use this version -->
       <dependency>
         <groupId>com.helger.peppol.ui</groupId>
         <artifactId>peppol-shared-ui-bom</artifactId>
-        <version>0.11.4</version>
+        <version>0.12.1-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

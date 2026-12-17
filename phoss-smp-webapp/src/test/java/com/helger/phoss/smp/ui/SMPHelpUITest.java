@@ -32,6 +32,8 @@ import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.html.hc.IHCNode;
 import com.helger.phoss.smp.ui.secure.CMenuSecure;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
+import com.helger.photon.uicore.page.help.IWebPageHelpProvider;
 import com.helger.photon.uicore.page.help.MarkdownClassPathWebPageHelpProvider;
 
 /**
@@ -50,13 +52,26 @@ public final class SMPHelpUITest
   }
 
   @Test
+  public void testAllHelpProvider ()
+  {
+    final IWebPageHelpProvider aProvider = SMPHelpUI.getAllHelpProvider ();
+    // SMP page
+    assertNotNull (aProvider.getHelpContent (CMenuSecure.MENU_SMP_SETTINGS, Locale.ENGLISH));
+    // ph-oton-bootstrap5 admin page
+    assertNotNull (aProvider.getHelpContent (BootstrapPagesMenuConfigurator.MENU_ADMIN_SECURITY_USER, Locale.ENGLISH));
+    assertNull (aProvider.getHelpContent ("does-not-exist", Locale.ENGLISH));
+  }
+
+  @Test
   public void testAllHelpFiles () throws Exception
   {
-    // All menu item IDs of the secure area
+    // All menu item IDs of the secure area, including the ph-oton-bootstrap5 admin pages, whose help
+    // texts may be overridden
     final ICommonsSet <String> aMenuIDs = new CommonsHashSet <> ();
-    for (final Field aField : CMenuSecure.class.getDeclaredFields ())
-      if (Modifier.isStatic (aField.getModifiers ()) && aField.getType () == String.class)
-        aMenuIDs.add ((String) aField.get (null));
+    for (final Class <?> aClass : new Class <?> [] { CMenuSecure.class, BootstrapPagesMenuConfigurator.class })
+      for (final Field aField : aClass.getDeclaredFields ())
+        if (Modifier.isStatic (aField.getModifiers ()) && aField.getType () == String.class)
+          aMenuIDs.add ((String) aField.get (null));
 
     final MarkdownClassPathWebPageHelpProvider aProvider = SMPHelpUI.getHelpProvider ();
     final File [] aFiles = new File ("src/main/resources/smp/help/en").listFiles ( (d, n) -> n.endsWith (".md"));
