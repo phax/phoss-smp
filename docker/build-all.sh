@@ -22,12 +22,12 @@
 # The Dockerfile downloads the released version from the GitHub release - a local build is never used.
 
 # Usage: build-all.sh [version]
-#   version  The released version to build - default: 8.8.0
+#   version  The released version to build - default: 8.8.1
 if [ $# -gt 1 ]; then
   echo "Usage: $0 [version]" >&2
   exit 2
 fi
-version=${1:-8.8.0}
+version=${1:-8.8.1}
 
 #echo Docker login
 #echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USER" --password-stdin
@@ -39,13 +39,13 @@ docker buildx rm phoss-smp || true
 docker buildx create --name phoss-smp --driver docker-container
 
 # --------------- XML -----------------------
-docker buildx build --builder phoss-smp --platform=linux/amd64,linux/arm64 --push --pull --build-arg VERSION=$version -t phelger/smp:$version -t phelger/smp:latest -t phelger/phoss-smp-xml:$version -t phelger/phoss-smp-xml:latest -f Dockerfile-release-binary-xml .
-docker buildx build --builder phoss-smp --platform=linux/arm64 --push --pull --build-arg VERSION=$version -t phelger/phoss-smp-xml-arm64:$version -t phelger/phoss-smp-xml-arm64:latest -f Dockerfile-release-binary-xml .
+docker buildx build --builder phoss-smp --platform=linux/amd64,linux/arm64 --push --pull --build-arg VERSION="$version" -t phelger/smp:"$version" -t phelger/smp:latest -t phelger/phoss-smp-xml:"$version" -t phelger/phoss-smp-xml:latest -f Dockerfile-release-binary-xml .
+docker buildx build --builder phoss-smp --platform=linux/arm64 --push --pull --build-arg VERSION="$version" -t phelger/phoss-smp-xml-arm64:"$version" -t phelger/phoss-smp-xml-arm64:latest -f Dockerfile-release-binary-xml .
 
 # --------------- SQL -----------------------
-docker buildx build --builder phoss-smp --platform=linux/amd64,linux/arm64 --push --pull --build-arg VERSION=$version -t phelger/phoss-smp-sql:$version -t phelger/phoss-smp-sql:latest -f Dockerfile-release-binary-sql .
-docker buildx build --builder phoss-smp --platform=linux/arm64 --push --pull --build-arg VERSION=$version -t phelger/phoss-smp-sql-arm64:$version -t phelger/phoss-smp-sql-arm64:latest -f Dockerfile-release-binary-sql .
+docker buildx build --builder phoss-smp --platform=linux/amd64,linux/arm64 --push --pull --build-arg VERSION="$version" -t phelger/phoss-smp-sql:"$version" -t phelger/phoss-smp-sql:latest -f Dockerfile-release-binary-sql .
+docker buildx build --builder phoss-smp --platform=linux/arm64 --push --pull --build-arg VERSION="$version" -t phelger/phoss-smp-sql-arm64:"$version" -t phelger/phoss-smp-sql-arm64:latest -f Dockerfile-release-binary-sql .
 
 # --------------- MongoDB -----------------------
-docker buildx build --builder phoss-smp --platform=linux/amd64,linux/arm64 --push --pull --build-arg VERSION=$version -t phelger/phoss-smp-mongodb:$version -t phelger/phoss-smp-mongodb:latest -f Dockerfile-release-binary-mongodb .
-docker buildx build --builder phoss-smp --platform=linux/arm64 --push --pull --build-arg VERSION=$version -t phelger/phoss-smp-mongodb-arm64:$version -t phelger/phoss-smp-mongodb-arm64:latest -f Dockerfile-release-binary-mongodb .
+docker buildx build --builder phoss-smp --platform=linux/amd64,linux/arm64 --push --pull --build-arg VERSION="$version" -t phelger/phoss-smp-mongodb:"$version" -t phelger/phoss-smp-mongodb:latest -f Dockerfile-release-binary-mongodb .
+docker buildx build --builder phoss-smp --platform=linux/arm64 --push --pull --build-arg VERSION="$version" -t phelger/phoss-smp-mongodb-arm64:"$version" -t phelger/phoss-smp-mongodb-arm64:latest -f Dockerfile-release-binary-mongodb .
