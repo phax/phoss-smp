@@ -25,7 +25,7 @@
     <version>3.2.0</version>
   </parent>
   <artifactId>phoss-smp-parent-pom</artifactId>
-  <version>8.8.0</version>
+  <version>8.8.1-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>phoss-smp-parent-pom</name>
   <description>Base POM to build the phoss SMP projects</description>
@@ -49,7 +49,7 @@
     <connection>scm:git:https://github.com/phax/phoss-smp.git</connection>
     <developerConnection>scm:git:https://github.com/phax/phoss-smp.git</developerConnection>
     <url>https://github.com/phax/phoss-smp</url>
-    <tag>phoss-smp-parent-pom-8.8.0</tag>
+    <tag>v8.8</tag>
   </scm>
 
   <organization>
@@ -67,12 +67,12 @@
   </developers>
 
   <properties>
-    <flyway.version>13.12.2</flyway.version>
+    <flyway.version>13.14.0</flyway.version>
     <log4j.version>2.26.1</log4j.version>
-    <mongodb.version>5.14.0</mongodb.version>
-    <protobuf.version>4.36.2</protobuf.version>
+    <mongodb.version>5.17.0</mongodb.version>
+    <protobuf.version>4.37.0</protobuf.version>
     
-    <ph-db.version>8.5.3</ph-db.version>
+    <ph-db.version>8.5.4</ph-db.version>
   </properties>
   
   <dependencyManagement>
@@ -80,7 +80,7 @@
       <dependency>
         <groupId>com.helger.commons</groupId>
         <artifactId>ph-commons-bom</artifactId>
-        <version>12.7.1</version>
+        <version>12.9.3</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -106,7 +106,7 @@
       <dependency>
         <groupId>com.helger.masterdata</groupId>
         <artifactId>ph-masterdata-bom</artifactId>
-        <version>8.2.2</version>
+        <version>8.3.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -120,7 +120,7 @@
       <dependency>
         <groupId>com.helger.web</groupId>
         <artifactId>ph-web-bom</artifactId>
-        <version>11.5.1</version>
+        <version>11.5.2</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -141,14 +141,14 @@
       <dependency>
         <groupId>com.helger.photon</groupId>
         <artifactId>ph-oton-bootstrap5-bom</artifactId>
-        <version>1.0.4</version>
+        <version>1.0.5</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
       <dependency>
         <groupId>com.helger.peppol</groupId>
         <artifactId>peppol-commons-bom</artifactId>
-        <version>13.3.0</version>
+        <version>13.4.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -170,7 +170,7 @@
       <dependency>
         <groupId>org.glassfish.jaxb</groupId>
         <artifactId>jaxb-bom</artifactId>
-        <version>4.0.9</version>
+        <version>4.0.10</version>
         <scope>import</scope>
         <type>pom</type>
       </dependency>
@@ -185,7 +185,7 @@
       <dependency>
         <groupId>tools.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
-        <version>3.3.0</version>
+        <version>3.3.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -205,7 +205,7 @@
       <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
-        <version>42.7.14</version>
+        <version>42.7.15</version>
       </dependency>
       <dependency>
         <groupId>junit</groupId>
