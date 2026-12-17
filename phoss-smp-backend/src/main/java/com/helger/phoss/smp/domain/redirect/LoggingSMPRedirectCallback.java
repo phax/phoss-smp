@@ -14,6 +14,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
+
 /**
  * Logging implementation of {@link ISMPRedirectCallback}
  *
@@ -26,18 +28,18 @@ public class LoggingSMPRedirectCallback implements ISMPRedirectCallback
   @Override
   public void onSMPRedirectCreated (@NonNull final ISMPRedirect aRedirect)
   {
-    LOGGER.info ("Successfully Created Redirect '" + aRedirect.getID () + "'");
+    LOGGER.info ("Successfully Created Redirect '" + LogEscapeHelper.getEscaped (aRedirect.getID ()) + "'");
   }
 
   @Override
   public void onSMPRedirectUpdated (@NonNull final ISMPRedirect aRedirect)
   {
-    LOGGER.info ("Successfully Updated Redirect with ID '" + aRedirect.getID () + "'");
+    LOGGER.info ("Successfully Updated Redirect with ID '" + LogEscapeHelper.getEscaped (aRedirect.getID ()) + "'");
   }
 
   @Override
   public void onSMPRedirectDeleted (@NonNull final ISMPRedirect aRedirect)
   {
-    LOGGER.info ("Successfully Deleted Redirect with ID '" + aRedirect.getID () + "'");
+    LOGGER.info ("Successfully Deleted Redirect with ID '" + LogEscapeHelper.getEscaped (aRedirect.getID ()) + "'");
   }
 }

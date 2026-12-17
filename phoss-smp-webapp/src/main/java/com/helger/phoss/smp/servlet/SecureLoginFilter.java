@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.style.VisibleForTesting;
 import com.helger.base.concurrent.ThreadHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EContinue;
 import com.helger.http.CHttp;
 import com.helger.phoss.smp.app.CSMP;
@@ -186,7 +187,7 @@ public final class SecureLoginFilter extends AbstractUnifiedResponseFilter
                      "' failed " +
                      nFailureCount +
                      " consecutive time(s), the last one from IP address '" +
-                     sIP +
+                     LogEscapeHelper.getEscaped (sIP) +
                      "' - waiting " +
                      aWaitTime.toMillis () +
                      " milliseconds");

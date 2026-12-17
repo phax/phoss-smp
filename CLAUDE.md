@@ -152,6 +152,10 @@ Three API variants are implemented in `phoss-smp-backend/src/main/java/com/helge
 
 Note: the Remote Query API (`/smpquery/*`) is **disabled by default** for security; enable via `smp.rest.remote.queryapi.disabled=false`.
 
+### Logging of untrusted values (8.9.0+)
+
+Every value that is not under the control of the SMP is escaped with `LogEscapeHelper.getEscaped (...)` from ph-commons (since 12.9.3) before it is logged (CWE-117): REST API path variables (the `sLog` prefixes of the `*ServerAPI` classes are built from escaped values), identifiers (`getURIEncoded ()` is not percent-encoded, and Peppol document type and process values or the `simple` scheme allow control characters), user names from Basic Auth or login forms, migration keys, request bodies and domain objects (`String.valueOf` first), exception messages, `ImportLogger` messages, SML error messages and responses of other SMPs. Escape only the log output: values in responses, in the backend, in audit items or sent to the SML stay unchanged. New log statements must follow this rule.
+
 ## Web Layer
 
 The management UI uses the **ph-oton / Photon** framework (Bootstrap 5, server-side HTML generation — not template-based). Key servlet mappings:

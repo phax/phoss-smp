@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.base.CGlobal;
 import com.helger.base.codec.base64.Base64;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.datetime.rt.OffsetDate;
@@ -165,13 +166,13 @@ public final class APIExecutorQueryGetServiceMetadata extends AbstractSMPAPIExec
 
     LOGGER.info (sLogPrefix +
                  "Participant information of '" +
-                 aParticipantID.getURIEncoded () +
+                 LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                  "' is queried using SMP API '" +
                  eAPIType +
                  "' from '" +
-                 aSMPQueryParams.getSMPHostURI () +
+                 LogEscapeHelper.getEscaped (String.valueOf (aSMPQueryParams.getSMPHostURI ())) +
                  "' for document type '" +
-                 aDocTypeID.getURIEncoded () +
+                 LogEscapeHelper.getEscaped (aDocTypeID.getURIEncoded ()) +
                  "'; XSD validation=" +
                  bXMLSchemaValidation +
                  "; signature verification=" +

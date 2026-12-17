@@ -22,6 +22,7 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.id.factory.GlobalIDFactory;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -78,7 +79,7 @@ public class SMPParticipantMigration implements ISMPParticipantMigration
     ValueEnforcer.notEmpty (sMigrationKey, "MigrationKey");
 
     if (!isValidMigrationKey (sMigrationKey))
-      LOGGER.warn ("The migration key '" + sMigrationKey + "' is invalid");
+      LOGGER.warn ("The migration key '" + LogEscapeHelper.getEscaped (sMigrationKey) + "' is invalid");
 
     m_sID = sID;
     m_eDirection = eDirection;

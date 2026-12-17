@@ -22,6 +22,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppol.smlclient.ManageServiceMetadataServiceCaller;
@@ -86,7 +87,7 @@ public final class SMLRegistrationCache
                    "' knows the SMP '" +
                    sSmpID +
                    "' with the logical address '" +
-                   sLogicalAddress +
+                   LogEscapeHelper.getEscaped (sLogicalAddress) +
                    "'");
       return SMLRegistrationCheckResult.createRegistered (sSmpID, sLogicalAddress, sPhysicalAddress);
     }
@@ -107,7 +108,7 @@ public final class SMLRegistrationCache
                     "' from the SML '" +
                     aSmlInfo.getManagementServiceURL () +
                     "': " +
-                    sErrorMsg);
+                    LogEscapeHelper.getEscaped (sErrorMsg));
       return SMLRegistrationCheckResult.createCheckFailed (sSmpID, sErrorMsg);
     }
   }

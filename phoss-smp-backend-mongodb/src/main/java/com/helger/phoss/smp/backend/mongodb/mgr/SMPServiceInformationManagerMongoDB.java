@@ -33,6 +33,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.numeric.mutable.MutableBoolean;
 import com.helger.base.state.EChange;
 import com.helger.base.state.ESuccess;
@@ -314,7 +315,9 @@ public final class SMPServiceInformationManagerMongoDB extends AbstractManagerMo
     ValueEnforcer.notNull (aSMPServiceInformation, "ServiceInformation");
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("mergeSMPServiceInformation (" + aSMPServiceInformationObj + ")");
+      LOGGER.debug ("mergeSMPServiceInformation (" +
+                    LogEscapeHelper.getEscaped (String.valueOf (aSMPServiceInformationObj)) +
+                    ")");
 
     // Check for an update
     final ISMPServiceInformation aOldInformation = getSMPServiceInformationOfServiceGroupAndDocumentType (aSMPServiceInformation.getServiceGroupParticipantIdentifier (),
@@ -366,7 +369,9 @@ public final class SMPServiceInformationManagerMongoDB extends AbstractManagerMo
   public EChange deleteSMPServiceInformation (@Nullable final ISMPServiceInformation aSMPServiceInformation)
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPServiceInformation (" + aSMPServiceInformation + ")");
+      LOGGER.debug ("deleteSMPServiceInformation (" +
+                    LogEscapeHelper.getEscaped (String.valueOf (aSMPServiceInformation)) +
+                    ")");
 
     if (aSMPServiceInformation == null)
     {
@@ -409,7 +414,11 @@ public final class SMPServiceInformationManagerMongoDB extends AbstractManagerMo
                                    @Nullable final ISMPProcess aProcess)
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPProcess (" + aSMPServiceInformation + ", " + aProcess + ")");
+      LOGGER.debug ("deleteSMPProcess (" +
+                    LogEscapeHelper.getEscaped (String.valueOf (aSMPServiceInformation)) +
+                    ", " +
+                    LogEscapeHelper.getEscaped (String.valueOf (aProcess)) +
+                    ")");
 
     if (aSMPServiceInformation == null || aProcess == null)
     {
@@ -556,9 +565,9 @@ public final class SMPServiceInformationManagerMongoDB extends AbstractManagerMo
       return null;
     if (ret.size () > 1)
       LOGGER.warn ("Found more than one entry for service group '" +
-                   aParticipantIdentifier.getURIEncoded () +
+                   LogEscapeHelper.getEscaped (aParticipantIdentifier.getURIEncoded ()) +
                    "' and document type '" +
-                   aDocumentTypeIdentifier.getURIEncoded () +
+                   LogEscapeHelper.getEscaped (aDocumentTypeIdentifier.getURIEncoded ()) +
                    "'. This seems to be a bug! Using the first one.");
     return ret.getFirstOrNull ();
   }

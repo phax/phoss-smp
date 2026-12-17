@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.http.EHttpMethod;
 import com.helger.phoss.smp.app.SMPWebAppConfiguration;
@@ -65,7 +66,7 @@ public class SMPRootServlet extends AbstractXServlet
         sRedirectURL += "?" + sQueryString;
 
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Sending redirect to '" + sRedirectURL + "'");
+        LOGGER.debug ("Sending redirect to '" + LogEscapeHelper.getEscaped (sRedirectURL) + "'");
 
       aUnifiedResponse.setRedirect (sRedirectURL);
     }

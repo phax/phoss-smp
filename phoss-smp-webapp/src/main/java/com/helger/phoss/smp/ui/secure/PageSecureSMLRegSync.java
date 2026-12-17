@@ -27,6 +27,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.compare.ESortOrder;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -134,7 +135,9 @@ public final class PageSecureSMLRegSync extends AbstractPageSecureSMLReg
         final File aFile = _getDownloadableReport (sJobID);
         if (aFile == null)
         {
-          LOGGER.warn ("Failed to resolve a downloadable SML reconciliation report for job ID '" + sJobID + "'");
+          LOGGER.warn ("Failed to resolve a downloadable SML reconciliation report for job ID '" +
+                       LogEscapeHelper.getEscaped (sJobID) +
+                       "'");
           aAjaxResponse.setStatus (CHttp.HTTP_NOT_FOUND);
           return;
         }

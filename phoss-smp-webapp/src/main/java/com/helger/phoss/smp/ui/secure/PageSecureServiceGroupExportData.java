@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.compare.ESortOrder;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -123,7 +124,9 @@ public final class PageSecureServiceGroupExportData extends AbstractSMPWebPage
         final File aFile = _getDownloadableExportFile (sJobID);
         if (aFile == null)
         {
-          LOGGER.warn ("Failed to resolve a downloadable Service Group export for job ID '" + sJobID + "'");
+          LOGGER.warn ("Failed to resolve a downloadable Service Group export for job ID '" +
+                       LogEscapeHelper.getEscaped (sJobID) +
+                       "'");
           aAjaxResponse.setStatus (CHttp.HTTP_NOT_FOUND);
           return;
         }

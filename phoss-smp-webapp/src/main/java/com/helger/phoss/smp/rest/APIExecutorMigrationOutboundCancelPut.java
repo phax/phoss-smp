@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppol.smlclient.ManageParticipantIdentifierServiceCaller;
@@ -82,7 +83,7 @@ public final class APIExecutorMigrationOutboundCancelPut extends AbstractSMPAPIE
 
     LOGGER.info (sLogPrefix +
                  "Cancelling outbound Participant Migration for Service Group ID '" +
-                 sPathServiceGroupID +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                  "'");
 
     // Only authenticated user may do so
@@ -131,7 +132,7 @@ public final class APIExecutorMigrationOutboundCancelPut extends AbstractSMPAPIE
                  "' with state " +
                  aMigration.getState () +
                  " for the Service Group ID '" +
-                 sPathServiceGroupID +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                  "'");
 
     // Remove the prepared migration from the SML, so that the migration key becomes invalid
@@ -169,7 +170,7 @@ public final class APIExecutorMigrationOutboundCancelPut extends AbstractSMPAPIE
                  "The outbound Participant Migration with ID '" +
                  sMigrationID +
                  "' on Service Group ID '" +
-                 sPathServiceGroupID +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                  "' was successfully cancelled!");
     aUnifiedResponse.createOk ();
   }

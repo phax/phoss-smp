@@ -21,6 +21,7 @@ import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.functional.IThrowingSupplier;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppolid.IParticipantIdentifier;
 
 /**
@@ -66,7 +67,9 @@ public final class SMPRestResponseCacheHandler
     catch (final RuntimeException ex)
     {
       // Never let a caching problem break the REST API
-      LOGGER.warn ("Failed to read " + aKey + " from the REST API response cache", ex);
+      LOGGER.warn ("Failed to read " +
+                   LogEscapeHelper.getEscaped (String.valueOf (aKey)) +
+                   " from the REST API response cache", ex);
       return null;
     }
   }
@@ -80,11 +83,11 @@ public final class SMPRestResponseCacheHandler
       {
         aRemover.run ();
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Invalidated the REST API response cache of " + sWhat);
+          LOGGER.debug ("Invalidated the REST API response cache of " + LogEscapeHelper.getEscaped (sWhat));
       }
       catch (final RuntimeException ex)
       {
-        LOGGER.warn ("Failed to invalidate the REST API response cache of " + sWhat, ex);
+        LOGGER.warn ("Failed to invalidate the REST API response cache of " + LogEscapeHelper.getEscaped (sWhat), ex);
       }
     });
   }
@@ -123,7 +126,9 @@ public final class SMPRestResponseCacheHandler
     if (aCached != null)
     {
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Serving " + aKey + " from the REST API response cache");
+        LOGGER.debug ("Serving " +
+                      LogEscapeHelper.getEscaped (String.valueOf (aKey)) +
+                      " from the REST API response cache");
       return aCached;
     }
 
@@ -141,13 +146,17 @@ public final class SMPRestResponseCacheHandler
           catch (final RuntimeException ex)
           {
             // Never let a caching problem break the REST API
-            LOGGER.warn ("Failed to write " + aKey + " to the REST API response cache", ex);
+            LOGGER.warn ("Failed to write " +
+                         LogEscapeHelper.getEscaped (String.valueOf (aKey)) +
+                         " to the REST API response cache", ex);
           }
         }
         else
         {
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Not caching " + aKey + " because the cache was invalidated in the meantime");
+            LOGGER.debug ("Not caching " +
+                          LogEscapeHelper.getEscaped (String.valueOf (aKey)) +
+                          " because the cache was invalidated in the meantime");
         }
       });
     }

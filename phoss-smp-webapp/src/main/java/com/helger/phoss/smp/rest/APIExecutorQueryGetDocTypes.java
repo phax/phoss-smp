@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.CGlobal;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.base.wrapper.Wrapper;
@@ -104,7 +105,10 @@ public final class APIExecutorQueryGetDocTypes extends AbstractSMPAPIExecutorQue
                                                                               true);
     if (aSMPQueryParams == null)
     {
-      LOGGER.error (sLogPrefix + "Participant ID '" + sPathServiceGroupID + "' is not registered in the DNS");
+      LOGGER.error (sLogPrefix +
+                    "Participant ID '" +
+                    LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                    "' is not registered in the DNS");
       aUnifiedResponse.createNotFound ();
       return;
     }
@@ -144,7 +148,7 @@ public final class APIExecutorQueryGetDocTypes extends AbstractSMPAPIExecutorQue
                                                                                                        aSmpCcc,
                                                                                                        sHref -> LOGGER.warn (sLogPrefix +
                                                                                                                              "The ServiceGroup list contains the duplicate URL '" +
-                                                                                                                             sHref +
+                                                                                                                             LogEscapeHelper.getEscaped (sHref) +
                                                                                                                              "'"),
                                                                                                        m -> {},
                                                                                                        ISMPExtensionsCallback.IGNORE,

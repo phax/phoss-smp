@@ -38,6 +38,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EContinue;
 import com.helger.cache.regex.RegExHelper;
 import com.helger.http.CHttp;
@@ -586,12 +587,12 @@ public class SMPRestFilter extends AbstractXFilterUnifiedResponse
     if (LOGGER.isDebugEnabled ())
     {
       LOGGER.debug ("REST Filter path variants:");
-      LOGGER.debug ("a) " + aRequestScope.getRequest ().getRequestURI ());
-      LOGGER.debug ("b) " + aRequestScope.getRequest ().getRequestURL ().toString ());
-      LOGGER.debug ("c) " + aRequestScope.getRequestURIEncoded ());
-      LOGGER.debug ("d) " + aRequestScope.getRequestURLEncoded ().toString ());
-      LOGGER.debug ("e) " + aRequestScope.getRequestURIDecoded ());
-      LOGGER.debug ("f) " + aRequestScope.getRequestURLDecoded ().toString ());
+      LOGGER.debug ("a) " + LogEscapeHelper.getEscaped (aRequestScope.getRequest ().getRequestURI ()));
+      LOGGER.debug ("b) " + LogEscapeHelper.getEscaped (aRequestScope.getRequest ().getRequestURL ().toString ()));
+      LOGGER.debug ("c) " + LogEscapeHelper.getEscaped (aRequestScope.getRequestURIEncoded ()));
+      LOGGER.debug ("d) " + LogEscapeHelper.getEscaped (aRequestScope.getRequestURLEncoded ().toString ()));
+      LOGGER.debug ("e) " + LogEscapeHelper.getEscaped (aRequestScope.getRequestURIDecoded ()));
+      LOGGER.debug ("f) " + LogEscapeHelper.getEscaped (aRequestScope.getRequestURLDecoded ().toString ()));
     }
     final APIPath aAPIPath = APIPath.createForFilter (aRequestScope);
 
@@ -603,7 +604,10 @@ public class SMPRestFilter extends AbstractXFilterUnifiedResponse
       {
         // No management GUI in read-only mode
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug (LOG_PREFIX + "Blocking '" + aAPIPath.getPath () + "' because the SMP runs in read-only mode");
+          LOGGER.debug (LOG_PREFIX +
+                        "Blocking '" +
+                        LogEscapeHelper.getEscaped (aAPIPath.getPath ()) +
+                        "' because the SMP runs in read-only mode");
         aUnifiedResponse.setStatus (CHttp.HTTP_NOT_FOUND);
         return EContinue.BREAK;
       }
@@ -612,7 +616,7 @@ public class SMPRestFilter extends AbstractXFilterUnifiedResponse
       if (LOGGER.isDebugEnabled ())
         LOGGER.debug (LOG_PREFIX +
                       "Ignoring '" +
-                      aAPIPath.getPath () +
+                      LogEscapeHelper.getEscaped (aAPIPath.getPath ()) +
                       "' because it is an application internal path.");
       return EContinue.CONTINUE;
     }
@@ -625,7 +629,10 @@ public class SMPRestFilter extends AbstractXFilterUnifiedResponse
       {
         // The generic ph-oton servlets are not needed in read-only mode
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug (LOG_PREFIX + "Blocking '" + aAPIPath.getPath () + "' because the SMP runs in read-only mode");
+          LOGGER.debug (LOG_PREFIX +
+                        "Blocking '" +
+                        LogEscapeHelper.getEscaped (aAPIPath.getPath ()) +
+                        "' because the SMP runs in read-only mode");
         aUnifiedResponse.setStatus (CHttp.HTTP_NOT_FOUND);
         return EContinue.BREAK;
       }
@@ -635,7 +642,11 @@ public class SMPRestFilter extends AbstractXFilterUnifiedResponse
     }
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug (LOG_PREFIX + "Found API match for '" + aAPIPath.getPath () + "': " + aInvokableDescriptor);
+      LOGGER.debug (LOG_PREFIX +
+                    "Found API match for '" +
+                    LogEscapeHelper.getEscaped (aAPIPath.getPath ()) +
+                    "': " +
+                    LogEscapeHelper.getEscaped (String.valueOf (aInvokableDescriptor)));
 
     // Always disable caching for GET and HEAD requests
     if (aRequestScope.getHttpMethod () == EHttpMethod.GET || aRequestScope.getHttpMethod () == EHttpMethod.HEAD)

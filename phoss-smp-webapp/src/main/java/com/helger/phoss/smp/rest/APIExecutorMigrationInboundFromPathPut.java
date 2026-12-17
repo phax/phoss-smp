@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppol.smlclient.ManageParticipantIdentifierServiceCaller;
 import com.helger.peppol.smlclient.participant.BadRequestFault;
@@ -76,9 +77,9 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
   {
     LOGGER.info (sLogPrefix +
                  "Starting inbound migration for Service Group ID '" +
-                 sServiceGroupID +
+                 LogEscapeHelper.getEscaped (sServiceGroupID) +
                  "' and migration key '" +
-                 sMigrationKey +
+                 LogEscapeHelper.getEscaped (sMigrationKey) +
                  "'");
 
     // Only authenticated user may do so
@@ -155,9 +156,9 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
       aCaller.migrate (aParticipantID, sMigrationKey, SMPServerConfiguration.getSMLSMPID ());
       LOGGER.info (sLogPrefix +
                    "Successfully migrated '" +
-                   aParticipantID.getURIEncoded () +
+                   LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                    "' in the SML to this SMP using migration key '" +
-                   sMigrationKey +
+                   LogEscapeHelper.getEscaped (sMigrationKey) +
                    "'");
     }
     catch (final BadRequestFault | InternalErrorFault | NotFoundFault | UnauthorizedFault | ClientTransportException ex)
@@ -202,7 +203,7 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
       {
         LOGGER.info (sLogPrefix +
                      "The new SMP Service Group for participant '" +
-                     aParticipantID.getURIEncoded () +
+                     LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                      "' was successfully created.");
       }
       else
@@ -210,7 +211,7 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
         // No exception here
         LOGGER.error (sLogPrefix +
                       "Error creating the new SMP Service Group for participant '" +
-                      aParticipantID.getURIEncoded () +
+                      LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                       "'.",
                       aCaughtEx);
       }
@@ -223,9 +224,9 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
     {
       LOGGER.info (sLogPrefix +
                    "The participant migration for '" +
-                   aParticipantID.getURIEncoded () +
+                   LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                    "' with migration key '" +
-                   sMigrationKey +
+                   LogEscapeHelper.getEscaped (sMigrationKey) +
                    "' was successfully performed. Please inform the source SMP that the migration was successful.");
     }
     else
@@ -233,7 +234,7 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
       // No exception here
       LOGGER.error (sLogPrefix +
                     "Failed to store the participant migration for '" +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     "'.");
     }
 
@@ -249,7 +250,7 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
                      "The outbound participant migration with ID '" +
                      aOutboundMigration.getID () +
                      "' for '" +
-                     aParticipantID.getURIEncoded () +
+                     LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                      "' was successfully finalized.");
       }
       else
@@ -259,7 +260,7 @@ public final class APIExecutorMigrationInboundFromPathPut extends AbstractSMPAPI
                       "Failed to finalize the outbound participant migration with ID '" +
                       aOutboundMigration.getID () +
                       "' for '" +
-                      aParticipantID.getURIEncoded () +
+                      LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                       "'.");
       }
     }

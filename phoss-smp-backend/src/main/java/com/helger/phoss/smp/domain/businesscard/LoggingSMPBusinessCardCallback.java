@@ -14,6 +14,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
+
 /**
  * Logging implementation of {@link ISMPBusinessCardCallback}
  *
@@ -28,14 +30,14 @@ public class LoggingSMPBusinessCardCallback implements ISMPBusinessCardCallback
                                                  final boolean bSyncToDirectory)
   {
     LOGGER.info ("Successfully Created/Updated BusinessCard with ID '" +
-                 aBusinessCard.getParticipantIdentifier ().getURIEncoded () +
+                 LogEscapeHelper.getEscaped (aBusinessCard.getParticipantIdentifier ().getURIEncoded ()) +
                  "'");
   }
 
   public void onSMPBusinessCardDeleted (@NonNull final ISMPBusinessCard aBusinessCard, final boolean bSyncToDirectory)
   {
     LOGGER.info ("Successfully Deleted BusinessCard with ID '" +
-                 aBusinessCard.getParticipantIdentifier ().getURIEncoded () +
+                 LogEscapeHelper.getEscaped (aBusinessCard.getParticipantIdentifier ().getURIEncoded ()) +
                  "'");
   }
 }

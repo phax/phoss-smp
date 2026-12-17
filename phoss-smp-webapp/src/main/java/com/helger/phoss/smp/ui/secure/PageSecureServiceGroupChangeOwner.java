@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.compare.ESortOrder;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EValidity;
 import com.helger.base.state.IValidityIndicator;
 import com.helger.base.string.StringHelper;
@@ -142,7 +143,9 @@ public final class PageSecureServiceGroupChangeOwner extends AbstractSMPWebPage
           }
           catch (final SMPServerException ex)
           {
-            LOGGER.error ("Failed to change the owner of service group '" + aPID.getURIEncoded () + "'", ex);
+            LOGGER.error ("Failed to change the owner of service group '" +
+                          LogEscapeHelper.getEscaped (aPID.getURIEncoded ()) +
+                          "'", ex);
             aFailedIDs.add (aPID.getURIEncoded ());
           }
         }

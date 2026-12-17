@@ -14,6 +14,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
+
 /**
  * Logging implementation of {@link ISMPServiceInformationCallback}
  *
@@ -27,26 +29,26 @@ public class LoggingSMPServiceInformationCallback implements ISMPServiceInformat
   public void onSMPServiceInformationCreated (@NonNull final ISMPServiceInformation aServiceInformation)
   {
     LOGGER.info ("Successfully Created ServiceInformation at '" +
-                 aServiceInformation.getServiceGroupID () +
+                 LogEscapeHelper.getEscaped (aServiceInformation.getServiceGroupID ()) +
                  "' for " +
-                 aServiceInformation.getDocumentTypeIdentifier ().getURIEncoded ());
+                 LogEscapeHelper.getEscaped (aServiceInformation.getDocumentTypeIdentifier ().getURIEncoded ()));
   }
 
   @Override
   public void onSMPServiceInformationUpdated (@NonNull final ISMPServiceInformation aServiceInformation)
   {
     LOGGER.info ("Successfully Updated ServiceInformation at '" +
-                 aServiceInformation.getServiceGroupID () +
+                 LogEscapeHelper.getEscaped (aServiceInformation.getServiceGroupID ()) +
                  "' for " +
-                 aServiceInformation.getDocumentTypeIdentifier ().getURIEncoded ());
+                 LogEscapeHelper.getEscaped (aServiceInformation.getDocumentTypeIdentifier ().getURIEncoded ()));
   }
 
   @Override
   public void onSMPServiceInformationDeleted (@NonNull final ISMPServiceInformation aServiceInformation)
   {
     LOGGER.info ("Successfully Deleted ServiceInformation at '" +
-                 aServiceInformation.getServiceGroupID () +
+                 LogEscapeHelper.getEscaped (aServiceInformation.getServiceGroupID ()) +
                  "' for " +
-                 aServiceInformation.getDocumentTypeIdentifier ().getURIEncoded ());
+                 LogEscapeHelper.getEscaped (aServiceInformation.getDocumentTypeIdentifier ().getURIEncoded ()));
   }
 }

@@ -15,6 +15,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
+
 /**
  * This exception is thrown if the provided user name does not exist.
  *
@@ -46,7 +48,7 @@ public class SMPUnknownUserException extends SMPServerException
   {
     super (sMessage);
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug (getMessage ());
+      LOGGER.debug (LogEscapeHelper.getEscaped (getMessage ()));
     m_sUserName = sUserName;
   }
 

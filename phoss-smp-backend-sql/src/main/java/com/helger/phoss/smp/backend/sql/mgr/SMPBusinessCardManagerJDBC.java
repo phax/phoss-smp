@@ -32,6 +32,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.numeric.mutable.MutableBoolean;
 import com.helger.base.state.EChange;
 import com.helger.base.state.EContinue;
@@ -205,7 +206,7 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
 
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("createOrUpdateSMPBusinessCard (" +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     ", " +
                     aEntities.size () +
                     " entities" +
@@ -311,7 +312,7 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
       return EChange.UNCHANGED;
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPBusinessCard (" + aSMPBusinessCard.getID () + ")");
+      LOGGER.debug ("deleteSMPBusinessCard (" + LogEscapeHelper.getEscaped (aSMPBusinessCard.getID ()) + ")");
 
     final long nCount = newExecutor ().insertOrUpdateOrDelete ("DELETE FROM " + m_sTableName + " WHERE pid=?",
                                                                new ConstantPreparedStatementDataProvider (aSMPBusinessCard.getID ()));
@@ -358,7 +359,7 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
       if (aEntity.names ().isEmpty ())
       {
         LOGGER.error ("The names of a Business Entity retrieved from the DB (" +
-                      sNames +
+                      LogEscapeHelper.getEscaped (sNames) +
                       ") could not be parsed properly to a JSON array of JSON objects. Ignoring Business Entity.");
         return EContinue.BREAK;
       }
@@ -447,7 +448,7 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
         if (aPID == null)
         {
           LOGGER.error ("The participant identifier of a Business Entity retrieved from the DB (" +
-                        sPID +
+                        LogEscapeHelper.getEscaped (sPID) +
                         ") cannot be parsed properly. Ignoring Business Entity.");
           continue;
         }

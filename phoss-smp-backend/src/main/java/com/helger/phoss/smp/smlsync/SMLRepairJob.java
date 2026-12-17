@@ -21,6 +21,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -252,7 +253,7 @@ public class SMLRepairJob extends AbstractLongRunningJobRunnable
               .append (" - ")
               .append (ex.getMessage ())
               .append ('\n');
-          LOGGER.error ("Failed to create the Service Group '" + sURI + "' locally", ex);
+          LOGGER.error ("Failed to create the Service Group '" + LogEscapeHelper.getEscaped (sURI) + "' locally", ex);
         }
       }
 
@@ -275,7 +276,10 @@ public class SMLRepairJob extends AbstractLongRunningJobRunnable
         // only way to learn which participant is the problem is to retry them one by one
         final String sChunkError = StringHelper.getNotNull (SMLExceptionHelper.getFaultMessage (exChunk),
                                                             exChunk.getMessage ());
-        LOGGER.warn ("The chunk starting at index " + nStart + " failed, retrying individually: " + sChunkError);
+        LOGGER.warn ("The chunk starting at index " +
+                     nStart +
+                     " failed, retrying individually: " +
+                     LogEscapeHelper.getEscaped (sChunkError));
         aLog.append ("The chunk starting at ")
             .append (nStart)
             .append (" failed (")

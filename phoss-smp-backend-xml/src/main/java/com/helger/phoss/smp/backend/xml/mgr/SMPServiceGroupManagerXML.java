@@ -29,6 +29,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -99,7 +100,7 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
       LOGGER.debug ("createSMPServiceGroup (" +
                     sOwnerID +
                     ", " +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     ", " +
                     (StringHelper.isNotEmpty (sExtension) ? "with extension" : "without extension") +
                     ", " +
@@ -142,7 +143,9 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
         }
         catch (final RegistrationHookException ex2)
         {
-          LOGGER.error ("Failed to undoCreateServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex2);
+          LOGGER.error ("Failed to undoCreateServiceGroup (" +
+                        LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                        ")", ex2);
         }
       throw ex;
     }
@@ -176,7 +179,7 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
 
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("updateSMPServiceGroup (" +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     ", " +
                     sNewOwnerID +
                     ", " +
@@ -254,7 +257,11 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
     ValueEnforcer.notNull (aParticipantID, "ParticipantID");
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPServiceGroup (" + aParticipantID.getURIEncoded () + ", " + bDeleteInSML + ")");
+      LOGGER.debug ("deleteSMPServiceGroup (" +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                    ", " +
+                    bDeleteInSML +
+                    ")");
 
     final String sServiceGroupID = SMPServiceGroup.createSMPServiceGroupID (aParticipantID);
     final SMPServiceGroup aSMPServiceGroup = getOfID (sServiceGroupID);
@@ -301,7 +308,9 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
           }
           catch (final RegistrationHookException ex2)
           {
-            LOGGER.error ("Failed to undoDeleteServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex2);
+            LOGGER.error ("Failed to undoDeleteServiceGroup (" +
+                          LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                          ")", ex2);
           }
         }
         return EChange.UNCHANGED;
@@ -353,7 +362,9 @@ public final class SMPServiceGroupManagerXML extends AbstractPhotonMapBasedWALDA
         }
         catch (final RegistrationHookException ex2)
         {
-          LOGGER.error ("Failed to undoDeleteServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex2);
+          LOGGER.error ("Failed to undoDeleteServiceGroup (" +
+                        LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                        ")", ex2);
         }
       }
       throw ex;

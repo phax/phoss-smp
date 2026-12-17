@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.debug.GlobalDebug;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.render.HCRenderer;
 import com.helger.json.JsonObject;
@@ -67,7 +68,7 @@ public final class AjaxExecutorPublicLogin extends AbstractSMPAjaxExecutor imple
     }
     // Get the rendered content of the menu area
     if (GlobalDebug.isDebugMode ())
-      LOGGER.warn ("Login of '" + sLoginName + "' failed because " + eLoginResult);
+      LOGGER.warn ("Login of '" + LogEscapeHelper.getEscaped (sLoginName) + "' failed because " + eLoginResult);
 
     final Locale aDisplayLocale = aLEC.getDisplayLocale ();
     String sErrorMessage = EPhotonCoreText.LOGIN_ERROR_MSG.getDisplayText (aDisplayLocale);

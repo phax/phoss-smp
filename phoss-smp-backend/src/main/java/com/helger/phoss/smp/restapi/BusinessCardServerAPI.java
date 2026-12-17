@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -66,7 +67,7 @@ public final class BusinessCardServerAPI
   @NonNull
   public PD3BusinessCardType getBusinessCard (@NonNull final String sPathServiceGroupID) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /businesscard/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "GET /businesscard/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "getBusinessCard";
 
     LOGGER.info (sLog);
@@ -106,7 +107,7 @@ public final class BusinessCardServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -117,10 +118,10 @@ public final class BusinessCardServerAPI
                                       @NonNull final PDBusinessCard aBusinessCard,
                                       @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "PUT /businesscard/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "PUT /businesscard/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "createBusinessCard";
 
-    LOGGER.info (sLog + " ==> " + aBusinessCard);
+    LOGGER.info (sLog + " ==> " + LogEscapeHelper.getEscaped (String.valueOf (aBusinessCard)));
     STATS_COUNTER_INVOCATION.increment (sAction);
     try
     {
@@ -181,7 +182,7 @@ public final class BusinessCardServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -201,7 +202,7 @@ public final class BusinessCardServerAPI
   public void deleteBusinessCard (@NonNull final String sPathServiceGroupID,
                                   @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "DELETE /businesscard/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "DELETE /businesscard/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "deleteBusinessCard";
 
     LOGGER.info (sLog);
@@ -237,7 +238,7 @@ public final class BusinessCardServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -247,7 +248,7 @@ public final class BusinessCardServerAPI
                                 @NonNull final SMPAPICredentials aCredentials,
                                 @NonNull final IPeppolDirectoryPushCallback aMainPushToDirectory) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "POST /businesscard/" + sPathServiceGroupID + "/push";
+    final String sLog = LOG_PREFIX + "POST /businesscard/" + LogEscapeHelper.getEscaped (sPathServiceGroupID) + "/push";
     final String sAction = "pushBusinessCard";
 
     LOGGER.info (sLog);
@@ -289,7 +290,7 @@ public final class BusinessCardServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }

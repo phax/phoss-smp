@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppolid.IDocumentTypeIdentifier;
 import com.helger.peppolid.IIdentifier;
 import com.helger.peppolid.IParticipantIdentifier;
@@ -136,7 +137,11 @@ public abstract class AbstractManagerMongoDB
     final String sValue = aDoc.getString (BSON_VALUE);
     final var ret = SMPMetaManager.getIdentifierFactory ().createDocumentTypeIdentifier (sScheme, sValue);
     if (ret == null)
-      LOGGER.warn ("Failed to parse '" + sScheme + "' and '" + sValue + "' to a document type ID");
+      LOGGER.warn ("Failed to parse '" +
+                   LogEscapeHelper.getEscaped (sScheme) +
+                   "' and '" +
+                   LogEscapeHelper.getEscaped (sValue) +
+                   "' to a document type ID");
     return ret;
   }
 
@@ -150,7 +155,11 @@ public abstract class AbstractManagerMongoDB
     final String sValue = aDoc.getString (BSON_VALUE);
     final var ret = SMPMetaManager.getIdentifierFactory ().createParticipantIdentifier (sScheme, sValue);
     if (ret == null)
-      LOGGER.warn ("Failed to parse '" + sScheme + "' and '" + sValue + "' to a participant ID");
+      LOGGER.warn ("Failed to parse '" +
+                   LogEscapeHelper.getEscaped (sScheme) +
+                   "' and '" +
+                   LogEscapeHelper.getEscaped (sValue) +
+                   "' to a participant ID");
     return ret;
   }
 
@@ -164,7 +173,11 @@ public abstract class AbstractManagerMongoDB
     final String sValue = aDoc.getString (BSON_VALUE);
     final var ret = SMPMetaManager.getIdentifierFactory ().createProcessIdentifier (sScheme, sValue);
     if (ret == null)
-      LOGGER.warn ("Failed to parse '" + sScheme + "' and '" + sValue + "' to a process ID");
+      LOGGER.warn ("Failed to parse '" +
+                   LogEscapeHelper.getEscaped (sScheme) +
+                   "' and '" +
+                   LogEscapeHelper.getEscaped (sValue) +
+                   "' to a process ID");
     return ret;
   }
 }

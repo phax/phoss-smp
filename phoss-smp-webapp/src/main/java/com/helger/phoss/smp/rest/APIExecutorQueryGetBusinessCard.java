@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.CGlobal;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.base.wrapper.Wrapper;
@@ -130,7 +131,7 @@ public final class APIExecutorQueryGetBusinessCard extends AbstractSMPAPIExecuto
                                           : ". Technical details: " +
                                             aBCException.getClass ().getName () +
                                             " - " +
-                                            aBCException.getMessage ()));
+                                            LogEscapeHelper.getEscaped (aBCException.getMessage ())));
       aUnifiedResponse.createNotFound ();
     }
     else

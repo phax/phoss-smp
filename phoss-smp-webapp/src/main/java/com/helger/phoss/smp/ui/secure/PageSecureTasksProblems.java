@@ -35,6 +35,7 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.lang.clazz.ClassHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.url.URLHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -582,7 +583,9 @@ public class PageSecureTasksProblems extends AbstractSMPWebPage
           final IParticipantIdentifier aParticipantID = aIdentifierFactory.parseParticipantIdentifier (sServiceGroupID);
           if (aParticipantID == null)
           {
-            LOGGER.error ("Failed to parse '" + sServiceGroupID + "' to a participant identifier");
+            LOGGER.error ("Failed to parse '" +
+                          LogEscapeHelper.getEscaped (sServiceGroupID) +
+                          "' to a participant identifier");
             continue;
           }
 

@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.peppolid.factory.IIdentifierFactory;
 import com.helger.phoss.smp.CSMPServer;
@@ -77,7 +78,7 @@ public final class CustomPropertiesServerAPI
   public SGCustomPropertyList getCustomProperties (@NonNull final String sPathServiceGroupID,
                                                    @Nullable final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /customproperties/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "GET /customproperties/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "getCustomProperties";
 
     LOGGER.info (sLog);
@@ -137,7 +138,7 @@ public final class CustomPropertiesServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -161,7 +162,11 @@ public final class CustomPropertiesServerAPI
                                              @NonNull final String sPropertyName,
                                              @Nullable final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /customproperties/" + sPathServiceGroupID + "/" + sPropertyName;
+    final String sLog = LOG_PREFIX +
+                        "GET /customproperties/" +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                        "/" +
+                        LogEscapeHelper.getEscaped (sPropertyName);
     final String sAction = "getCustomProperty";
 
     LOGGER.info (sLog);
@@ -220,7 +225,7 @@ public final class CustomPropertiesServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -242,7 +247,7 @@ public final class CustomPropertiesServerAPI
                                    @NonNull final SGCustomPropertyList aCustomProperties,
                                    @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "PUT /customproperties/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "PUT /customproperties/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "setCustomProperties";
 
     LOGGER.info (sLog + " ==> " + aCustomProperties.size () + " custom properties");
@@ -286,7 +291,7 @@ public final class CustomPropertiesServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -317,11 +322,11 @@ public final class CustomPropertiesServerAPI
   {
     final String sLog = LOG_PREFIX +
                         "PUT /customproperties/" +
-                        sPathServiceGroupID +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                         "/" +
                         sPropertyType +
                         "/" +
-                        sPropertyName;
+                        LogEscapeHelper.getEscaped (sPropertyName);
     final String sAction = "setCustomProperty";
 
     LOGGER.info (sLog);
@@ -388,7 +393,7 @@ public final class CustomPropertiesServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -409,7 +414,7 @@ public final class CustomPropertiesServerAPI
   public int deleteCustomProperties (@NonNull final String sPathServiceGroupID,
                                      @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "DELETE /customproperties/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "DELETE /customproperties/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "deleteCustomProperties";
 
     LOGGER.info (sLog);
@@ -449,7 +454,7 @@ public final class CustomPropertiesServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -471,7 +476,11 @@ public final class CustomPropertiesServerAPI
                                     @NonNull final String sPropertyName,
                                     @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "DELETE /customproperties/" + sPathServiceGroupID + "/" + sPropertyName;
+    final String sLog = LOG_PREFIX +
+                        "DELETE /customproperties/" +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                        "/" +
+                        LogEscapeHelper.getEscaped (sPropertyName);
     final String sAction = "deleteCustomProperty";
 
     LOGGER.info (sLog);
@@ -516,7 +525,7 @@ public final class CustomPropertiesServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }

@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.compare.ESortOrder;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EValidity;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsIterable;
@@ -339,9 +340,9 @@ public final class PageSecureServiceGroupMigrationInbound extends AbstractSMPWeb
         // SML call
         aCaller.migrate (aParticipantID, sMigrationKey, SMPServerConfiguration.getSMLSMPID ());
         LOGGER.info ("Successfully migrated '" +
-                     aParticipantID.getURIEncoded () +
+                     LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                      "' in the SML to this SMP using migration key '" +
-                     sMigrationKey +
+                     LogEscapeHelper.getEscaped (sMigrationKey) +
                      "'");
         aRedirectNotes.addChild (success ("Successfully migrated '" +
                                           aParticipantID.getURIEncoded () +

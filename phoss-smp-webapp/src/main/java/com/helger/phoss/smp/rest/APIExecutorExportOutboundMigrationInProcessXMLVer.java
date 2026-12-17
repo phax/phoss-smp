@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phoss.smp.domain.SMPMetaManager;
@@ -85,7 +86,7 @@ public final class APIExecutorExportOutboundMigrationInProcessXMLVer extends Abs
       {
         LOGGER.warn (sLogPrefix +
                      "Failed to resolve PID '" +
-                     aMigration.getParticipantIdentifier ().getURIEncoded () +
+                     LogEscapeHelper.getEscaped (aMigration.getParticipantIdentifier ().getURIEncoded ()) +
                      "' to a Service Group");
       }
     }

@@ -33,6 +33,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -194,15 +195,15 @@ public final class SMPRedirectManagerMongoDB extends AbstractManagerMongoDB impl
 
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("createOrUpdateSMPRedirect (" +
-                    aParticipantID +
+                    LogEscapeHelper.getEscaped (String.valueOf (aParticipantID)) +
                     ", " +
-                    aDocumentTypeIdentifier +
+                    LogEscapeHelper.getEscaped (String.valueOf (aDocumentTypeIdentifier)) +
                     ", " +
-                    sTargetHref +
+                    LogEscapeHelper.getEscaped (sTargetHref) +
                     ", " +
-                    sSubjectUniqueIdentifier +
+                    LogEscapeHelper.getEscaped (sSubjectUniqueIdentifier) +
                     ", " +
-                    aCertificate +
+                    LogEscapeHelper.getEscaped (String.valueOf (aCertificate)) +
                     ", " +
                     (StringHelper.isNotEmpty (sExtension) ? "with extension" : "without extension") +
                     ")");
@@ -240,7 +241,7 @@ public final class SMPRedirectManagerMongoDB extends AbstractManagerMongoDB impl
   public EChange deleteSMPRedirect (@Nullable final ISMPRedirect aSMPRedirect)
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPRedirect (" + aSMPRedirect + ")");
+      LOGGER.debug ("deleteSMPRedirect (" + LogEscapeHelper.getEscaped (String.valueOf (aSMPRedirect)) + ")");
 
     if (aSMPRedirect == null)
     {

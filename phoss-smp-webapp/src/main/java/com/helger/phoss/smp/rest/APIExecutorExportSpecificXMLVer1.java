@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.peppolid.IParticipantIdentifier;
@@ -63,7 +64,7 @@ public final class APIExecutorExportSpecificXMLVer1 extends AbstractSMPAPIExecut
   {
     final String sLogPrefix = "[REST API Export-Specific-XML-V1] ";
     final String sPathServiceGroupID = StringHelper.trim (aPathVariables.get (SMPRestFilter.PARAM_SERVICE_GROUP_ID));
-    LOGGER.info (sLogPrefix + "Starting Export of '" + sPathServiceGroupID + "'");
+    LOGGER.info (sLogPrefix + "Starting Export of '" + LogEscapeHelper.getEscaped (sPathServiceGroupID) + "'");
 
     // Only authenticated user may do so
     final SMPAPICredentials aCredentials = getMandatoryAuth (aRequestScope.headers ());

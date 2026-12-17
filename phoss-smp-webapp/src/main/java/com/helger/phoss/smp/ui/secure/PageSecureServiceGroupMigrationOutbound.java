@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.compare.ESortOrder;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EValidity;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsIterable;
@@ -163,7 +164,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
                             // Remove the prepared migration from the SML, so that the migration key becomes invalid
                             aCaller.cancelMigration (aParticipantID, SMPServerConfiguration.getSMLSMPID ());
                             LOGGER.info ("Successfully called cancelMigration on SML for participant '" +
-                                         sParticipantID +
+                                         LogEscapeHelper.getEscaped (sParticipantID) +
                                          "'");
                           }
                           catch (final Exception ex)
@@ -231,7 +232,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
                             sMigrationKey = aCaller.prepareToMigrate (aParticipantID,
                                                                       SMPServerConfiguration.getSMLSMPID ());
                             LOGGER.info ("Successfully called prepareToMigrate on SML again. Created migration key is '" +
-                                         sMigrationKey +
+                                         LogEscapeHelper.getEscaped (sMigrationKey) +
                                          "'");
                           }
                           catch (final Exception ex)
@@ -484,7 +485,9 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
 
     if (aFormErrors.isEmpty ())
     {
-      LOGGER.info ("Starting migration of participant ID '" + aParticipantID.getURIEncoded () + "'");
+      LOGGER.info ("Starting migration of participant ID '" +
+                   LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                   "'");
 
       // Lets take this to the SML
       String sMigrationKey = null;
@@ -497,7 +500,9 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
           // Create a random migration key,
           // Than call SML
           sMigrationKey = aCaller.prepareToMigrate (aParticipantID, SMPServerConfiguration.getSMLSMPID ());
-          LOGGER.info ("Successfully called prepareToMigrate on SML. Created migration key is '" + sMigrationKey + "'");
+          LOGGER.info ("Successfully called prepareToMigrate on SML. Created migration key is '" +
+                       LogEscapeHelper.getEscaped (sMigrationKey) +
+                       "'");
         }
         catch (final Exception ex)
         {
@@ -511,7 +516,7 @@ public final class PageSecureServiceGroupMigrationOutbound extends AbstractSMPWe
       {
         // Dummy for testing only
         sMigrationKey = ManageParticipantIdentifierServiceCaller.createRandomMigrationKey ();
-        LOGGER.warn ("Created migration key '" + sMigrationKey + "' was not send to SML!");
+        LOGGER.warn ("Created migration key '" + LogEscapeHelper.getEscaped (sMigrationKey) + "' was not send to SML!");
       }
 
       // Remember internally

@@ -22,6 +22,7 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.type.ObjectType;
@@ -87,7 +88,9 @@ public class SMPServiceGroup extends AbstractSMPHasExtension implements ISMPServ
       return aUnifiedPI.getURIEncoded ();
 
     // Old sins ;-)
-    LOGGER.warn ("Failed to unify participant ID '" + aParticipantIdentifier + "' - get rid of it.");
+    LOGGER.warn ("Failed to unify participant ID '" +
+                 LogEscapeHelper.getEscaped (String.valueOf (aParticipantIdentifier)) +
+                 "' - get rid of it.");
     return aParticipantIdentifier.getURIEncoded ();
   }
 

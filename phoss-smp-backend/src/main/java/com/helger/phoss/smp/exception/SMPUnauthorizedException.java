@@ -17,6 +17,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
+
 /**
  * Exception to be thrown if there is an ownership mismatch between object. This exception is only
  * thrown if the provided user credentials are valid.
@@ -37,6 +39,6 @@ public class SMPUnauthorizedException extends SMPServerException
     super (sMessage + (aEffectedURI == null ? "" : " at " + aEffectedURI));
 
     // Always log!
-    LOGGER.warn (sMessage + (aEffectedURI == null ? "" : " at " + aEffectedURI));
+    LOGGER.warn (LogEscapeHelper.getEscaped (sMessage + (aEffectedURI == null ? "" : " at " + aEffectedURI)));
   }
 }

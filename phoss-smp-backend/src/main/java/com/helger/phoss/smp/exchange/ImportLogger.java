@@ -19,6 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.ICommonsList;
 
 @ThreadSafe
@@ -53,56 +54,58 @@ final class ImportLogger
   public void detail (@Nullable final String pi, @NonNull final String msg)
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug (m_sLogPrefix + (pi == null ? "" : "[" + pi + "] ") + msg);
+      LOGGER.debug (m_sLogPrefix +
+                    (pi == null ? "" : "[" + LogEscapeHelper.getEscaped (pi) + "] ") +
+                    LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createInfo (pi, msg));
   }
 
   public void success (@NonNull final String pi, @NonNull final String msg)
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug (m_sLogPrefix + "[" + pi + "] " + msg);
+      LOGGER.debug (m_sLogPrefix + "[" + LogEscapeHelper.getEscaped (pi) + "] " + LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createSuccess (pi, msg));
   }
 
   public void info (@NonNull final String msg)
   {
-    LOGGER.info (m_sLogPrefix + msg);
+    LOGGER.info (m_sLogPrefix + LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createInfo (null, msg));
   }
 
   public void warn (@NonNull final String msg)
   {
-    LOGGER.info (m_sLogPrefix + msg);
+    LOGGER.info (m_sLogPrefix + LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createWarning (null, msg));
   }
 
   public void warn (@NonNull final String pi, @NonNull final String msg)
   {
-    LOGGER.info (m_sLogPrefix + "[" + pi + "] " + msg);
+    LOGGER.info (m_sLogPrefix + "[" + LogEscapeHelper.getEscaped (pi) + "] " + LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createWarning (pi, msg));
   }
 
   public void error (@NonNull final String msg)
   {
-    LOGGER.error (m_sLogPrefix + msg);
+    LOGGER.error (m_sLogPrefix + LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createError (null, msg, null));
   }
 
   public void error (@NonNull final String msg, @Nullable final Exception ex)
   {
-    LOGGER.error (m_sLogPrefix + msg, ex);
+    LOGGER.error (m_sLogPrefix + LogEscapeHelper.getEscaped (msg), ex);
     m_aThreadSafeActionList.add (ImportActionItem.createError (null, msg, ex));
   }
 
   public void error (@NonNull final String pi, @NonNull final String msg)
   {
-    LOGGER.error (m_sLogPrefix + "[" + pi + "] " + msg);
+    LOGGER.error (m_sLogPrefix + "[" + LogEscapeHelper.getEscaped (pi) + "] " + LogEscapeHelper.getEscaped (msg));
     m_aThreadSafeActionList.add (ImportActionItem.createError (pi, msg, null));
   }
 
   public void error (@NonNull final String pi, @NonNull final String msg, @Nullable final Exception ex)
   {
-    LOGGER.error (m_sLogPrefix + "[" + pi + "] " + msg, ex);
+    LOGGER.error (m_sLogPrefix + "[" + LogEscapeHelper.getEscaped (pi) + "] " + LogEscapeHelper.getEscaped (msg), ex);
     m_aThreadSafeActionList.add (ImportActionItem.createError (pi, msg, ex));
   }
 

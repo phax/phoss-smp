@@ -20,6 +20,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ETriState;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsHashSet;
@@ -116,7 +117,7 @@ public final class SMLFirstPage
                     "' from the SML '" +
                     aSMLInfo.getManagementServiceURL () +
                     "': " +
-                    sErrorMsg);
+                    LogEscapeHelper.getEscaped (sErrorMsg));
       return new SMLFirstPage (new CommonsHashSet <> (), false, sErrorMsg);
     }
   }

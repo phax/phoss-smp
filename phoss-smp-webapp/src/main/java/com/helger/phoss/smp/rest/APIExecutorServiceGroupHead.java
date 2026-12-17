@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.domain.IHasLastModificationOffsetDateTime;
 import com.helger.peppolid.IParticipantIdentifier;
@@ -55,7 +56,7 @@ public final class APIExecutorServiceGroupHead extends AbstractSMPAPIExecutor
     final String sPathServiceGroupID = StringHelper.trim (aPathVariables.get (SMPRestFilter.PARAM_SERVICE_GROUP_ID));
     final SMPRestDataProvider aDataProvider = new SMPRestDataProvider (aRequestScope);
 
-    LOGGER.info ("[SMP REST API] HEAD /" + sPathServiceGroupID);
+    LOGGER.info ("[SMP REST API] HEAD /" + LogEscapeHelper.getEscaped (sPathServiceGroupID));
 
     // Same checks as for GET
     final IParticipantIdentifier aParticipantID = SMPMetaManager.getIdentifierFactory ()

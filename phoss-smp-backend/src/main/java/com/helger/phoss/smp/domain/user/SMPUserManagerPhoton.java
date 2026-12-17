@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.http.basicauth.BasicAuthClientCredentials;
 import com.helger.peppolid.IParticipantIdentifier;
@@ -114,23 +115,25 @@ public final class SMPUserManagerPhoton
       if (aUser == null || aUser.isDeleted ())
       {
         // Deleted users are handled like non-existing users
-        LOGGER.warn ("Invalid login name provided: '" + aBasicAuth.getUserName () + "'");
+        LOGGER.warn ("Invalid login name provided: '" + LogEscapeHelper.getEscaped (aBasicAuth.getUserName ()) + "'");
         throw new SMPUnknownUserException (aBasicAuth.getUserName (),
                                            _getAuthErrorMsg ("Unknown user '" + aBasicAuth.getUserName () + "'"));
       }
       if (!aUserMgr.areUserIDAndPasswordValid (aUser.getID (), aBasicAuth.getPassword ()))
       {
-        LOGGER.warn ("Invalid password provided for '" + aBasicAuth.getUserName () + "'");
+        LOGGER.warn ("Invalid password provided for '" + LogEscapeHelper.getEscaped (aBasicAuth.getUserName ()) + "'");
         throw new SMPUnauthorizedException (MSG_AUTH_FAILED);
       }
       if (aUser.isDisabled ())
       {
-        LOGGER.warn ("User '" + aBasicAuth.getUserName () + "' is disabled");
+        LOGGER.warn ("User '" + LogEscapeHelper.getEscaped (aBasicAuth.getUserName ()) + "' is disabled");
         throw new SMPUnauthorizedException (_getAuthErrorMsg ("User is disabled!"));
       }
 
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("The provided BasicAuth credentials resolved to the user '" + aUser.getLoginName () + "'");
+        LOGGER.debug ("The provided BasicAuth credentials resolved to the user '" +
+                      LogEscapeHelper.getEscaped (aUser.getLoginName ()) +
+                      "'");
 
       RequestUserIDProvider.setCurrentUserID (aUser.getID ());
       return aUser;
@@ -147,31 +150,39 @@ public final class SMPUserManagerPhoton
       if (aUserToken == null)
       {
         // Deleted users are handled like non-existing users
-        LOGGER.warn ("Invalid Bearer token provided: '" + sMaskedToken + "'");
+        LOGGER.warn ("Invalid Bearer token provided: '" + LogEscapeHelper.getEscaped (sMaskedToken) + "'");
         throw new SMPUnknownUserException ("{BearerToken}" + sMaskedToken, _getAuthErrorMsg ("Unknown Bearer token"));
       }
       if (aUserToken.isDeleted ())
       {
         // Deleted tokens are handled like non-existing token
-        LOGGER.warn ("Deleted Bearer token provided: '" + sMaskedToken + "'");
+        LOGGER.warn ("Deleted Bearer token provided: '" + LogEscapeHelper.getEscaped (sMaskedToken) + "'");
         throw new SMPUnknownUserException ("{BearerToken}" + sMaskedToken, _getAuthErrorMsg ("Unknown Bearer token"));
       }
       final IUser aUser = aUserToken.getUser ();
       if (aUser.isDeleted ())
       {
         // Deleted users are handled like non-existing users
-        LOGGER.warn ("The user to which the Bearer token '" + sMaskedToken + "' belongs is deleted");
+        LOGGER.warn ("The user to which the Bearer token '" +
+                     LogEscapeHelper.getEscaped (sMaskedToken) +
+                     "' belongs is deleted");
         throw new SMPUnknownUserException (aUser.getLoginName (),
                                            _getAuthErrorMsg ("Unknown user '" + aUser.getLoginName () + "'"));
       }
       if (aUser.isDisabled ())
       {
-        LOGGER.warn ("User '" + aUser.getLoginName () + "' of Bearer token '" + sMaskedToken + "' is disabled");
+        LOGGER.warn ("User '" +
+                     LogEscapeHelper.getEscaped (aUser.getLoginName ()) +
+                     "' of Bearer token '" +
+                     LogEscapeHelper.getEscaped (sMaskedToken) +
+                     "' is disabled");
         throw new SMPUnauthorizedException (_getAuthErrorMsg ("User is disabled!"));
       }
 
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("The provided Bearer token resolved to the user '" + aUser.getLoginName () + "'");
+        LOGGER.debug ("The provided Bearer token resolved to the user '" +
+                      LogEscapeHelper.getEscaped (aUser.getLoginName ()) +
+                      "'");
 
       RequestUserIDProvider.setCurrentUserID (aUser.getID ());
       return aUser;
@@ -217,9 +228,9 @@ public final class SMPUserManagerPhoton
 
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("Verified service group " +
-                    aServiceGroup.getID () +
+                    LogEscapeHelper.getEscaped (aServiceGroup.getID ()) +
                     " is owned by user '" +
-                    aCurrentUser.getLoginName () +
+                    LogEscapeHelper.getEscaped (aCurrentUser.getLoginName ()) +
                     "'");
   }
 }

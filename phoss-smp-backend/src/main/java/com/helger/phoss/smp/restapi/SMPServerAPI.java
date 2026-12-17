@@ -17,6 +17,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
@@ -94,7 +95,7 @@ public final class SMPServerAPI
   @NonNull
   public CompleteServiceGroupType getCompleteServiceGroup (final String sPathServiceGroupID) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /complete/" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "GET /complete/" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "getCompleteServiceGroup";
 
     LOGGER.info (sLog);
@@ -165,7 +166,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -175,7 +176,7 @@ public final class SMPServerAPI
   public ServiceGroupReferenceListType getServiceGroupReferenceList (@NonNull final String sPathUserID,
                                                                      @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /list/" + sPathUserID;
+    final String sLog = LOG_PREFIX + "GET /list/" + LogEscapeHelper.getEscaped (sPathUserID);
     final String sAction = "getServiceGroupReferenceList";
 
     LOGGER.info (sLog);
@@ -210,7 +211,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -219,7 +220,7 @@ public final class SMPServerAPI
   @NonNull
   public ServiceGroupType getServiceGroup (final String sPathServiceGroupID) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /" + sPathServiceGroupID;
+    final String sLog = LOG_PREFIX + "GET /" + LogEscapeHelper.getEscaped (sPathServiceGroupID);
     final String sAction = "getServiceGroup";
 
     LOGGER.info (sLog);
@@ -280,7 +281,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -293,11 +294,11 @@ public final class SMPServerAPI
   {
     final String sLog = LOG_PREFIX +
                         "PUT /" +
-                        sPathServiceGroupID +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                         (bCreateInSML ? "" : CSMPServer.LOG_SUFFIX_NO_SML_INTERACTION);
     final String sAction = "saveServiceGroup";
 
-    LOGGER.info (sLog + " ==> " + aServiceGroup);
+    LOGGER.info (sLog + " ==> " + LogEscapeHelper.getEscaped (String.valueOf (aServiceGroup)));
     STATS_COUNTER_INVOCATION.increment (sAction);
     try
     {
@@ -358,7 +359,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -371,7 +372,7 @@ public final class SMPServerAPI
   {
     final String sLog = LOG_PREFIX +
                         "DELETE /" +
-                        sPathServiceGroupID +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                         (bDeleteInSML ? "" : CSMPServer.LOG_SUFFIX_NO_SML_INTERACTION);
     final String sAction = "deleteServiceGroup";
 
@@ -399,7 +400,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -409,7 +410,11 @@ public final class SMPServerAPI
   public SignedServiceMetadataType getServiceRegistration (@NonNull final String sPathServiceGroupID,
                                                            @NonNull final String sPathDocTypeID) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "GET /" + sPathServiceGroupID + "/services/" + sPathDocTypeID;
+    final String sLog = LOG_PREFIX +
+                        "GET /" +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                        "/services/" +
+                        LogEscapeHelper.getEscaped (sPathDocTypeID);
     final String sAction = "getServiceRegistration";
 
     LOGGER.info (sLog);
@@ -468,7 +473,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -480,10 +485,14 @@ public final class SMPServerAPI
                                            @NonNull final ServiceMetadataType aServiceMetadata,
                                            @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "PUT /" + sPathServiceGroupID + "/services/" + sPathDocumentTypeID;
+    final String sLog = LOG_PREFIX +
+                        "PUT /" +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                        "/services/" +
+                        LogEscapeHelper.getEscaped (sPathDocumentTypeID);
     final String sAction = "saveServiceRegistration";
 
-    LOGGER.info (sLog + " ==> " + aServiceMetadata);
+    LOGGER.info (sLog + " ==> " + LogEscapeHelper.getEscaped (String.valueOf (aServiceMetadata)));
     STATS_COUNTER_INVOCATION.increment (sAction);
     try
     {
@@ -706,7 +715,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -742,14 +751,14 @@ public final class SMPServerAPI
   {
     final String sLog = LOG_PREFIX +
                         "PUT /" +
-                        sPathServiceGroupID +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                         "/services/" +
-                        sPathDocumentTypeID +
+                        LogEscapeHelper.getEscaped (sPathDocumentTypeID) +
                         "/" +
-                        sPathProcessID;
+                        LogEscapeHelper.getEscaped (sPathProcessID);
     final String sAction = "saveServiceRegistrationEndpoint";
 
-    LOGGER.info (sLog + " ==> " + aJAXBEndpoint);
+    LOGGER.info (sLog + " ==> " + LogEscapeHelper.getEscaped (String.valueOf (aJAXBEndpoint)));
     STATS_COUNTER_INVOCATION.increment (sAction);
     try
     {
@@ -865,7 +874,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -875,7 +884,11 @@ public final class SMPServerAPI
                                          @NonNull final String sPathDocTypeID,
                                          @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "DELETE /" + sPathServiceGroupID + "/services/" + sPathDocTypeID;
+    final String sLog = LOG_PREFIX +
+                        "DELETE /" +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                        "/services/" +
+                        LogEscapeHelper.getEscaped (sPathDocTypeID);
     final String sAction = "deleteServiceRegistration";
 
     LOGGER.info (sLog);
@@ -953,7 +966,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -966,11 +979,11 @@ public final class SMPServerAPI
   {
     final String sLog = LOG_PREFIX +
                         "DELETE /" +
-                        sPathServiceGroupID +
+                        LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                         "/services/" +
-                        sPathDocTypeID +
+                        LogEscapeHelper.getEscaped (sPathDocTypeID) +
                         "/" +
-                        sPathProcessID;
+                        LogEscapeHelper.getEscaped (sPathProcessID);
     final String sAction = "deleteServiceRegistrationProcess";
 
     LOGGER.info (sLog);
@@ -1042,7 +1055,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }
@@ -1051,7 +1064,7 @@ public final class SMPServerAPI
   public void deleteServiceRegistrations (@NonNull final String sPathServiceGroupID,
                                           @NonNull final SMPAPICredentials aCredentials) throws SMPServerException
   {
-    final String sLog = LOG_PREFIX + "DELETE /" + sPathServiceGroupID + "/services/";
+    final String sLog = LOG_PREFIX + "DELETE /" + LogEscapeHelper.getEscaped (sPathServiceGroupID) + "/services/";
     final String sAction = "deleteServiceRegistrations";
 
     LOGGER.info (sLog);
@@ -1086,7 +1099,7 @@ public final class SMPServerAPI
     }
     catch (final SMPServerException ex)
     {
-      LOGGER.warn (sLog + " ERROR - " + ex.getMessage ());
+      LOGGER.warn (sLog + " ERROR - " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       STATS_COUNTER_ERROR.increment (sAction);
       throw ex;
     }

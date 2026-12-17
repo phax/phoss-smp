@@ -35,6 +35,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsHashSet;
@@ -314,7 +315,7 @@ public final class SMPBusinessCardManagerMongoDB extends AbstractManagerMongoDB 
 
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("createOrUpdateSMPBusinessCard (" +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     ", " +
                     aEntities.size () +
                     " entities)");
@@ -352,7 +353,7 @@ public final class SMPBusinessCardManagerMongoDB extends AbstractManagerMongoDB 
       return EChange.UNCHANGED;
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPBusinessCard (" + aSMPBusinessCard.getID () + ")");
+      LOGGER.debug ("deleteSMPBusinessCard (" + LogEscapeHelper.getEscaped (aSMPBusinessCard.getID ()) + ")");
 
     final DeleteResult aDR = getCollection ().deleteOne (new Document (BSON_ID, aSMPBusinessCard.getID ()));
     if (!aDR.wasAcknowledged () || aDR.getDeletedCount () == 0)

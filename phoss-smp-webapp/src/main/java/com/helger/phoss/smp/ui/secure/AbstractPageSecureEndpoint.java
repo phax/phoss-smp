@@ -27,6 +27,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.email.EmailAddressHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EValidity;
 import com.helger.base.state.IValidityIndicator;
 import com.helger.base.string.StringHelper;
@@ -343,7 +344,7 @@ public abstract class AbstractPageSecureEndpoint extends AbstractSMPWebPageForm 
         LOGGER.warn ("Action " +
                      eFormAction.getID () +
                      " is not allowed, because Endpoint ID is missing ('" +
-                     sEndpointID +
+                     LogEscapeHelper.getEscaped (sEndpointID) +
                      "')");
       }
       else
@@ -351,9 +352,9 @@ public abstract class AbstractPageSecureEndpoint extends AbstractSMPWebPageForm 
         LOGGER.warn ("Action " +
                      eFormAction.getID () +
                      " is not allowed, because process ID fields are missing ('" +
-                     sProcessIDScheme +
+                     LogEscapeHelper.getEscaped (sProcessIDScheme) +
                      "', '" +
-                     sProcessIDValue +
+                     LogEscapeHelper.getEscaped (sProcessIDValue) +
                      "')");
       }
       return false;

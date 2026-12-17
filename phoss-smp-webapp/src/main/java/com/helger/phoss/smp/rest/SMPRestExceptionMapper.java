@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.debug.GlobalDebug;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EHandled;
 import com.helger.base.string.StringHelper;
 import com.helger.http.CHttp;
@@ -68,15 +69,18 @@ public class SMPRestExceptionMapper extends AbstractAPIExceptionMapper
     if (bConfiguredToLog)
     {
       if (bForceNoStackTrace)
-        LOGGER.error (SMPRestFilter.LOG_PREFIX + sMsg + " - " + getResponseEntityWithoutStackTrace (t));
+        LOGGER.error (SMPRestFilter.LOG_PREFIX +
+                      LogEscapeHelper.getEscaped (sMsg) +
+                      " - " +
+                      LogEscapeHelper.getEscaped (getResponseEntityWithoutStackTrace (t)));
       else
-        LOGGER.error (SMPRestFilter.LOG_PREFIX + sMsg, t);
+        LOGGER.error (SMPRestFilter.LOG_PREFIX + LogEscapeHelper.getEscaped (sMsg), t);
     }
     else
       LOGGER.error (SMPRestFilter.LOG_PREFIX +
-                    sMsg +
+                    LogEscapeHelper.getEscaped (sMsg) +
                     " - " +
-                    getResponseEntityWithoutStackTrace (t) +
+                    LogEscapeHelper.getEscaped (getResponseEntityWithoutStackTrace (t)) +
                     " (turn on REST exception logging to see all details)");
   }
 

@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.peppolid.factory.IIdentifierFactory;
@@ -71,7 +72,10 @@ public final class APIExecutorMigrationOutboundFinalizePut extends AbstractSMPAP
     }
 
     final String sLogPrefix = "[REST API Migration-Outbound-Finalize] ";
-    LOGGER.info (sLogPrefix + "Finalizing outbound migration for Service Group ID '" + sPathServiceGroupID + "'");
+    LOGGER.info (sLogPrefix +
+                 "Finalizing outbound migration for Service Group ID '" +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                 "'");
 
     // Only authenticated user may do so
     final SMPAPICredentials aCredentials = getMandatoryAuth (aRequestScope.headers ());
@@ -116,7 +120,7 @@ public final class APIExecutorMigrationOutboundFinalizePut extends AbstractSMPAP
                  "The outbound Participant Migration with ID '" +
                  sMigrationID +
                  "' for '" +
-                 sPathServiceGroupID +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                  "' was successfully finalized!");
 
     try
@@ -127,7 +131,7 @@ public final class APIExecutorMigrationOutboundFinalizePut extends AbstractSMPAP
       {
         LOGGER.info (sLogPrefix +
                      "The SMP Service Group for participant '" +
-                     sPathServiceGroupID +
+                     LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                      "' was successfully deleted from this SMP (without SML)!");
       }
       else
@@ -146,7 +150,7 @@ public final class APIExecutorMigrationOutboundFinalizePut extends AbstractSMPAP
       {
         LOGGER.warn (sLogPrefix +
                      "Successfully reverted the state of the outbound Participant Migration for '" +
-                     sPathServiceGroupID +
+                     LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                      "' to " +
                      eOldState +
                      "!");
@@ -156,7 +160,7 @@ public final class APIExecutorMigrationOutboundFinalizePut extends AbstractSMPAP
         // Error in error handling. Yeah
         LOGGER.error (sLogPrefix +
                       "Failed to revert the state of the outbound Participant Migration for '" +
-                      sPathServiceGroupID +
+                      LogEscapeHelper.getEscaped (sPathServiceGroupID) +
                       "' to " +
                       eOldState +
                       "!");

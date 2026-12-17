@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppol.smlclient.ManageParticipantIdentifierServiceCaller;
@@ -88,7 +89,10 @@ public final class APIExecutorMigrationOutboundStartPut extends AbstractSMPAPIEx
     }
 
     final String sLogPrefix = "[REST API Migration-Outbound-Start] ";
-    LOGGER.info (sLogPrefix + "Starting outbound migration for Service Group ID '" + sPathServiceGroupID + "'");
+    LOGGER.info (sLogPrefix +
+                 "Starting outbound migration for Service Group ID '" +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                 "'");
 
     // Only authenticated user may do so
     final SMPAPICredentials aCredentials = getMandatoryAuth (aRequestScope.headers ());
@@ -150,7 +154,7 @@ public final class APIExecutorMigrationOutboundStartPut extends AbstractSMPAPIEx
       sMigrationKey = aCaller.prepareToMigrate (aServiceGroupID, SMPServerConfiguration.getSMLSMPID ());
       LOGGER.info (sLogPrefix +
                    "Successfully called prepareToMigrate on SML. Created migration key is '" +
-                   sMigrationKey +
+                   LogEscapeHelper.getEscaped (sMigrationKey) +
                    "'");
     }
     catch (final BadRequestFault | InternalErrorFault | NotFoundFault | UnauthorizedFault | ClientTransportException ex)

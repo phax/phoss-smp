@@ -14,6 +14,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.phoss.smp.CSMPServer;
 
@@ -29,21 +30,23 @@ public class LoggingSMPServiceGroupCallback implements ISMPServiceGroupCallback
   public void onSMPServiceGroupCreated (@NonNull final ISMPServiceGroup aServiceGroup, final boolean bCreateInSML)
   {
     LOGGER.info ("Successfully Created ServiceGroup with ID '" +
-                 aServiceGroup.getParticipantIdentifier ().getURIEncoded () +
+                 LogEscapeHelper.getEscaped (aServiceGroup.getParticipantIdentifier ().getURIEncoded ()) +
                  "'" +
                  (bCreateInSML ? "" : CSMPServer.LOG_SUFFIX_NO_SML_INTERACTION));
   }
 
   public void onSMPServiceGroupUpdated (@NonNull final IParticipantIdentifier aParticipantID)
   {
-    LOGGER.info ("Successfully Updated ServiceGroup with ID '" + aParticipantID.getURIEncoded () + "'");
+    LOGGER.info ("Successfully Updated ServiceGroup with ID '" +
+                 LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                 "'");
   }
 
   public void onSMPServiceGroupDeleted (@NonNull final IParticipantIdentifier aParticipantID,
                                         final boolean bDeleteInSML)
   {
     LOGGER.info ("Successfully Deleted ServiceGroup with ID '" +
-                 aParticipantID.getURIEncoded () +
+                 LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                  "'" +
                  (bDeleteInSML ? "" : CSMPServer.LOG_SUFFIX_NO_SML_INTERACTION));
   }

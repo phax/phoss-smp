@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppol.smlclient.ManageParticipantIdentifierServiceCaller;
 import com.helger.peppol.smlclient.participant.NotFoundFault;
@@ -58,13 +59,17 @@ public class RegistrationHookWriteToSML implements IRegistrationHook
   {
     final String sParticipantID = aBusinessIdentifier.getURIEncoded ();
 
-    LOGGER.info ("Trying to CREATE business " + sParticipantID + " for " + SMP_ID + " in SML");
+    LOGGER.info ("Trying to CREATE business " +
+                 LogEscapeHelper.getEscaped (sParticipantID) +
+                 " for " +
+                 SMP_ID +
+                 " in SML");
     try
     {
       // Explicit constructor call is needed here!
       _createSMLCaller ().create (SMP_ID, new SimpleParticipantIdentifier (aBusinessIdentifier));
 
-      LOGGER.info ("Succeeded in CREATE business " + sParticipantID + " in SML");
+      LOGGER.info ("Succeeded in CREATE business " + LogEscapeHelper.getEscaped (sParticipantID) + " in SML");
     }
     catch (final UnauthorizedFault ex)
     {
@@ -82,7 +87,7 @@ public class RegistrationHookWriteToSML implements IRegistrationHook
   {
     final String sParticipantID = aBusinessIdentifier.getURIEncoded ();
     LOGGER.warn ("CREATE failed in SMP backend, so deleting again business " +
-                 sParticipantID +
+                 LogEscapeHelper.getEscaped (sParticipantID) +
                  " for " +
                  SMP_ID +
                  " from SML.");
@@ -91,7 +96,9 @@ public class RegistrationHookWriteToSML implements IRegistrationHook
       // Undo create
       // Explicit constructor call is needed here!
       _createSMLCaller ().delete (SMP_ID, new SimpleParticipantIdentifier (aBusinessIdentifier));
-      LOGGER.warn ("Succeeded in deleting again business " + sParticipantID + " from SML.");
+      LOGGER.warn ("Succeeded in deleting again business " +
+                   LogEscapeHelper.getEscaped (sParticipantID) +
+                   " from SML.");
     }
     catch (final Exception ex)
     {
@@ -104,14 +111,18 @@ public class RegistrationHookWriteToSML implements IRegistrationHook
   {
     final String sParticipantID = aBusinessIdentifier.getURIEncoded ();
 
-    LOGGER.info ("Trying to DELETE business " + sParticipantID + " for " + SMP_ID + " from SML");
+    LOGGER.info ("Trying to DELETE business " +
+                 LogEscapeHelper.getEscaped (sParticipantID) +
+                 " for " +
+                 SMP_ID +
+                 " from SML");
     try
     {
       // Use the version with the SMP ID to be on the safe side
       // Explicit constructor call is needed here!
       _createSMLCaller ().delete (SMP_ID, new SimpleParticipantIdentifier (aBusinessIdentifier));
 
-      LOGGER.info ("Succeeded in deleting business " + sParticipantID + " from SML");
+      LOGGER.info ("Succeeded in deleting business " + LogEscapeHelper.getEscaped (sParticipantID) + " from SML");
     }
     catch (final NotFoundFault ex)
     {
@@ -131,7 +142,7 @@ public class RegistrationHookWriteToSML implements IRegistrationHook
   {
     final String sParticipantID = aBusinessIdentifier.getURIEncoded ();
     LOGGER.warn ("DELETE failed in SMP backend, so creating again business " +
-                 sParticipantID +
+                 LogEscapeHelper.getEscaped (sParticipantID) +
                  " for " +
                  SMP_ID +
                  " in SML.");
@@ -140,7 +151,7 @@ public class RegistrationHookWriteToSML implements IRegistrationHook
       // Undo delete
       // Explicit constructor call is needed here!
       _createSMLCaller ().create (SMP_ID, new SimpleParticipantIdentifier (aBusinessIdentifier));
-      LOGGER.warn ("Succeeded in creating again business " + sParticipantID + " in SML.");
+      LOGGER.warn ("Succeeded in creating again business " + LogEscapeHelper.getEscaped (sParticipantID) + " in SML.");
     }
     catch (final Exception ex)
     {

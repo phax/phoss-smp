@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.json.JsonArray;
@@ -74,7 +75,7 @@ public final class AjaxExecutorSecureServiceGroupSelect extends AbstractSMPAjaxE
     final ESMPServiceGroupFilter eFilter = ESMPServiceGroupFilter.getFromIDOrNull (sFilterID);
     if (eFilter == null)
     {
-      LOGGER.warn ("The provided Service Group filter '" + sFilterID + "' is unknown");
+      LOGGER.warn ("The provided Service Group filter '" + LogEscapeHelper.getEscaped (sFilterID) + "' is unknown");
       aAjaxResponse.createBadRequest ();
       return;
     }

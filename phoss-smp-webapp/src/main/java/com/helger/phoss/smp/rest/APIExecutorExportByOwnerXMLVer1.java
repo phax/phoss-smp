@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phoss.smp.domain.SMPMetaManager;
@@ -63,7 +64,10 @@ public final class APIExecutorExportByOwnerXMLVer1 extends AbstractSMPAPIExecuto
   {
     final String sLogPrefix = "[REST API Export-ByOwner-XML-V1] ";
     final String sPathUserLoginName = StringHelper.trim (aPathVariables.get (SMPRestFilter.PARAM_USER_ID));
-    LOGGER.info (sLogPrefix + "Starting Export for all of owner '" + sPathUserLoginName + "'");
+    LOGGER.info (sLogPrefix +
+                 "Starting Export for all of owner '" +
+                 LogEscapeHelper.getEscaped (sPathUserLoginName) +
+                 "'");
 
     // Only authenticated user may do so
     final SMPAPICredentials aCredentials = getMandatoryAuth (aRequestScope.headers ());

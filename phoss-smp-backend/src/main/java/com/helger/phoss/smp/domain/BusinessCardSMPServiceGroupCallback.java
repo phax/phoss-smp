@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.phoss.smp.domain.businesscard.ISMPBusinessCard;
 import com.helger.phoss.smp.domain.businesscard.ISMPBusinessCardManager;
@@ -55,6 +56,8 @@ public class BusinessCardSMPServiceGroupCallback implements ISMPServiceGroupCall
       m_aBusinessCardMgr.deleteSMPBusinessCard (aBusinessCard, true);
     else
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Found no BusinessCard for participant ID '" + aParticipantID.getURIEncoded () + "'");
+        LOGGER.debug ("Found no BusinessCard for participant ID '" +
+                      LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                      "'");
   }
 }

@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.domain.IHasLastModificationOffsetDateTime;
 import com.helger.peppolid.IDocumentTypeIdentifier;
@@ -58,7 +59,10 @@ public final class APIExecutorServiceMetadataHead extends AbstractSMPAPIExecutor
     final String sPathDocumentTypeID = StringHelper.trim (aPathVariables.get (SMPRestFilter.PARAM_DOCUMENT_TYPE_ID));
     final SMPRestDataProvider aDataProvider = new SMPRestDataProvider (aRequestScope);
 
-    LOGGER.info ("[SMP REST API] HEAD /" + sPathServiceGroupID + "/services/" + sPathDocumentTypeID);
+    LOGGER.info ("[SMP REST API] HEAD /" +
+                 LogEscapeHelper.getEscaped (sPathServiceGroupID) +
+                 "/services/" +
+                 LogEscapeHelper.getEscaped (sPathDocumentTypeID));
 
     // Same checks in the same order as for GET
     final IIdentifierFactory aIdentifierFactory = SMPMetaManager.getIdentifierFactory ();

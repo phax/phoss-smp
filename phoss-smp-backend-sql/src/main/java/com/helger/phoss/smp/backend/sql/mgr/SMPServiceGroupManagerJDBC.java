@@ -34,6 +34,7 @@ import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.numeric.mutable.MutableBoolean;
 import com.helger.base.state.EChange;
 import com.helger.base.state.ESuccess;
@@ -221,7 +222,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
       LOGGER.debug ("createSMPServiceGroup (" +
                     sOwnerID +
                     ", " +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     ", " +
                     (StringHelper.isNotEmpty (sExtension) ? "with extension" : "without extension") +
                     ", " +
@@ -282,7 +283,9 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
       }
       catch (final RegistrationHookException ex)
       {
-        LOGGER.error ("Failed to undoCreateServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex);
+        LOGGER.error ("Failed to undoCreateServiceGroup (" +
+                      LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                      ")", ex);
       }
     }
 
@@ -334,7 +337,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
     ValueEnforcer.notEmpty (sNewOwnerID, "NewOwnerID");
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("updateSMPServiceGroup (" +
-                    aParticipantID.getURIEncoded () +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
                     ", " +
                     sNewOwnerID +
                     ", " +
@@ -458,7 +461,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
   {
     ValueEnforcer.notNull (aParticipantID, "ParticipantID");
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("deleteSMPServiceGroup (" + aParticipantID.getURIEncoded () + ")");
+      LOGGER.debug ("deleteSMPServiceGroup (" + LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) + ")");
 
     final IRegistrationHook aHook = RegistrationHookFactory.getInstance ();
     final MutableBoolean aDeletedServiceGroupInSML = new MutableBoolean (false);
@@ -504,7 +507,9 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
         }
         catch (final RegistrationHookException ex)
         {
-          LOGGER.error ("Failed to undoDeleteServiceGroup (" + aParticipantID.getURIEncoded () + ")", ex);
+          LOGGER.error ("Failed to undoDeleteServiceGroup (" +
+                        LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                        ")", ex);
         }
       }
     }
@@ -646,7 +651,13 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
     ValueEnforcer.notNull (aPagingSpec, "PagingSpec");
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("getAllSMPServiceGroups(" + eFilter + ", " + aPagingSpec + ", " + sSearchText + ")");
+      LOGGER.debug ("getAllSMPServiceGroups(" +
+                    eFilter +
+                    ", " +
+                    aPagingSpec +
+                    ", " +
+                    LogEscapeHelper.getEscaped (sSearchText) +
+                    ")");
 
     if (aPagingSpec.isEmptyPage ())
       return new CommonsArrayList <> ();
@@ -666,7 +677,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
     ValueEnforcer.notNull (eFilter, "Filter");
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("getSMPServiceGroupCount(" + eFilter + ", " + sSearchText + ")");
+      LOGGER.debug ("getSMPServiceGroupCount(" + eFilter + ", " + LogEscapeHelper.getEscaped (sSearchText) + ")");
 
     final SearchCondition aSearch = SMPJDBCQueryHelper.createSearchCondition (COLUMNS, sSearchText);
     final ICommonsList <Object> aParams = aSearch.getAllParams ();
@@ -813,7 +824,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
   {
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("getSMPServiceGroupOfID(" +
-                    (aParticipantID == null ? "null" : aParticipantID.getURIEncoded ()) +
+                    (aParticipantID == null ? "null" : LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ())) +
                     ")");
 
     if (aParticipantID == null)
@@ -861,7 +872,9 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
   {
     ValueEnforcer.notNull (aParticipantID, "ParticipantID");
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("updateSMPServiceGroupLastModification (" + aParticipantID.getURIEncoded () + ")");
+      LOGGER.debug ("updateSMPServiceGroupLastModification (" +
+                    LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                    ")");
 
     final long nCount = updateLastModification (newExecutor (),
                                                 m_sTableNameSG,
@@ -884,7 +897,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
   {
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("getSMPServiceGroupLastModification(" +
-                    (aParticipantID == null ? "null" : aParticipantID.getURIEncoded ()) +
+                    (aParticipantID == null ? "null" : LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ())) +
                     ")");
 
     if (aParticipantID == null)
@@ -908,7 +921,7 @@ public final class SMPServiceGroupManagerJDBC extends AbstractJDBCEnabledManager
   {
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("containsSMPServiceGroupWithID(" +
-                    (aParticipantID == null ? "null" : aParticipantID.getURIEncoded ()) +
+                    (aParticipantID == null ? "null" : LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ())) +
                     ")");
 
     if (aParticipantID == null)

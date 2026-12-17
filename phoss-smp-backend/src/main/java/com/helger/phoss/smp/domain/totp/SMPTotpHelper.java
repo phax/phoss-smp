@@ -21,6 +21,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -111,7 +112,7 @@ public final class SMPTotpHelper
     catch (final RuntimeException ex)
     {
       // Never let a malformed secret or code break the login
-      LOGGER.warn ("Failed to verify the provided TOTP code: " + ex.getMessage ());
+      LOGGER.warn ("Failed to verify the provided TOTP code: " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       return null;
     }
   }

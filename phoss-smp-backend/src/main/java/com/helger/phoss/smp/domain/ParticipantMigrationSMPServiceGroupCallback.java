@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.phoss.smp.domain.pmigration.ISMPParticipantMigrationManager;
@@ -53,8 +54,12 @@ public class ParticipantMigrationSMPServiceGroupCallback implements ISMPServiceG
     // migrations
     final EChange eChange = m_aParticipantMigrationMgr.deleteAllParticipantMigrationsOfParticipant (aParticipantID);
     if (eChange.isChanged ())
-      LOGGER.info ("Deleted all participant migrations for participant ID '" + aParticipantID.getURIEncoded () + "'");
+      LOGGER.info ("Deleted all participant migrations for participant ID '" +
+                   LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                   "'");
     else
-      LOGGER.info ("Found no participant migrations for participant ID '" + aParticipantID.getURIEncoded () + "'");
+      LOGGER.info ("Found no participant migrations for participant ID '" +
+                   LogEscapeHelper.getEscaped (aParticipantID.getURIEncoded ()) +
+                   "'");
   }
 }
