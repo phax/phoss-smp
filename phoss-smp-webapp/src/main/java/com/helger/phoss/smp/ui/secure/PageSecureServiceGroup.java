@@ -1177,7 +1177,7 @@ public final class PageSecureServiceGroup extends AbstractSMPWebPageForm <ISMPSe
 
   private static boolean _isShowBusinessCardName ()
   {
-    return CSMP.ENABLE_ISSUE_56 && SMPMetaManager.getSettings ().isDirectoryIntegrationEnabled ();
+    return SMPMetaManager.getSettings ().isDirectoryIntegrationEnabled () && SMPMetaManager.hasBusinessCardMgr ();
   }
 
   private static boolean _isShowDetails ()
