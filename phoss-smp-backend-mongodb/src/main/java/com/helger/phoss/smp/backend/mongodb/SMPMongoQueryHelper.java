@@ -30,9 +30,9 @@ import com.helger.cache.regex.RegExCache;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.paging.IPagingSpec;
+import com.helger.collection.paging.SortColumn;
+import com.helger.collection.paging.TableColumnHelper;
 import com.helger.phoss.smp.domain.ISMPTableColumn;
-import com.helger.photon.core.paging.SortColumn;
-import com.helger.photon.core.paging.TableColumnHelper;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Sorts;
 

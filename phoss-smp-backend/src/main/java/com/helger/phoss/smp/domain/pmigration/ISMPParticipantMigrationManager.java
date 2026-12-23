@@ -20,8 +20,8 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.paging.IPagingSpec;
+import com.helger.collection.paging.TableColumnHelper;
 import com.helger.peppolid.IParticipantIdentifier;
-import com.helger.photon.core.paging.TableColumnHelper;
 
 /**
  * This is the interface for managing participant migrations.

@@ -26,9 +26,9 @@ import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.paging.IPagingSpec;
+import com.helger.collection.paging.TableColumnHelper;
 import com.helger.peppolid.IDocumentTypeIdentifier;
 import com.helger.peppolid.IParticipantIdentifier;
-import com.helger.photon.core.paging.TableColumnHelper;
 
 /**
  * Manager for {@link ISMPRedirect} objects. Redirect objects require a service group to be present

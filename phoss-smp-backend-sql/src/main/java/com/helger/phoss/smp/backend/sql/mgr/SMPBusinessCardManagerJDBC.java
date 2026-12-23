@@ -45,6 +45,9 @@ import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsMap;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.collection.paging.IPagingSpec;
+import com.helger.collection.paging.TableColumnHelper;
+import com.helger.db.api.paging.DBSearchCondition;
+import com.helger.db.api.paging.DBTableColumnHelper;
 import com.helger.db.jdbc.callback.ConstantPreparedStatementDataProvider;
 import com.helger.db.jdbc.executor.DBExecutor;
 import com.helger.db.jdbc.executor.DBResultRow;
@@ -60,7 +63,6 @@ import com.helger.json.serialize.JsonWriterSettings;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.peppolid.factory.IIdentifierFactory;
 import com.helger.phoss.smp.backend.sql.SMPJDBCQueryHelper;
-import com.helger.phoss.smp.backend.sql.SMPJDBCQueryHelper.SearchCondition;
 import com.helger.phoss.smp.domain.SMPMetaManager;
 import com.helger.phoss.smp.domain.businesscard.ESMPBusinessCardColumn;
 import com.helger.phoss.smp.domain.businesscard.ISMPBusinessCard;
@@ -72,7 +74,6 @@ import com.helger.phoss.smp.domain.businesscard.SMPBusinessCardEntity;
 import com.helger.phoss.smp.domain.businesscard.SMPBusinessCardIdentifier;
 import com.helger.phoss.smp.domain.businesscard.SMPBusinessCardName;
 import com.helger.photon.audit.AuditHelper;
-import com.helger.photon.core.paging.TableColumnHelper;
 
 /**
  * A JDBC based implementation of the {@link ISMPBusinessCardManager} interface.
@@ -393,7 +394,7 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
     // A Business Card consists of 1-n rows in the DB (one per Business Entity), so both the search
     // and the paging must happen on the distinct participant IDs. A Business Card matches, if any
     // of its rows matches.
-    final SearchCondition aSearch = SMPJDBCQueryHelper.createSearchCondition (COLUMNS, sSearchText);
+    final DBSearchCondition aSearch = DBTableColumnHelper.createSearchCondition (COLUMNS, sSearchText);
     final String sSQL = "SELECT bce.id, bce.pid, bce.name, bce.names, bce.country, bce.geoinfo, bce.identifiers, bce.websites, bce.contacts, bce.addon, bce.regdate" +
                         " FROM " +
                         m_sTableName +
@@ -416,7 +417,7 @@ public final class SMPBusinessCardManagerJDBC extends AbstractJDBCEnabledManager
   @Override
   public long getSMPBusinessCardCount (@Nullable final String sSearchText)
   {
-    final SearchCondition aSearch = SMPJDBCQueryHelper.createSearchCondition (COLUMNS, sSearchText);
+    final DBSearchCondition aSearch = DBTableColumnHelper.createSearchCondition (COLUMNS, sSearchText);
     if (aSearch.isEmpty ())
       return getSMPBusinessCardCount ();
 

@@ -24,13 +24,13 @@ import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.collection.paging.IPagingSpec;
+import com.helger.collection.paging.TableColumnHelper;
 import com.helger.datetime.domain.IHasLastModificationOffsetDateTime;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.phoss.smp.domain.redirect.ISMPRedirectManager;
 import com.helger.phoss.smp.domain.serviceinfo.ISMPServiceInformationManager;
 import com.helger.phoss.smp.domain.sgprops.SGCustomPropertyList;
 import com.helger.phoss.smp.exception.SMPServerException;
-import com.helger.photon.core.paging.TableColumnHelper;
 
 /**
  * Base interface for a manager for {@link ISMPServiceGroup} objects.

@@ -22,8 +22,8 @@ import com.helger.base.compare.ESortOrder;
 import com.helger.base.lang.EnumHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
+import com.helger.collection.paging.TableColumnHelper;
 import com.helger.phoss.smp.domain.ISMPTableColumn;
-import com.helger.photon.core.paging.TableColumnHelper;
 
 /**
  * The sortable and searchable columns of an {@link ISMPRedirect}.
