@@ -81,6 +81,11 @@
       <artifactId>ph-oton-core</artifactId>
     </dependency>
     <dependency>
+      <groupId>com.helger.db</groupId>
+      <artifactId>ph-db-api</artifactId>
+      <version>${ph-db.version}</version>
+    </dependency>
+    <dependency>
       <groupId>com.helger.peppol</groupId>
       <artifactId>peppol-directory-businesscard</artifactId>
     </dependency>

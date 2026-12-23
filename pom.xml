@@ -72,7 +72,7 @@
     <mongodb.version>5.17.0</mongodb.version>
     <protobuf.version>4.37.1</protobuf.version>
     
-    <ph-db.version>8.5.5</ph-db.version>
+    <ph-db.version>8.5.6-SNAPSHOT</ph-db.version>
   </properties>
   
   <dependencyManagement>
@@ -80,7 +80,7 @@
       <dependency>
         <groupId>com.helger.commons</groupId>
         <artifactId>ph-commons-bom</artifactId>
-        <version>12.9.4</version>
+        <version>12.9.5-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -127,7 +127,7 @@
       <dependency>
         <groupId>com.helger.photon</groupId>
         <artifactId>ph-oton-bom</artifactId>
-        <version>10.11.0</version>
+        <version>10.11.1-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
