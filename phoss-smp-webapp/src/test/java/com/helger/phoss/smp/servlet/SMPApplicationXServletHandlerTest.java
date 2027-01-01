@@ -40,9 +40,9 @@ public final class SMPApplicationXServletHandlerTest
 
     assertTrue (sPolicy, sPolicy.contains ("default-src 'none'"));
     // 'self' must not be present in script-src, because 'strict-dynamic' makes it inert
-    assertTrue (sPolicy, sPolicy.contains ("script-src 'nonce-" + NONCE + "' 'strict-dynamic' 'report-sample'"));
+    assertTrue (sPolicy, sPolicy.contains ("script-src 'nonce-" + NONCE + "' 'strict-dynamic'"));
     // ... but style-src legitimately keeps it
-    assertTrue (sPolicy, sPolicy.contains ("style-src 'self' 'nonce-" + NONCE + "' 'report-sample'"));
+    assertTrue (sPolicy, sPolicy.contains ("style-src 'self' 'nonce-" + NONCE + "'"));
     // Only 'unsafe-inline' is meaningful in style-src-attr
     assertTrue (sPolicy, sPolicy.contains ("style-src-attr 'unsafe-inline'"));
 
@@ -58,6 +58,7 @@ public final class SMPApplicationXServletHandlerTest
     assertTrue (sPolicy, sPolicy.contains ("font-src 'self'"));
 
     // No reporting endpoint was provided
+    assertFalse (sPolicy, sPolicy.contains ("'report-sample'"));
     assertFalse (sPolicy, sPolicy.contains ("report-uri"));
     assertFalse (sPolicy, sPolicy.contains ("report-to"));
   }
@@ -67,6 +68,10 @@ public final class SMPApplicationXServletHandlerTest
   {
     final CSPReportingEndpoint aEP = new CSPReportingEndpoint ("/smp-cspreporting?page=menuitem-service_groups_export_data&build=8.3.0");
     final String sPolicy = SMPApplicationXServletHandler.createCSPPolicy (NONCE, aEP).getAsString ();
+
+    // 'report-sample' is included when reporting is enabled
+    assertTrue (sPolicy, sPolicy.contains ("script-src 'nonce-" + NONCE + "' 'strict-dynamic' 'report-sample'"));
+    assertTrue (sPolicy, sPolicy.contains ("style-src 'self' 'nonce-" + NONCE + "' 'report-sample'"));
 
     // Both mechanisms are emitted, and "report-to" uses the name the header declares
     assertTrue (sPolicy,
