@@ -29,8 +29,6 @@ import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsSet;
-import com.helger.css.property.CCSSProperties;
-import com.helger.css.propertyvalue.CCSSValue;
 import com.helger.css.utils.CSSDataURLHelper;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
@@ -90,6 +88,7 @@ public final class SMPRendererPublic
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SMPRendererPublic.class);
   private static final ICSSClassProvider CSS_CLASS_FOOTER_LINKS = DefaultCSSClassProvider.create ("footer-links");
+  private static final ICSSClassProvider CSS_CLASS_SMP_LOGO_SMALL = DefaultCSSClassProvider.create ("smp-logo-small");
   private static final ICommonsList <IMenuObject> FOOTER_OBJECTS = new CommonsArrayList <> ();
 
   static
@@ -189,10 +188,7 @@ public final class SMPRendererPublic
       // The default logo
       aLogoHref = LinkHelper.getStreamURL (aRequestScope, "/image/phoss-smp-136-50.png");
     }
-    return new HCImg ().setSrc (aLogoHref)
-                       .addStyle (CCSSProperties.MARGIN.newValue ("-15px"))
-                       .addStyle (CCSSProperties.VERTICAL_ALIGN.newValue (CCSSValue.TOP))
-                       .addStyle (CCSSProperties.PADDING.newValue ("0 6px"));
+    return new HCImg ().setSrc (aLogoHref).addClass (CSS_CLASS_SMP_LOGO_SMALL);
   }
 
   @NonNull

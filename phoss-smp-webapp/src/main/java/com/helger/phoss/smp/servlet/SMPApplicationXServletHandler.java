@@ -79,14 +79,19 @@ public abstract class SMPApplicationXServletHandler extends AbstractApplicationX
     // Note: with 'strict-dynamic' present, all host and scheme sources - including 'self' - are
     // ignored by the browser, so adding 'self' here would only imply a fallback that does not exist
     final CSPSourceList aScriptSrcList = new CSPSourceList ().addNonce (sNonce)
-                                                             .addKeywordStrictDynamic ()
-                                                             .addKeywordReportSample ();
+                                                             .addKeywordStrictDynamic ();
     final CSPSourceList aStyleSrcList = new CSPSourceList ().addKeywordSelf ()
-                                                            .addNonce (sNonce)
-                                                            .addKeywordReportSample ();
-    // Only 'unsafe-inline' and hashes are meaningful in style-src-attr
+                                                            .addNonce (sNonce);
+    if (aReportingEndpoint != null)
+    {
+      // 'report-sample' is only useful when CSP violation reporting is active
+      aScriptSrcList.addKeywordReportSample ();
+      aStyleSrcList.addKeywordReportSample ();
+    }
+    // Only 'unsafe-inline' and hashes are meaningful in style-src-attr; required for dynamic
+    // inline styles set at runtime by Bootstrap 5 / DataTables JS
     final CSPSourceList aStyleSrcAttrList = new CSPSourceList ().addKeywordUnsafeInline ();
-    // Allow data images for Bootstrap 4
+    // Allow data images for Bootstrap 5 SVG data URIs and inline logos (webapp.logo.inline)
     final CSPSourceList aImgSrcList = new CSPSourceList ().addKeywordSelf ().addHost ("data:");
     final CSPSourceList aConnectSrcList = new CSPSourceList ().addKeywordSelf ();
     final CSPSourceList aFontSrcList = new CSPSourceList ().addKeywordSelf ();

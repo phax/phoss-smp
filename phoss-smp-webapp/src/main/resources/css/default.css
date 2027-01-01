@@ -64,3 +64,9 @@
 .invalid-feedback {
   display: block;
 }
+
+.smp-logo-small {
+  margin: -15px;
+  vertical-align: top;
+  padding: 0 6px;
+}

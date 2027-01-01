@@ -19,7 +19,6 @@ package com.helger.phoss.smp.ui;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.css.property.CCSSProperties;
 import com.helger.html.hc.html.forms.HCEdit;
 import com.helger.html.hc.html.forms.HCHiddenField;
 import com.helger.html.hc.html.grouping.HCDiv;
@@ -101,10 +100,9 @@ public class SMPSecondFactorHTMLProvider extends AbstractSWECHTMLProvider
                                                                            SMPLogoutServlet.SERVLET_DEFAULT_PATH)));
     }
 
-    final HCDiv aPageWrapper = new HCDiv ();
-    aPageWrapper.addStyle (CCSSProperties.MIN_HEIGHT.newValue ("100vh"));
-    aPageWrapper.addStyle (CCSSProperties.DISPLAY.newValue ("flex"));
-    aPageWrapper.addStyle (CCSSProperties.ALIGN_ITEMS.newValue ("center"));
+    final HCDiv aPageWrapper = new HCDiv ().addClass (CBootstrapCSS.MIN_VH_100)
+                                          .addClass (CBootstrapCSS.D_FLEX)
+                                          .addClass (CBootstrapCSS.ALIGN_ITEMS_CENTER);
 
     final BootstrapContainer aContainer = new BootstrapContainer ();
     aContainer.addChild (new HCDiv ().addClass (CBootstrapCSS.MB_3).addChild (SMPRendererPublic.createLogoBig (aSWEC)));
